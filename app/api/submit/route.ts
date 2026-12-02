@@ -53,7 +53,7 @@ export async function POST(req: Request) {
     }
 
     const { error } = await getResend().emails.send({
-      from: "weblirev.com <onboarding@resend.dev>",
+      from: process.env.RESEND_FROM || "weblirev.com <onboarding@resend.dev>",
       to: process.env.CONTACT_EMAIL || "mateostopic2703@gmail.com",
       subject: `New Website Request — ${businessType}`,
       html: `
