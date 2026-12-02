@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
@@ -10,6 +11,9 @@ function useTypewriter(text: string, active: boolean, speed = 28) {
   const [out, setOut] = useState("");
   useEffect(() => {
     if (!active) return;
+    // Resets the typed-out string whenever the terminal becomes active
+    // (syncs with the external `active`/inView signal, not derived state).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOut("");
     let i = 0;
     const id = setInterval(() => {
@@ -39,7 +43,7 @@ export default function AiSection() {
   };
 
   return (
-    <section ref={ref} className="border-t border-white/10 py-20 px-6">
+    <section ref={ref} className="border-t border-border/60 py-20 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -47,16 +51,27 @@ export default function AiSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block bg-white text-black text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
+          <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
             {t.aiTag}
           </span>
           <h2
-            className="text-2xl md:text-4xl text-white mb-4 leading-tight"
+            className="text-2xl md:text-4xl text-foreground mb-4 leading-tight"
             style={{ fontFamily: headingFont }}
           >
             {t.aiTitle}
           </h2>
-          <p className="text-white/50 text-sm md:text-base leading-relaxed">{t.aiBody}</p>
+          <p className="text-foreground/55 text-sm md:text-base leading-relaxed mb-5">{t.aiBody}</p>
+          <ul className="space-y-2 mb-5">
+            {t.aiBullets.map((b) => (
+              <li key={b} className="flex gap-2 text-foreground/60 text-sm">
+                <span className="text-foreground/30" aria-hidden="true">✓</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/about#ai-search" className="text-sm font-bold text-foreground underline underline-offset-4 hover:no-underline">
+            {t.aiLearnMore} →
+          </Link>
         </motion.div>
 
         <motion.div

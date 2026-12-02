@@ -1,0 +1,58 @@
+"use client";
+
+import { useLanguage } from "@/lib/i18n";
+import BusinessForm from "@/components/ui/business-form";
+import FaqAccordion from "@/components/ui/faq-accordion";
+
+const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
+
+export default function ContactContent() {
+  const { t } = useLanguage();
+
+  return (
+    <div className="flex-1 py-16 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl text-foreground mb-3" style={{ fontFamily: headingFont }}>
+            {t.contactPageTitle}
+          </h1>
+          <p className="text-foreground/50 text-sm md:text-base">{t.contactPageSubtitle}</p>
+        </div>
+
+        <div className="grid lg:grid-cols-[1fr_320px] gap-10 items-start">
+          <BusinessForm />
+
+          <aside className="space-y-6">
+            <div className="rounded-2xl border border-border/60 bg-foreground/[0.03] p-6">
+              <h2 className="text-foreground font-bold mb-4">{t.directContactTitle}</h2>
+              <dl className="space-y-3 text-sm">
+                <div>
+                  <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directEmailLabel}</dt>
+                  <dd className="text-foreground/80">{t.directEmailValue}</dd>
+                </div>
+                <div>
+                  <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directPhoneLabel}</dt>
+                  <dd className="text-foreground/80">{t.directPhoneValue}</dd>
+                </div>
+                <div>
+                  <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directLocationLabel}</dt>
+                  <dd className="text-foreground/80">{t.directLocationValue}</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-black text-foreground mb-2 text-center" style={{ fontFamily: headingFont }}>
+            {t.faqTitle}
+          </h2>
+          <p className="text-foreground/50 text-sm text-center max-w-lg mx-auto mb-6">{t.contactFaqIntro}</p>
+          <div className="max-w-2xl mx-auto">
+            <FaqAccordion items={t.faq} />
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

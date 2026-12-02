@@ -1,8 +1,32 @@
-# WebliRev - Croatia
+# WebliRev
 
-> Web design for whole Croatia - any city, any size website - Zagreb, Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik.
+> Web design and development agency focused on Croatia (Zagreb, Split, Rijeka,
+> Osijek, Zadar, Pula, Dubrovnik, Šibenik and beyond), building fast,
+> accessible websites that are also readable by AI answer engines. See
+> /llms-full.txt for a longer summary with portfolio details.
 
-Location: Whole Croatia - Zagreb, Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Sibenik
-Services: Izrada web stranica za cijelu Hrvatsku
-Contact: https://weblirev.com
-Languages: HR, EN
+Location: Zagreb, Croatia — serving all of Croatia and the wider region.
+Languages: Croatian (primary), English.
+Contact: https://weblirev.com/contact
+
+## Pages
+
+- [Home](https://weblirev.com/): Value proposition, owned-video showcase, portfolio preview, process overview, AI/SEO authority, final CTA.
+- [Portfolio](https://weblirev.com/portfolio): Full library of real client projects with video, filterable by service type (Web Design, Web Development, Landing Pages, E-commerce, Video Showcases).
+- [Services](https://weblirev.com/services): Web design, web development, CRO/UX, technical SEO, AI/GEO optimization, maintenance & growth retainers. Includes an interactive scope & investment estimator and a plan comparison table.
+- [About](https://weblirev.com/about): Philosophy, engineering standards (Core Web Vitals, accessibility, security), and an explainer on how AI and search engines read modern websites.
+- [Contact](https://weblirev.com/contact): Project inquiry form and FAQ.
+
+## Portfolio highlights (real client projects, shown with real video)
+
+- Café Abrt Stop & Go — coffee shop landing page
+- BeGood Fasade — facades & construction business site
+- Marlon Modeling — fashion/modeling e-commerce site
+- Ironhouse — e-commerce store
+- Gym — fitness studio landing page
+- Slastičarnica — patisserie/dessert shop landing page
+- Salon za Nokte — nail salon landing page
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion.

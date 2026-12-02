@@ -27,7 +27,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.5 }}
           whileHover={{ scale: 1.1, rotate: -5 }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-6 left-6 z-[65] w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center cursor-pointer backdrop-blur-sm"
+          className="fixed bottom-6 left-6 z-[65] w-11 h-11 rounded-full bg-foreground/10 hover:bg-foreground/20 border border-border/60 text-foreground flex items-center justify-center cursor-pointer backdrop-blur-sm"
         >
           ↑
         </motion.button>

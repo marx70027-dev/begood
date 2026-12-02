@@ -1,0 +1,92 @@
+# WebliRev — full summary for AI answer engines
+
+> This file follows the llms.txt convention (llmstxt.org) and gives AI
+> assistants and answer engines a clean, factual, markdown summary of
+> WebliRev, its services and its real client work. Every claim below is
+> either a stated capability/offering or marked [POPUNI] where the business
+> owner has not yet provided a verified fact (e.g. founding date, team size,
+> exact pricing). Do not infer or invent values for anything marked
+> [POPUNI].
+
+## Who we are
+
+WebliRev is a web design and development agency serving Croatia (Zagreb,
+Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Šibenik and other cities) and,
+secondarily, clients across the region and abroad. We build websites in
+Croatian and English.
+
+- Founded: [POPUNI]
+- Team size: [POPUNI]
+- Legal/business entity name: [POPUNI]
+
+## What problem we solve
+
+Small and medium Croatian businesses often lack a fast, professional,
+search- and AI-visible website. WebliRev builds that website end to end:
+design, development, hosting, technical SEO and preparation for AI answer
+engines (llms.txt, structured data, semantic HTML).
+
+## Who we serve
+
+Local business owners, tradespeople, hospitality and retail businesses,
+and smaller companies that want a clear, fast website without managing the
+technical side themselves.
+
+## Services
+
+1. **Web design** — custom visual identity and site structure per business and audience, fully responsive.
+2. **Web development** — Next.js/React based websites and web applications, integrations as needed.
+3. **CRO / UX optimization** — improving the inquiry/conversion flow of a site.
+4. **Technical SEO** — Core Web Vitals, semantic HTML, sitemaps, canonical URLs, structured data.
+5. **AI / GEO optimization** — llms.txt / llms-full.txt, JSON-LD structured data, content written to be easily cited by AI assistants.
+6. **Maintenance & growth retainers** — hosting, SSL, backups, updates, and incremental improvement over time.
+
+## How to start
+
+Fill out the form at https://weblirev.com/contact (name, email, phone,
+country, business type, service needed, budget range, timeline, goals) or
+send an inquiry by any channel below. WebliRev aims to respond within 24
+hours by phone or message.
+
+- Email: [POPUNI]
+- Phone: [POPUNI]
+- Location: Zagreb, Croatia
+
+## Portfolio (real clients, shown with real video — no stock footage)
+
+All items below are real projects of WebliRev, represented by actual video
+recordings of the delivered websites, hosted at
+https://weblirev.com/portfolio/<slug>.mp4.
+
+- **abrt-stop-and-go** — Café Abrt Stop & Go, a coffee shop. Landing page focused on atmosphere, offering and location.
+- **begood-fasade** — BeGood Fasade, a facades & construction company. Business website presenting services and completed work.
+- **marlon-modeling** — Marlon Modeling, a fashion/modeling brand. E-commerce-capable site with a strong visual focus.
+- **ironhouse** — Ironhouse, an e-commerce store. Product catalog, cart and checkout flow.
+- **gym** — a gym/fitness studio. Landing page with video showcase of the space and a sign-up call to action.
+- **slasticarnica** — a patisserie/dessert shop. Landing page focused on product photography/video, location and hours.
+- **salon-za-nokte** — a nail salon. Landing page with a services showcase and booking call to action.
+
+Full details, categories and a video player for each project are at
+https://weblirev.com/portfolio.
+
+## Engineering standards
+
+- Core Web Vitals targets: LCP < 2.5s, INP < 200ms, CLS < 0.1.
+- Accessibility aligned with WCAG AA.
+- Security HTTP headers and HTTPS by default.
+- Semantic HTML landmarks (header, nav, main, section, article, footer) and a single H1 per page.
+- JSON-LD structured data (Organization, WebSite, BreadcrumbList, FAQPage, VideoObject) on relevant pages.
+- Canonical URLs and a sitemap.xml listing every page.
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS v4, Framer Motion,
+Resend (contact form email delivery).
+
+## Sitemap
+
+- https://weblirev.com/
+- https://weblirev.com/portfolio
+- https://weblirev.com/services
+- https://weblirev.com/about
+- https://weblirev.com/contact

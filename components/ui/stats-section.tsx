@@ -31,7 +31,7 @@ export default function StatsSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-t border-white/10 py-14 px-6">
+    <section className="border-t border-border/60 py-14 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
         {t.stats.map((stat, i) => (
           <motion.div
@@ -43,10 +43,10 @@ export default function StatsSection() {
             whileHover={{ y: -4 }}
             className="text-center"
           >
-            <div className="text-3xl md:text-4xl font-black text-white mb-1">
+            <div className="text-3xl md:text-4xl font-black text-foreground mb-1">
               <Counter value={stat.value} suffix={stat.suffix} />
             </div>
-            <p className="text-white/40 text-xs md:text-sm uppercase tracking-wider">{stat.label}</p>
+            <p className="text-foreground/40 text-xs md:text-sm uppercase tracking-wider">{stat.label}</p>
           </motion.div>
         ))}
       </div>

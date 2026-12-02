@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
 import Confetti from "./confetti";
 
@@ -57,30 +57,38 @@ const BUSINESS_TYPES = [
 ];
 
 interface FormData {
+  name: string;
+  email: string;
   phone: string;
   country: string;
+  company: string;
   businessType: string;
+  serviceNeeded: string;
+  budget: string;
+  timeline: string;
+  goals: string;
   message: string;
   honey: string;
 }
 
 const PHONE_REGEX = /^\+?[\d\s\-()]{7,20}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
 export default function BusinessForm() {
   const { t } = useLanguage();
   const [form, setForm] = useState<FormData>({
-    phone: "", country: "",
-    businessType: "", message: "", honey: "",
+    name: "", email: "", phone: "", country: "", company: "",
+    businessType: "", serviceNeeded: "", budget: "", timeline: "",
+    goals: "", message: "", honey: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitCount, setSubmitCount] = useState(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useRef(0);
   const lastSubmitTime = useRef(0);
 
   useEffect(() => {
@@ -93,6 +101,7 @@ export default function BusinessForm() {
     else if (!PHONE_REGEX.test(form.phone.trim())) e.phone = t.errorPhoneInvalid;
     if (!form.country) e.country = t.errorCountryRequired;
     if (!form.businessType) e.businessType = t.errorBusinessRequired;
+    if (form.email.trim() && !EMAIL_REGEX.test(form.email.trim())) e.email = t.errorEmailInvalid;
     if (form.message.length > 1000) e.message = t.errorMessageTooLong;
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -122,9 +131,16 @@ export default function BusinessForm() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
         phone: form.phone.trim(),
         country: form.country,
+        company: form.company.trim(),
         businessType: form.businessType,
+        serviceNeeded: form.serviceNeeded,
+        budget: form.budget,
+        timeline: form.timeline,
+        goals: form.goals.trim(),
         message: form.message.trim(),
       }),
     })
@@ -150,7 +166,7 @@ export default function BusinessForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="min-h-screen bg-black flex items-center justify-center p-6"
+        className="flex items-center justify-center p-6 py-20"
       >
         <Confetti />
         <div className="text-center max-w-md">
@@ -159,21 +175,19 @@ export default function BusinessForm() {
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
             className="text-6xl mb-6"
+            aria-hidden="true"
           >
             ✅
           </motion.div>
-          <h2
-            className="text-3xl font-black text-white mb-4"
-            style={{ fontFamily: headingFont }}
-          >
+          <h2 className="text-3xl font-black text-foreground mb-4" style={{ fontFamily: headingFont }}>
             {t.thankYouTitle}
           </h2>
-          <p className="text-white/60 text-lg">{t.thankYouBody}</p>
-          <div className="mt-8 bg-white/5 border border-white/10 rounded-xl p-4 text-left">
-            <p className="text-white/40 text-xs uppercase tracking-wider mb-2">{t.yourDetails}</p>
-            <p className="text-white text-sm">📱 {form.phone}</p>
-            <p className="text-white text-sm">🌍 {form.country}</p>
-            <p className="text-white text-sm">💼 {form.businessType}</p>
+          <p className="text-foreground/60 text-lg">{t.thankYouBody}</p>
+          <div className="mt-8 bg-foreground/5 border border-border/60 rounded-xl p-4 text-left">
+            <p className="text-foreground/40 text-xs uppercase tracking-wider mb-2">{t.yourDetails}</p>
+            <p className="text-foreground text-sm">📱 {form.phone}</p>
+            <p className="text-foreground text-sm">🌍 {form.country}</p>
+            <p className="text-foreground text-sm">💼 {form.businessType}</p>
           </div>
         </div>
       </motion.div>
@@ -181,178 +195,217 @@ export default function BusinessForm() {
   }
 
   return (
-    <div id="contact-form" className="min-h-screen bg-black py-12 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-        className="max-w-2xl mx-auto"
+    <div id="contact-form" className="py-6">
+      <motion.form
+        onSubmit={handleSubmit}
+        className="relative bg-foreground/[0.03] border border-border/60 rounded-2xl p-6 md:p-8 space-y-6"
+        autoComplete="off"
+        noValidate
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.06 } },
+        }}
       >
-        <div className="text-center mb-10">
-          <span className="inline-block bg-white text-black text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
-            {t.formBadge}
-          </span>
-          <h1
-            className="text-4xl md:text-5xl font-black text-white mb-3"
-            style={{ fontFamily: headingFont }}
-          >
-            {t.formTitlePre}
-            <span className="text-white/60">{t.formTitleHighlight}</span>
-          </h1>
-          <p className="text-white/50 text-lg max-w-lg mx-auto">{t.formSubtitle}</p>
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <input
+            type="text"
+            name="website_url"
+            tabIndex={-1}
+            value={form.honey}
+            onChange={(e) => update("honey", e.target.value)}
+          />
         </div>
 
-        {/* FAQ */}
-        <div className="mb-10">
-          <h2
-            className="text-2xl font-black text-white mb-5 text-center"
-            style={{ fontFamily: headingFont }}
-          >
-            {t.faqTitle}
-          </h2>
-          <div className="space-y-2">
-            {t.faq.map((item, i) => (
-              <div
-                key={i}
-                className="border border-white/10 rounded-xl overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer hover:bg-white/[0.03] transition-colors"
-                >
-                  <span className="text-white text-sm font-bold pr-4">{item.q}</span>
-                  <motion.span
-                    animate={{ rotate: openFaq === i ? 45 : 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-white/40 text-xl flex-shrink-0"
-                  >
-                    +
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 pb-4 text-white/50 text-sm leading-relaxed">{item.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <motion.form
-          onSubmit={handleSubmit}
-          className="relative bg-white/[0.04] border border-white/10 rounded-2xl p-6 md:p-8 space-y-6"
-          autoComplete="off"
-          noValidate
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08 } },
-          }}
-        >
-          <div className="absolute -left-[9999px]" aria-hidden="true">
+        <div className="grid sm:grid-cols-2 gap-6">
+          <Field variants={fieldVariants} label={t.nameLabel}>
             <input
               type="text"
-              name="website_url"
-              tabIndex={-1}
-              value={form.honey}
-              onChange={(e) => update("honey", e.target.value)}
+              value={form.name}
+              onChange={(e) => update("name", e.target.value)}
+              placeholder={t.namePlaceholder}
+              maxLength={120}
+              className={inputClass()}
             />
-          </div>
+          </Field>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
-            <label className="block text-white/80 text-sm font-bold mb-2">
-              {t.phoneLabel} <span className="text-red-400">*</span>
-            </label>
-            <motion.input
-              whileFocus={{ scale: 1.01 }}
+          <Field variants={fieldVariants} label={t.emailLabel} error={errors.email}>
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => update("email", e.target.value)}
+              placeholder={t.emailPlaceholder}
+              maxLength={160}
+              className={inputClass(!!errors.email)}
+            />
+          </Field>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-6">
+          <Field variants={fieldVariants} label={t.phoneLabel} required error={errors.phone}>
+            <input
               type="tel"
               value={form.phone}
               onChange={(e) => update("phone", e.target.value)}
               placeholder={t.phonePlaceholder}
               maxLength={25}
-              className={`w-full bg-white/[0.06] border ${errors.phone ? "border-red-400" : "border-white/10"} rounded-xl px-4 py-3 text-white placeholder:text-white/25 focus:outline-none focus:border-white/40 transition-colors`}
+              className={inputClass(!!errors.phone)}
             />
-            {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
-          </motion.div>
+          </Field>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
-            <label className="block text-white/80 text-sm font-bold mb-2">
-              {t.countryLabel} <span className="text-red-400">*</span>
-            </label>
-            <motion.select
-              whileFocus={{ scale: 1.01 }}
+          <Field variants={fieldVariants} label={t.countryLabel} required error={errors.country}>
+            <select
               value={form.country}
               onChange={(e) => update("country", e.target.value)}
-              className={`w-full bg-white/[0.06] border ${errors.country ? "border-red-400" : "border-white/10"} rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/40 transition-colors cursor-pointer [&>option]:bg-black [&>option]:text-white`}
+              className={selectClass(!!errors.country)}
             >
               <option value="">{t.countryPlaceholder}</option>
               {COUNTRIES.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
-            </motion.select>
-            {errors.country && <p className="text-red-400 text-xs mt-1">{errors.country}</p>}
-          </motion.div>
+            </select>
+          </Field>
+        </div>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
-            <label className="block text-white/80 text-sm font-bold mb-2">
-              {t.businessLabel} <span className="text-red-400">*</span>
-            </label>
-            <motion.select
-              whileFocus={{ scale: 1.01 }}
-              value={form.businessType}
-              onChange={(e) => update("businessType", e.target.value)}
-              className={`w-full bg-white/[0.06] border ${errors.businessType ? "border-red-400" : "border-white/10"} rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/40 transition-colors cursor-pointer [&>option]:bg-black [&>option]:text-white`}
-            >
-              <option value="">{t.businessPlaceholder}</option>
-              {BUSINESS_TYPES.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
-            </motion.select>
-            {errors.businessType && <p className="text-red-400 text-xs mt-1">{errors.businessType}</p>}
-          </motion.div>
+        <Field variants={fieldVariants} label={t.companyLabel}>
+          <input
+            type="text"
+            value={form.company}
+            onChange={(e) => update("company", e.target.value)}
+            placeholder={t.companyPlaceholder}
+            maxLength={200}
+            className={inputClass()}
+          />
+        </Field>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
-            <label className="block text-white/80 text-sm font-bold mb-2">{t.messageLabel}</label>
-            <motion.textarea
-              whileFocus={{ scale: 1.01 }}
-              value={form.message}
-              onChange={(e) => update("message", e.target.value)}
-              placeholder={t.messagePlaceholder}
-              maxLength={1000}
-              rows={3}
-              className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/25 focus:outline-none focus:border-white/40 transition-colors resize-none"
-            />
-            <p className="text-white/20 text-xs text-right mt-1">{form.message.length}/1000</p>
-          </motion.div>
-
-          {submitError && <p className="text-red-400 text-sm text-center">{submitError}</p>}
-
-          <motion.button
-            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-            whileHover={{ scale: submitting || submitCount >= 5 ? 1 : 1.02 }}
-            whileTap={{ scale: submitting || submitCount >= 5 ? 1 : 0.98 }}
-            type="submit"
-            disabled={submitting || submitCount >= 5}
-            className="w-full bg-white text-black font-black text-lg py-4 rounded-xl hover:bg-white/90 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        <Field variants={fieldVariants} label={t.businessLabel} required error={errors.businessType}>
+          <select
+            value={form.businessType}
+            onChange={(e) => update("businessType", e.target.value)}
+            className={selectClass(!!errors.businessType)}
           >
-            {submitting ? t.submittingBtn : submitCount >= 5 ? t.tooManyBtn : t.submitBtn}
-          </motion.button>
+            <option value="">{t.businessPlaceholder}</option>
+            {BUSINESS_TYPES.map((b) => (
+              <option key={b} value={b}>{b}</option>
+            ))}
+          </select>
+        </Field>
 
-          <p className="text-white/20 text-xs text-center">{t.privacyNote}</p>
-        </motion.form>
-      </motion.div>
+        <div className="grid sm:grid-cols-3 gap-6">
+          <Field variants={fieldVariants} label={t.serviceNeededLabel}>
+            <select
+              value={form.serviceNeeded}
+              onChange={(e) => update("serviceNeeded", e.target.value)}
+              className={selectClass()}
+            >
+              <option value="">{t.serviceNeededPlaceholder}</option>
+              {t.serviceNeededOptions.map((o) => (
+                <option key={o} value={o}>{o}</option>
+              ))}
+            </select>
+          </Field>
+
+          <Field variants={fieldVariants} label={t.budgetLabel}>
+            <select
+              value={form.budget}
+              onChange={(e) => update("budget", e.target.value)}
+              className={selectClass()}
+            >
+              <option value="">{t.budgetPlaceholder}</option>
+              {t.budgetOptions.map((o) => (
+                <option key={o} value={o}>{o}</option>
+              ))}
+            </select>
+          </Field>
+
+          <Field variants={fieldVariants} label={t.timelineLabel}>
+            <select
+              value={form.timeline}
+              onChange={(e) => update("timeline", e.target.value)}
+              className={selectClass()}
+            >
+              <option value="">{t.timelinePlaceholder}</option>
+              {t.timelineOptions.map((o) => (
+                <option key={o} value={o}>{o}</option>
+              ))}
+            </select>
+          </Field>
+        </div>
+
+        <Field variants={fieldVariants} label={t.goalsLabel}>
+          <textarea
+            value={form.goals}
+            onChange={(e) => update("goals", e.target.value)}
+            placeholder={t.goalsPlaceholder}
+            maxLength={500}
+            rows={2}
+            className={`${inputClass()} resize-none`}
+          />
+        </Field>
+
+        <Field variants={fieldVariants} label={t.messageLabel} error={errors.message}>
+          <textarea
+            value={form.message}
+            onChange={(e) => update("message", e.target.value)}
+            placeholder={t.messagePlaceholder}
+            maxLength={1000}
+            rows={3}
+            className={`${inputClass(!!errors.message)} resize-none`}
+          />
+          <p className="text-foreground/30 text-xs text-right mt-1">{form.message.length}/1000</p>
+        </Field>
+
+        {submitError && <p className="text-red-400 text-sm text-center">{submitError}</p>}
+
+        <motion.button
+          variants={fieldVariants}
+          whileHover={{ scale: submitting || submitCount >= 5 ? 1 : 1.02 }}
+          whileTap={{ scale: submitting || submitCount >= 5 ? 1 : 0.98 }}
+          type="submit"
+          disabled={submitting || submitCount >= 5}
+          className="w-full bg-foreground text-background font-black text-lg py-4 rounded-xl hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {submitting ? t.submittingBtn : submitCount >= 5 ? t.tooManyBtn : t.submitBtn}
+        </motion.button>
+
+        <p className="text-foreground/40 text-xs text-center">{t.privacyNote}</p>
+      </motion.form>
     </div>
+  );
+}
+
+const fieldVariants = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } };
+
+function inputClass(hasError = false) {
+  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-foreground/40 transition-colors`;
+}
+
+function selectClass(hasError = false) {
+  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-foreground/40 transition-colors cursor-pointer [&>option]:bg-background [&>option]:text-foreground`;
+}
+
+function Field({
+  label,
+  required,
+  error,
+  variants,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  error?: string;
+  variants: typeof fieldVariants;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div variants={variants}>
+      <label className="block text-foreground/80 text-sm font-bold mb-2">
+        {label} {required && <span className="text-red-400">*</span>}
+      </label>
+      {children}
+      {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
+    </motion.div>
   );
 }
