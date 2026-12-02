@@ -12,6 +12,8 @@ Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Šibenik and other cities) and,
 secondarily, clients across the region and abroad. We build websites in
 Croatian and English.
 
+- Team size: 1 (solo operation).
+
 ## What problem we solve
 
 Small and medium Croatian businesses often lack a fast, professional,
