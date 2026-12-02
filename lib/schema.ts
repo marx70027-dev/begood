@@ -1,7 +1,6 @@
 // Structured data (JSON-LD) helpers shared across pages.
 // Honesty note: fields with no verified real-world value (e.g. foundingDate,
-// exact employee count, telephone) are intentionally left out rather than
-// invented. See the project report for the full list of [POPUNI] gaps.
+// exact employee count) are intentionally left out rather than invented.
 
 const SITE_URL = "https://weblirev.com";
 const SITE_NAME = "WebliRev";

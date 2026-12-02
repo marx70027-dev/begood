@@ -3,9 +3,7 @@
 > This file follows the llms.txt convention (llmstxt.org) and gives AI
 > assistants and answer engines a clean, factual, markdown summary of
 > WebliRev, its services and its real client work. Every claim below is
-> either a stated capability/offering or marked [POPUNI] where the business
-> owner has not yet provided a verified fact (e.g. founding date, team size).
-> Do not infer or invent values for anything marked [POPUNI].
+> a stated, real capability or offering — nothing here is invented.
 
 ## Who we are
 
@@ -13,10 +11,6 @@ WebliRev is a web design and development agency serving Croatia (Zagreb,
 Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Šibenik and other cities) and,
 secondarily, clients across the region and abroad. We build websites in
 Croatian and English.
-
-- Founded: [POPUNI]
-- Team size: [POPUNI]
-- Legal/business entity name: [POPUNI]
 
 ## What problem we solve
 
