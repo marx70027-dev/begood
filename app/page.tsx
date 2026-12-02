@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import CookieConsent from "@/components/ui/cookie-consent";
-import LaunchButton from "@/components/ui/launch-button";
 import AiSection from "@/components/ui/ai-section";
 import StatsSection from "@/components/ui/stats-section";
 import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
@@ -12,10 +11,9 @@ import ProcessOverview from "@/components/ui/process-overview";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS, CATEGORY_KEYS } from "@/lib/portfolio-data";
 
-type Phase = "cookie" | "rocket" | "launching" | "form";
+type Phase = "cookie" | "rocket" | "form";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
-const IDLE_END = 1.0;
 
 const CITIES = [
   "Zagreb",
@@ -60,34 +58,15 @@ export default function Home() {
       vid.currentTime = 0;
       vid.play().catch(() => {});
 
-      const onTime = () => {
-        if (phase === "rocket" && vid.currentTime >= IDLE_END) {
-          vid.currentTime = 0;
-        }
-      };
-      vid.addEventListener("timeupdate", onTime);
-      return () => vid.removeEventListener("timeupdate", onTime);
+      const onEnd = () => setPhase("form");
+      vid.addEventListener("ended", onEnd);
+      return () => vid.removeEventListener("ended", onEnd);
     }
   }, [phase]);
 
   const handleAcceptCookies = useCallback(() => {
     document.cookie = "cookies_accepted=true; max-age=31536000; path=/; SameSite=Strict";
     setPhase("rocket");
-  }, []);
-
-  const handleLaunch = useCallback(() => {
-    setPhase("launching");
-    const vid = videoRef.current;
-    if (vid) {
-      vid.currentTime = IDLE_END;
-      vid.play().catch(() => {});
-
-      const onEnd = () => {
-        setPhase("form");
-        vid.removeEventListener("ended", onEnd);
-      };
-      vid.addEventListener("ended", onEnd);
-    }
   }, []);
 
   const teaserProjects = PORTFOLIO_PROJECTS.filter((p) => TEASER_SLUGS.includes(p.slug));
@@ -97,7 +76,7 @@ export default function Home() {
       <CookieConsent visible={phase === "cookie"} onAccept={handleAcceptCookies} />
 
       <AnimatePresence>
-        {(phase === "rocket" || phase === "launching") && (
+        {phase === "rocket" && (
           <motion.div
             key="rocket-scene"
             initial={{ opacity: 0 }}
@@ -160,29 +139,6 @@ export default function Home() {
                       {t.heroEnLine}
                     </p>
                   </div>
-                  <LaunchButton onClick={handleLaunch} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Launching text */}
-            <AnimatePresence>
-              {phase === "launching" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
-                >
-                  <motion.p
-                    initial={{ scale: 2, opacity: 0 }}
-                    animate={{ scale: 1, opacity: [0, 1, 1, 0] }}
-                    transition={{ duration: 3, times: [0, 0.1, 0.6, 1] }}
-                    className="text-6xl font-black text-white drop-shadow-2xl"
-                    style={{ fontFamily: headingFont }}
-                  >
-                    Launching...
-                  </motion.p>
                 </motion.div>
               )}
             </AnimatePresence>
