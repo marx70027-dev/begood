@@ -95,53 +95,6 @@ export default function Home() {
 
             {/* Overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
-
-            {/* Title + Launch button */}
-            <AnimatePresence>
-              {phase === "rocket" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20, transition: { duration: 0.4 } }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="absolute inset-0 flex flex-col items-center justify-center z-10 px-6"
-                >
-                  <div className="text-center mb-10 max-w-2xl mx-auto px-4 relative">
-                    <div
-                      className="absolute inset-0 -z-10 blur-3xl opacity-60"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 70%)",
-                      }}
-                    />
-                    <motion.span
-                      animate={{ boxShadow: ["0 0 0px rgba(255,255,255,0)", "0 0 20px rgba(255,255,255,0.4)", "0 0 0px rgba(255,255,255,0)"] }}
-                      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="inline-block bg-white text-black text-[10px] md:text-xs font-black tracking-[3px] uppercase px-3 py-1.5 rounded-full mb-6"
-                    >
-                      WebliRev — Web Design
-                    </motion.span>
-                    {/* Decorative — the page's real <h1> lives in the
-                        always-present content below, so it survives once
-                        this intro overlay unmounts and so it is visible to
-                        clients that don't execute the launch interaction. */}
-                    <p
-                      aria-hidden="true"
-                      className="text-3xl md:text-5xl lg:text-6xl text-white mb-5 leading-tight tracking-tight drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
-                      style={{ fontFamily: headingFont }}
-                    >
-                      {t.heroTitle}
-                    </p>
-                    <p className="text-white/70 text-base md:text-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                      {t.heroSubtitle}
-                    </p>
-                    <p className="text-white/40 text-xs md:text-sm mt-4 uppercase tracking-[0.2em]">
-                      {t.heroEnLine}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
