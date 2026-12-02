@@ -35,7 +35,7 @@ const CITIES = [
 // The three videos already featured in the owned-video showcase strip above —
 // shown here as lightweight teaser cards (no second video grid) so the full
 // library stays a reason to click through to /portfolio.
-const TEASER_SLUGS = ["abrt-stop-and-go", "slasticarnica", "salon-za-nokte", "marlon-modeling"];
+const TEASER_SLUGS = ["abrt-stop-and-go", "slasticarnica", "salon-za-nokte", "marlon-modeling", "meridian"];
 
 export default function Home() {
   const { t, lang } = useLanguage();

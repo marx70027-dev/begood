@@ -24,8 +24,9 @@ Contact: https://weblirev.com/contact
 - Marlon Modeling — fashion/modeling e-commerce site
 - Ironhouse — e-commerce store
 - Gym — fitness studio landing page
-- Slastičarnica — patisserie/dessert shop landing page
-- Salon za Nokte — nail salon landing page
+- Slastičarnica (Chocolat 041) — patisserie/dessert shop landing page
+- Salon za Nokte (Aurelia) — nail salon landing page
+- Meridian — boutique real estate agency, multi-page site
 
 ## Stack
 

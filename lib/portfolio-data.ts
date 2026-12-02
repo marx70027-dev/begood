@@ -142,6 +142,23 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     },
   },
+  {
+    slug: "meridian",
+    label: "Meridian",
+    businessType: { hr: "Agencija za nekretnine", en: "Real estate agency" },
+    categories: ["web-design", "web-development", "video-showcases"],
+    gradient: "linear-gradient(135deg, #2a2420 0%, #51443a 50%, #a08860 100%)",
+    blurb: {
+      hr: {
+        problem: "Butik agencija za nekretnine trebala je stranicu koja odražava diskretan, osoban pristup s ograničenim brojem klijenata, a ne generički dojam oglasnika nekretnina.",
+        solution: "Izrađena je višestranačka stranica (O nama, Nekretnine, Usluge, Tim, Kontakt) s urednim, editorijalnim dizajnom koji komunicira povjerenje i pažnju na detalje.",
+      },
+      en: {
+        problem: "A boutique real estate agency needed a site reflecting a discreet, personal approach with a limited client list — not a generic listings-site feel.",
+        solution: "We built a multi-page site (About, Properties, Services, Team, Contact) with a clean, editorial design that communicates trust and attention to detail.",
+      },
+    },
+  },
 ];
 
 export const CATEGORY_KEYS: { id: Category; labelKey: "catWebDesign" | "catWebDevelopment" | "catLandingPages" | "catEcommerce" | "catVideoShowcases" }[] = [
