@@ -25,7 +25,7 @@ export interface PortfolioProject {
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "abrt-stop-and-go",
-    label: "Café Abrt Stop & Go",
+    label: "STOP&GO Caffe Bar",
     businessType: { hr: "Kafić", en: "Coffee shop" },
     categories: ["web-design", "landing-pages", "video-showcases"],
     gradient: "linear-gradient(135deg, #241a12 0%, #4e3524 50%, #8a6a45 100%)",

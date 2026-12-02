@@ -8,8 +8,10 @@ import AiSection from "@/components/ui/ai-section";
 import StatsSection from "@/components/ui/stats-section";
 import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
+import OwnedVideoPlayer from "@/components/ui/owned-video-player";
+import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
 import { useLanguage } from "@/lib/i18n";
-import { PORTFOLIO_PROJECTS, CATEGORY_KEYS } from "@/lib/portfolio-data";
+import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 
 type Phase = "cookie" | "rocket" | "form";
 
@@ -41,6 +43,7 @@ export default function Home() {
   const { t, lang } = useLanguage();
   const [phase, setPhase] = useState<Phase>("cookie");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeTeaser, setActiveTeaser] = useState<TheaterItem | null>(null);
 
   useEffect(() => {
     // Reads the cookie-consent cookie (external storage) on mount to skip
@@ -233,27 +236,25 @@ export default function Home() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-50px" }}
                       transition={{ duration: 0.4, delay: i * 0.08 }}
-                      className="rounded-2xl border border-border/60 p-5"
-                      style={{ background: p.gradient }}
                     >
-                      <p className="text-white/70 text-[10px] uppercase tracking-[0.2em] mb-2">
-                        {p.businessType[lang]}
-                      </p>
-                      <h3 className="text-white font-bold mb-2">{p.label}</h3>
-                      <p className="text-white/70 text-xs leading-relaxed">{p.blurb[lang].solution}</p>
-                      <div className="flex flex-wrap gap-1.5 mt-3">
-                        {p.categories.slice(0, 2).map((c) => {
-                          const key = CATEGORY_KEYS.find((ck) => ck.id === c)?.labelKey;
-                          return key ? (
-                            <span key={c} className="text-[10px] uppercase tracking-wider text-white/60 border border-white/20 rounded-full px-2 py-0.5">
-                              {t[key]}
-                            </span>
-                          ) : null;
-                        })}
-                      </div>
+                      <button
+                        type="button"
+                        className="block w-full text-left cursor-pointer"
+                        onClick={() =>
+                          setActiveTeaser({
+                            slug: p.slug,
+                            title: p.label,
+                            description: p.blurb[lang].solution,
+                          })
+                        }
+                      >
+                        <OwnedVideoPlayer slug={p.slug} title={p.label} showCaption={false} />
+                      </button>
                     </motion.div>
                   ))}
                 </div>
+
+                <VideoTheaterModal item={activeTeaser} onClose={() => setActiveTeaser(null)} closeLabel={t.closeTheater} />
 
                 <div className="text-center mt-10">
                   <Link

@@ -127,12 +127,6 @@ interface Dict {
   serviceNeededLabel: string;
   serviceNeededPlaceholder: string;
   serviceNeededOptions: string[];
-  budgetLabel: string;
-  budgetPlaceholder: string;
-  budgetOptions: string[];
-  timelineLabel: string;
-  timelinePlaceholder: string;
-  timelineOptions: string[];
   goalsLabel: string;
   goalsPlaceholder: string;
   submitBtn: string;
@@ -348,12 +342,6 @@ const dictionaries: Record<Lang, Dict> = {
       "Održavanje i rast",
       "Nisam siguran/na",
     ],
-    budgetLabel: "Okvirni budžet (opcionalno)",
-    budgetPlaceholder: "Odaberi raspon...",
-    budgetOptions: ["Do 500 €", "500 – 1.500 €", "1.500 – 5.000 €", "5.000 €+", "Nisam siguran/na"],
-    timelineLabel: "Vremenski okvir (opcionalno)",
-    timelinePlaceholder: "Odaberi okvir...",
-    timelineOptions: ["Što prije", "2–4 tjedna", "1–3 mjeseca", "Flexibilno / bez žurbe"],
     goalsLabel: "Što želiš postići? (opcionalno)",
     goalsPlaceholder: "npr. više upita, online prodaja, profesionalniji izgled...",
     submitBtn: "Pošalji upit",
@@ -610,12 +598,6 @@ const dictionaries: Record<Lang, Dict> = {
       "Maintenance & growth",
       "Not sure yet",
     ],
-    budgetLabel: "Rough budget (optional)",
-    budgetPlaceholder: "Select a range...",
-    budgetOptions: ["Under €500", "€500 – €1,500", "€1,500 – €5,000", "€5,000+", "Not sure"],
-    timelineLabel: "Timeline (optional)",
-    timelinePlaceholder: "Select a timeframe...",
-    timelineOptions: ["As soon as possible", "2–4 weeks", "1–3 months", "Flexible / no rush"],
     goalsLabel: "What do you want to achieve? (optional)",
     goalsPlaceholder: "e.g. more inquiries, online sales, a more professional look...",
     submitBtn: "Submit Request",

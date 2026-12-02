@@ -35,8 +35,6 @@ export async function POST(req: Request) {
       company,
       businessType,
       serviceNeeded,
-      budget,
-      timeline,
       goals,
       message,
     } = body;
@@ -68,8 +66,6 @@ export async function POST(req: Request) {
           ${row("Company / site", escapeHtml(company))}
           ${row("Business Type", escapeHtml(businessType))}
           ${row("Service needed", escapeHtml(serviceNeeded))}
-          ${row("Budget", escapeHtml(budget))}
-          ${row("Timeline", escapeHtml(timeline))}
           ${row("Goals", escapeHtml(goals))}
           ${row("Message", escapeHtml(message) || "—")}
         </table>

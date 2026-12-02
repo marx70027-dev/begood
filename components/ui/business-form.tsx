@@ -64,8 +64,6 @@ interface FormData {
   company: string;
   businessType: string;
   serviceNeeded: string;
-  budget: string;
-  timeline: string;
   goals: string;
   message: string;
   honey: string;
@@ -80,7 +78,7 @@ export default function BusinessForm() {
   const { t } = useLanguage();
   const [form, setForm] = useState<FormData>({
     name: "", email: "", phone: "", country: "", company: "",
-    businessType: "", serviceNeeded: "", budget: "", timeline: "",
+    businessType: "", serviceNeeded: "",
     goals: "", message: "", honey: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
@@ -138,8 +136,6 @@ export default function BusinessForm() {
         company: form.company.trim(),
         businessType: form.businessType,
         serviceNeeded: form.serviceNeeded,
-        budget: form.budget,
-        timeline: form.timeline,
         goals: form.goals.trim(),
         message: form.message.trim(),
       }),
@@ -293,46 +289,18 @@ export default function BusinessForm() {
           </select>
         </Field>
 
-        <div className="grid sm:grid-cols-3 gap-6">
-          <Field variants={fieldVariants} label={t.serviceNeededLabel}>
-            <select
-              value={form.serviceNeeded}
-              onChange={(e) => update("serviceNeeded", e.target.value)}
-              className={selectClass()}
-            >
-              <option value="">{t.serviceNeededPlaceholder}</option>
-              {t.serviceNeededOptions.map((o) => (
-                <option key={o} value={o}>{o}</option>
-              ))}
-            </select>
-          </Field>
-
-          <Field variants={fieldVariants} label={t.budgetLabel}>
-            <select
-              value={form.budget}
-              onChange={(e) => update("budget", e.target.value)}
-              className={selectClass()}
-            >
-              <option value="">{t.budgetPlaceholder}</option>
-              {t.budgetOptions.map((o) => (
-                <option key={o} value={o}>{o}</option>
-              ))}
-            </select>
-          </Field>
-
-          <Field variants={fieldVariants} label={t.timelineLabel}>
-            <select
-              value={form.timeline}
-              onChange={(e) => update("timeline", e.target.value)}
-              className={selectClass()}
-            >
-              <option value="">{t.timelinePlaceholder}</option>
-              {t.timelineOptions.map((o) => (
-                <option key={o} value={o}>{o}</option>
-              ))}
-            </select>
-          </Field>
-        </div>
+        <Field variants={fieldVariants} label={t.serviceNeededLabel}>
+          <select
+            value={form.serviceNeeded}
+            onChange={(e) => update("serviceNeeded", e.target.value)}
+            className={selectClass()}
+          >
+            <option value="">{t.serviceNeededPlaceholder}</option>
+            {t.serviceNeededOptions.map((o) => (
+              <option key={o} value={o}>{o}</option>
+            ))}
+          </select>
+        </Field>
 
         <Field variants={fieldVariants} label={t.goalsLabel}>
           <textarea

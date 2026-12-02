@@ -60,7 +60,7 @@ All items below are real projects of WebliRev, represented by actual video
 recordings of the delivered websites, hosted at
 https://weblirev.com/portfolio/<slug>.mp4.
 
-- **abrt-stop-and-go** — Café Abrt Stop & Go (STOP&GO Caffe Bar), a coffee shop. Landing page focused on atmosphere, offering and location.
+- **abrt-stop-and-go** — STOP&GO Caffe Bar, a coffee shop. Landing page focused on atmosphere, offering and location.
 - **begood-fasade** — BeGood Fasade, a facades & construction company. Business website presenting services and completed work.
 - **marlon-modeling** — Marlon Modeling, a fashion/modeling brand. E-commerce-capable site with a strong visual focus.
 - **ironhouse** — Ironhouse, an e-commerce store. Product catalog, cart and checkout flow.

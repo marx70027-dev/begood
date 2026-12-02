@@ -19,7 +19,7 @@ Contact: https://weblirev.com/contact
 
 ## Portfolio highlights (real client projects, shown with real video)
 
-- Café Abrt Stop & Go — coffee shop landing page
+- STOP&GO Caffe Bar — coffee shop landing page
 - BeGood Fasade — facades & construction business site
 - Marlon Modeling — fashion/modeling e-commerce site
 - Ironhouse — e-commerce store
