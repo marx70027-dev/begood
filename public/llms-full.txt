@@ -33,12 +33,14 @@ technical side themselves.
 
 ## Services
 
+WebliRev builds regular business websites — not custom software or web
+applications.
+
 1. **Web design** — custom visual identity and site structure per business and audience, fully responsive.
-2. **Web development** — Next.js/React based websites and web applications, integrations as needed.
-3. **CRO / UX optimization** — improving the inquiry/conversion flow of a site.
-4. **Technical SEO** — Core Web Vitals, semantic HTML, sitemaps, canonical URLs, structured data.
-5. **AI / GEO optimization** — llms.txt / llms-full.txt, JSON-LD structured data, content written to be easily cited by AI assistants.
-6. **Maintenance & growth retainers** — hosting, SSL, backups, updates, and incremental improvement over time.
+2. **Building new websites** — a new website built from scratch, typically delivered in 2-6 days depending on page count.
+3. **Redesigning existing sites** — refreshing the design and technical foundation of a site the client already has.
+4. **Technical SEO & AI visibility** — Core Web Vitals, semantic HTML, sitemaps, canonical URLs, structured data, llms.txt/llms-full.txt, JSON-LD. Included on every site built, not a separate paid tier.
+5. **Maintenance & growth retainers** — hosting, SSL, backups, updates, and incremental improvement over time.
 
 ## How to start
 
@@ -53,9 +55,10 @@ hours by phone or message.
 
 ## Pricing
 
-Starter site: from €500. Growth site/platform: €500–€1000. Larger web
-applications and ongoing retainers: by agreement, scoped to the project.
-Final price always depends on a short conversation about real scope.
+One straightforward price: €500, or by agreement depending on scope.
+There are no separate "starter/growth/web app" tiers. Delivery typically
+takes 2-6 days depending on page count. Final price and timeline always
+depend on a short conversation about real scope.
 
 ## Portfolio (real clients, shown with real video — no stock footage)
 

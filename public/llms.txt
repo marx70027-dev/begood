@@ -13,7 +13,7 @@ Contact: https://weblirev.com/contact
 
 - [Home](https://weblirev.com/): Value proposition, owned-video showcase, portfolio preview, process overview, AI/SEO authority, final CTA.
 - [Portfolio](https://weblirev.com/portfolio): Full library of real client projects with video, filterable by service type (Web Design, Web Development, Landing Pages, E-commerce, Video Showcases).
-- [Services](https://weblirev.com/services): Web design, web development, CRO/UX, technical SEO, AI/GEO optimization, maintenance & growth retainers. Includes an interactive scope & investment estimator and a plan comparison table.
+- [Services](https://weblirev.com/services): Web design, building new websites, redesigning existing ones, technical SEO & AI visibility (included on every site, not a paid tier), maintenance & growth retainers. Includes an interactive scope & investment estimator. Typical delivery: 2-6 days depending on page count. Pricing: 500 EUR, or by agreement depending on scope — one straightforward price, not tiered packages.
 - [About](https://weblirev.com/about): Philosophy, engineering standards (Core Web Vitals, accessibility, security), and an explainer on how AI and search engines read modern websites.
 - [Contact](https://weblirev.com/contact): Project inquiry form and FAQ.
 

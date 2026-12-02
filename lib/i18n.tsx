@@ -24,13 +24,6 @@ export interface ServiceItem {
   bullets: string[];
 }
 
-export interface ComparisonRow {
-  label: string;
-  starter: string;
-  growth: string;
-  webapp: string;
-}
-
 export interface GlanceItem {
   label: string;
   value: string;
@@ -190,25 +183,17 @@ interface Dict {
   estimatorProjectTypeOptions: string[];
   estimatorComplexityLabel: string;
   estimatorComplexityOptions: string[];
-  estimatorSeoTierLabel: string;
-  estimatorSeoTierOptions: string[];
   estimatorTimelineLabel: string;
   estimatorTimelineOptions: string[];
   estimatorResultTitle: string;
   estimatorResultScope: string;
   estimatorResultTimeline: string;
   estimatorResultSeo: string;
+  estimatorSeoIncludedNote: string;
   estimatorResultInvestment: string;
   estimatorInvestmentPlaceholder: string;
   estimatorDisclaimer: string;
   estimatorCta: string;
-  comparisonTag: string;
-  comparisonTitle: string;
-  comparisonSubtitle: string;
-  comparisonColStarter: string;
-  comparisonColGrowth: string;
-  comparisonColWebapp: string;
-  comparisonRows: ComparisonRow[];
 
   // About page
   aboutPageTitle: string;
@@ -357,10 +342,9 @@ const dictionaries: Record<Lang, Dict> = {
     serviceNeededPlaceholder: "Odaberi uslugu...",
     serviceNeededOptions: [
       "Web dizajn",
-      "Web razvoj",
-      "CRO / UX optimizacija",
-      "Tehnički SEO",
-      "AI / GEO optimizacija",
+      "Izrada nove web stranice",
+      "Redizajn stare stranice",
+      "Tehnički SEO i AI vidljivost",
       "Održavanje i rast",
       "Nisam siguran/na",
     ],
@@ -409,32 +393,27 @@ const dictionaries: Record<Lang, Dict> = {
     solutionLabel: "Rješenje",
 
     servicesPageTitle: "Usluge",
-    servicesPageSubtitle: "Od prve ideje do stranice koja radi za tebe — dizajn, razvoj, SEO i rast, sve na jednom mjestu.",
+    servicesPageSubtitle: "Gradimo nove web stranice i redizajniramo stare — jasan proces, brza izrada i tehnički SEO uključen u svaku stranicu.",
     services: [
       {
         title: "Web dizajn",
         desc: "Vizualni identitet i struktura stranice prilagođena tvojoj djelatnosti i publici.",
-        bullets: ["Prilagođen dizajn (ne predložak)", "Responzivno za sve uređaje", "Fokus na brzinu učitavanja"],
+        bullets: ["Prilagođen dizajn (ne predložak)", "Responzivno za sve uređaje", "Jasni pozivi na akciju (CTA)"],
       },
       {
-        title: "Web razvoj",
-        desc: "Izrada brzih, sigurnih i lako održivih web stranica i web aplikacija.",
-        bullets: ["Moderne tehnologije (Next.js/React)", "Čist, održiv kod", "Integracije po potrebi (plaćanja, forme, baze)"],
+        title: "Izrada novih web stranica",
+        desc: "Gradimo novu web stranicu za tvoj biznis od nule — obična, brza i pregledna web stranica, ne aplikacija.",
+        bullets: ["Landing stranice i poslovne web stranice", "Forma za upite uključena", "Izrada traje otprilike 2–6 dana, ovisno o broju stranica"],
       },
       {
-        title: "CRO / UX optimizacija",
-        desc: "Unapređujemo tok korisnika kroz stranicu kako bi više posjetitelja postalo upit ili kupnja.",
-        bullets: ["Jasni pozivi na akciju (CTA)", "Testiranje i unapređenje forme za upite", "Analiza ponašanja korisnika"],
+        title: "Redizajn starih stranica",
+        desc: "Ako već imaš web stranicu, osvježimo dizajn i tehnički temelj bez da kreneš od nule.",
+        bullets: ["Zadržavamo ono što već radi", "Moderniji izgled i brže učitavanje", "Isti rok izrade, 2–6 dana"],
       },
       {
-        title: "Tehnički SEO",
-        desc: "Tehnički temelji koje tražilice vole — brzina, struktura, strukturirani podaci.",
-        bullets: ["Core Web Vitals optimizacija", "Semantički HTML i meta podaci", "Sitemap, robots.txt i kanoničke URL adrese"],
-      },
-      {
-        title: "AI / GEO optimizacija",
-        desc: "Priprema stranice da je razumiju i preporučuju AI alati i asistenti za pretraživanje.",
-        bullets: ["llms.txt i llms-full.txt datoteke", "JSON-LD strukturirani podaci", "Jasan, činjenični sadržaj pogodan za citiranje"],
+        title: "Tehnički SEO i AI vidljivost",
+        desc: "Svaka stranica koju izradimo dolazi s tehničkim SEO temeljima — ovo nije dodatna stavka, nego standard.",
+        bullets: ["Core Web Vitals, semantički HTML, sitemap", "Strukturirani podaci (JSON-LD)", "llms.txt za AI alate i asistente"],
       },
       {
         title: "Održavanje i rast",
@@ -446,38 +425,20 @@ const dictionaries: Record<Lang, Dict> = {
     estimatorTitle: "Procjena opsega i investicije",
     estimatorSubtitle: "Odaberi parametre projekta za okvirni, neobvezujući sažetak opsega. Konačnu ponudu šaljemo nakon kratkog razgovora.",
     estimatorProjectTypeLabel: "Vrsta projekta",
-    estimatorProjectTypeOptions: ["Landing stranica", "Poslovna web stranica", "Web aplikacija", "E-commerce"],
-    estimatorComplexityLabel: "Broj stranica / složenost",
-    estimatorComplexityOptions: ["1 stranica", "2–5 stranica", "6–15 stranica", "15+ stranica / prilagođene funkcije"],
-    estimatorSeoTierLabel: "SEO / AI razina",
-    estimatorSeoTierOptions: ["Osnovno (tehnički temelji)", "Growth (SEO + llms.txt + JSON-LD)", "Premium (kontinuirana optimizacija)"],
+    estimatorProjectTypeOptions: ["Landing stranica", "Poslovna web stranica", "Redizajn postojeće stranice", "E-commerce"],
+    estimatorComplexityLabel: "Broj stranica",
+    estimatorComplexityOptions: ["1 stranica", "2–5 stranica", "6–10 stranica", "10+ stranica"],
     estimatorTimelineLabel: "Vremenski okvir",
     estimatorTimelineOptions: ["Standardno", "Ubrzano (express)"],
     estimatorResultTitle: "Sažetak opsega (vodič, ne ponuda)",
     estimatorResultScope: "Opseg",
     estimatorResultTimeline: "Okvirni rok",
-    estimatorResultSeo: "SEO / AI razina",
+    estimatorResultSeo: "SEO / AI vidljivost",
+    estimatorSeoIncludedNote: "Uvijek uključeno — nije dodatna stavka",
     estimatorResultInvestment: "Okvirna investicija",
-    estimatorInvestmentPlaceholder: "500 € – 1000 €, ovisno o opsegu (točna cijena po dogovoru)",
+    estimatorInvestmentPlaceholder: "500 €, ili po dogovoru ovisno o opsegu",
     estimatorDisclaimer: "Ovo je automatski generirani vodič, ne službena ponuda. Konačna cijena i rok ovise o detaljima razgovora i stvarnom opsegu posla.",
     estimatorCta: "Pretvori ovo u pravu ponudu",
-    comparisonTag: "Usporedba",
-    comparisonTitle: "Koji paket odgovara tvom biznisu?",
-    comparisonSubtitle: "Opća usporedba razina usluge — konačan opseg uvijek prilagođavamo razgovoru s tobom.",
-    comparisonColStarter: "Starter stranica",
-    comparisonColGrowth: "Growth platforma",
-    comparisonColWebapp: "Web app + retainer",
-    comparisonRows: [
-      { label: "Broj stranica", starter: "1–3", growth: "4–10", webapp: "10+ / prilagođeno" },
-      { label: "Prilagođen dizajn", starter: "Da", growth: "Da", webapp: "Da, napredni UI/UX" },
-      { label: "Tehnički SEO temelji", starter: "Da", growth: "Da, proširено", webapp: "Da, kontinuirano" },
-      { label: "llms.txt / AI vidljivost", starter: "Osnovno", growth: "Da", webapp: "Da, kontinuirano" },
-      { label: "Broj revizija", starter: "Do 2", growth: "Do 3", webapp: "Po dogovoru" },
-      { label: "Okvirni rok izrade", starter: "3–5 radnih dana", growth: "1–3 tjedna", webapp: "Po dogovoru, fazno" },
-      { label: "Hosting i održavanje", starter: "Uključeno", growth: "Uključeno", webapp: "Uključeno + retainer" },
-      { label: "Podrška nakon lansiranja", starter: "Email", growth: "Email + telefon", webapp: "Dedicirani kanal" },
-      { label: "Okvirna cijena", starter: "od 500 €", growth: "500 € – 1000 €", webapp: "Po dogovoru" },
-    ],
 
     aboutPageTitle: "O nama",
     aboutPageSubtitle: "WebliRev je agencija za izradu web stranica fokusirana na hrvatsko tržište — s tehničkim standardima koji idu ukorak s međunarodnom konkurencijom.",
@@ -645,10 +606,9 @@ const dictionaries: Record<Lang, Dict> = {
     serviceNeededPlaceholder: "Select a service...",
     serviceNeededOptions: [
       "Web design",
-      "Web development",
-      "CRO / UX optimization",
-      "Technical SEO",
-      "AI / GEO optimization",
+      "Building a new website",
+      "Redesigning an existing site",
+      "Technical SEO & AI visibility",
       "Maintenance & growth",
       "Not sure yet",
     ],
@@ -697,32 +657,27 @@ const dictionaries: Record<Lang, Dict> = {
     solutionLabel: "Solution",
 
     servicesPageTitle: "Services",
-    servicesPageSubtitle: "From the first idea to a website that works for you — design, development, SEO and growth, all in one place.",
+    servicesPageSubtitle: "We build new websites and redesign existing ones — a clear process, fast delivery, and technical SEO included on every site.",
     services: [
       {
         title: "Web design",
         desc: "A visual identity and site structure tailored to your business and audience.",
-        bullets: ["Custom design (not a template)", "Responsive on every device", "Built with load speed in mind"],
+        bullets: ["Custom design (not a template)", "Responsive on every device", "Clear calls to action"],
       },
       {
-        title: "Web development",
-        desc: "Fast, secure and easy-to-maintain websites and web applications.",
-        bullets: ["Modern stack (Next.js/React)", "Clean, maintainable code", "Integrations as needed (payments, forms, databases)"],
+        title: "Building new websites",
+        desc: "We build a new website for your business from scratch — a regular, fast, clear website, not an app.",
+        bullets: ["Landing pages and business websites", "Inquiry form included", "Delivery takes about 2–6 days, depending on page count"],
       },
       {
-        title: "CRO / UX optimization",
-        desc: "We improve the user flow through your site so more visitors become inquiries or sales.",
-        bullets: ["Clear calls to action", "Testing and improving your inquiry form", "User behavior analysis"],
+        title: "Redesigning existing sites",
+        desc: "If you already have a website, we refresh its design and technical foundation without starting from zero.",
+        bullets: ["We keep what already works", "A more modern look and faster load times", "Same delivery window, 2–6 days"],
       },
       {
-        title: "Technical SEO",
-        desc: "The technical foundations search engines love — speed, structure, structured data.",
-        bullets: ["Core Web Vitals optimization", "Semantic HTML and meta data", "Sitemap, robots.txt and canonical URLs"],
-      },
-      {
-        title: "AI / GEO optimization",
-        desc: "Preparing your site to be understood and recommended by AI tools and search assistants.",
-        bullets: ["llms.txt and llms-full.txt files", "JSON-LD structured data", "Clear, factual content suited for citation"],
+        title: "Technical SEO & AI visibility",
+        desc: "Every site we build ships with technical SEO foundations — this isn't an add-on, it's the standard.",
+        bullets: ["Core Web Vitals, semantic HTML, sitemap", "Structured data (JSON-LD)", "llms.txt for AI tools and assistants"],
       },
       {
         title: "Maintenance & growth",
@@ -734,38 +689,20 @@ const dictionaries: Record<Lang, Dict> = {
     estimatorTitle: "Scope & investment estimator",
     estimatorSubtitle: "Choose your project parameters for a rough, non-binding scope summary. We send a final quote after a short conversation.",
     estimatorProjectTypeLabel: "Project type",
-    estimatorProjectTypeOptions: ["Landing page", "Business website", "Web application", "E-commerce"],
-    estimatorComplexityLabel: "Page count / complexity",
-    estimatorComplexityOptions: ["1 page", "2–5 pages", "6–15 pages", "15+ pages / custom features"],
-    estimatorSeoTierLabel: "SEO / AI tier",
-    estimatorSeoTierOptions: ["Basic (technical foundations)", "Growth (SEO + llms.txt + JSON-LD)", "Premium (ongoing optimization)"],
+    estimatorProjectTypeOptions: ["Landing page", "Business website", "Redesign of an existing site", "E-commerce"],
+    estimatorComplexityLabel: "Page count",
+    estimatorComplexityOptions: ["1 page", "2–5 pages", "6–10 pages", "10+ pages"],
     estimatorTimelineLabel: "Timeline",
     estimatorTimelineOptions: ["Standard", "Express"],
     estimatorResultTitle: "Scope summary (a guide, not a quote)",
     estimatorResultScope: "Scope",
     estimatorResultTimeline: "Estimated timeline",
-    estimatorResultSeo: "SEO / AI tier",
+    estimatorResultSeo: "SEO / AI visibility",
+    estimatorSeoIncludedNote: "Always included — not an add-on",
     estimatorResultInvestment: "Estimated investment",
-    estimatorInvestmentPlaceholder: "€500 – €1000, depending on scope (final price by agreement)",
+    estimatorInvestmentPlaceholder: "€500, or by agreement depending on scope",
     estimatorDisclaimer: "This is an automatically generated guide, not an official quote. Final price and timeline depend on the details of our conversation and real project scope.",
     estimatorCta: "Turn this into a real quote",
-    comparisonTag: "Comparison",
-    comparisonTitle: "Which package fits your business?",
-    comparisonSubtitle: "A general comparison of service tiers — we always tailor the final scope to a conversation with you.",
-    comparisonColStarter: "Starter site",
-    comparisonColGrowth: "Growth platform",
-    comparisonColWebapp: "Web app + retainer",
-    comparisonRows: [
-      { label: "Page count", starter: "1–3", growth: "4–10", webapp: "10+ / custom" },
-      { label: "Custom design", starter: "Yes", growth: "Yes", webapp: "Yes, advanced UI/UX" },
-      { label: "Technical SEO foundations", starter: "Yes", growth: "Yes, extended", webapp: "Yes, ongoing" },
-      { label: "llms.txt / AI visibility", starter: "Basic", growth: "Yes", webapp: "Yes, ongoing" },
-      { label: "Revision rounds", starter: "Up to 2", growth: "Up to 3", webapp: "By agreement" },
-      { label: "Estimated build time", starter: "3–5 business days", growth: "1–3 weeks", webapp: "By agreement, phased" },
-      { label: "Hosting & maintenance", starter: "Included", growth: "Included", webapp: "Included + retainer" },
-      { label: "Post-launch support", starter: "Email", growth: "Email + phone", webapp: "Dedicated channel" },
-      { label: "Estimated price", starter: "from €500", growth: "€500 – €1000", webapp: "By agreement" },
-    ],
 
     aboutPageTitle: "About us",
     aboutPageSubtitle: "WebliRev is a web design agency focused on the Croatian market — built to the same technical standards as international competitors.",

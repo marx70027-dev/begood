@@ -7,18 +7,20 @@ import { useLanguage } from "@/lib/i18n";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
+// Every site is delivered in roughly 2-6 days depending on page count —
+// this isn't a tiered weeks/months schedule, just where in that range a
+// given page count tends to land.
 const TIMELINE_BY_COMPLEXITY: Record<number, { hr: string; en: string }> = {
-  0: { hr: "3–5 radnih dana", en: "3–5 business days" },
-  1: { hr: "1–2 tjedna", en: "1–2 weeks" },
-  2: { hr: "2–4 tjedna", en: "2–4 weeks" },
-  3: { hr: "4–8+ tjedana, fazno", en: "4–8+ weeks, phased" },
+  0: { hr: "2–3 dana", en: "2–3 days" },
+  1: { hr: "3–4 dana", en: "3–4 days" },
+  2: { hr: "4–5 dana", en: "4–5 days" },
+  3: { hr: "5–6 dana", en: "5–6 days" },
 };
 
 export default function ScopeEstimator() {
   const { lang, t } = useLanguage();
   const [projectType, setProjectType] = useState(0);
   const [complexity, setComplexity] = useState(0);
-  const [seoTier, setSeoTier] = useState(0);
   const [timeline, setTimeline] = useState(0);
 
   const summary = useMemo(() => {
@@ -31,9 +33,8 @@ export default function ScopeEstimator() {
     return {
       scope: `${t.estimatorProjectTypeOptions[projectType]} — ${t.estimatorComplexityOptions[complexity]}`,
       timeline: timelineText,
-      seo: t.estimatorSeoTierOptions[seoTier],
     };
-  }, [projectType, complexity, seoTier, timeline, t, lang]);
+  }, [projectType, complexity, timeline, t, lang]);
 
   return (
     <section className="border-t border-border/60 py-20 px-4 sm:px-6">
@@ -63,12 +64,6 @@ export default function ScopeEstimator() {
               onChange={setComplexity}
             />
             <EstimatorSelect
-              label={t.estimatorSeoTierLabel}
-              options={t.estimatorSeoTierOptions}
-              value={seoTier}
-              onChange={setSeoTier}
-            />
-            <EstimatorSelect
               label={t.estimatorTimelineLabel}
               options={t.estimatorTimelineOptions}
               value={timeline}
@@ -77,7 +72,7 @@ export default function ScopeEstimator() {
           </div>
 
           <motion.div
-            key={`${projectType}-${complexity}-${seoTier}-${timeline}`}
+            key={`${projectType}-${complexity}-${timeline}`}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
@@ -98,7 +93,7 @@ export default function ScopeEstimator() {
               </div>
               <div>
                 <dt className="opacity-60 text-xs uppercase tracking-wider">{t.estimatorResultSeo}</dt>
-                <dd className="font-semibold">{summary.seo}</dd>
+                <dd className="font-semibold">{t.estimatorSeoIncludedNote}</dd>
               </div>
               <div>
                 <dt className="opacity-60 text-xs uppercase tracking-wider">{t.estimatorResultInvestment}</dt>

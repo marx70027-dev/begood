@@ -36,10 +36,9 @@ export function organizationSchema() {
     inLanguage: ["hr", "en"],
     makesOffer: [
       "Web design",
-      "Web development",
-      "CRO / UX optimization",
-      "Technical SEO",
-      "AI / GEO optimization",
+      "Building new websites",
+      "Redesigning existing websites",
+      "Technical SEO & AI visibility",
       "Maintenance & growth retainers",
     ].map((name) => ({
       "@type": "Offer",
