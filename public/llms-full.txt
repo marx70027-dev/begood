@@ -4,9 +4,8 @@
 > assistants and answer engines a clean, factual, markdown summary of
 > WebliRev, its services and its real client work. Every claim below is
 > either a stated capability/offering or marked [POPUNI] where the business
-> owner has not yet provided a verified fact (e.g. founding date, team size,
-> exact pricing). Do not infer or invent values for anything marked
-> [POPUNI].
+> owner has not yet provided a verified fact (e.g. founding date, team size).
+> Do not infer or invent values for anything marked [POPUNI].
 
 ## Who we are
 
@@ -48,9 +47,15 @@ country, business type, service needed, budget range, timeline, goals) or
 send an inquiry by any channel below. WebliRev aims to respond within 24
 hours by phone or message.
 
-- Email: [POPUNI]
-- Phone: [POPUNI]
+- Email: mateostopic2703@gmail.com
+- Phone: +385 99 226 3775
 - Location: Zagreb, Croatia
+
+## Pricing
+
+Starter site: from €500. Growth site/platform: €500–€1000. Larger web
+applications and ongoing retainers: by agreement, scoped to the project.
+Final price always depends on a short conversation about real scope.
 
 ## Portfolio (real clients, shown with real video — no stock footage)
 

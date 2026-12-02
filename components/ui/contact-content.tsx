@@ -28,11 +28,19 @@ export default function ContactContent() {
               <dl className="space-y-3 text-sm">
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directEmailLabel}</dt>
-                  <dd className="text-foreground/80">{t.directEmailValue}</dd>
+                  <dd className="text-foreground/80">
+                    <a href={`mailto:${t.directEmailValue}`} className="hover:text-foreground transition-colors">
+                      {t.directEmailValue}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directPhoneLabel}</dt>
-                  <dd className="text-foreground/80">{t.directPhoneValue}</dd>
+                  <dd className="text-foreground/80">
+                    <a href={`tel:${t.directPhoneValue.replace(/\s/g, "")}`} className="hover:text-foreground transition-colors">
+                      {t.directPhoneValue}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directLocationLabel}</dt>

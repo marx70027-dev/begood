@@ -47,11 +47,15 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-foreground/60">
             <li>
               <span className="text-foreground/40">{t.footer.emailLabel}: </span>
-              {t.directEmailValue}
+              <a href={`mailto:${t.directEmailValue}`} className="hover:text-foreground transition-colors">
+                {t.directEmailValue}
+              </a>
             </li>
             <li>
               <span className="text-foreground/40">{t.footer.phoneLabel}: </span>
-              {t.directPhoneValue}
+              <a href={`tel:${t.directPhoneValue.replace(/\s/g, "")}`} className="hover:text-foreground transition-colors">
+                {t.directPhoneValue}
+              </a>
             </li>
             <li>
               <span className="text-foreground/40">{t.footer.locationLabel}: </span>
