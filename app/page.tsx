@@ -249,7 +249,7 @@ export default function Home() {
                           })
                         }
                       >
-                        <OwnedVideoPlayer slug={p.slug} title={p.label} showCaption={false} />
+                        <OwnedVideoPlayer slug={p.slug} title={p.label} showCaption={false} hideControls />
                       </button>
                     </motion.div>
                   ))}

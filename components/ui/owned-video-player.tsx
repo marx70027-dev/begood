@@ -15,6 +15,13 @@ export interface OwnedVideoPlayerProps {
   showCaption?: boolean;
   /** render a theater/expand button that calls this instead of native fullscreen */
   onExpand?: () => void;
+  /**
+   * Suppress the play/mute/fullscreen hover controls entirely. Required
+   * when this player is nested inside another <button> (e.g. a clickable
+   * card) — those controls render as <button> elements, and a <button>
+   * inside a <button> is invalid HTML that breaks hydration.
+   */
+  hideControls?: boolean;
 }
 
 /**
@@ -33,6 +40,7 @@ export default function OwnedVideoPlayer({
   autoplayPreview = false,
   showCaption = true,
   onExpand,
+  hideControls = false,
 }: OwnedVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const captionId = useId();
@@ -84,7 +92,7 @@ export default function OwnedVideoPlayer({
           Your browser does not support embedded video.
         </video>
 
-        {!autoplayPreview && (
+        {!autoplayPreview && !hideControls && (
           <div className="absolute inset-0 flex items-end justify-between p-3 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-gradient-to-t from-black/70 via-transparent to-transparent">
             <div className="flex items-center gap-2">
               <button
