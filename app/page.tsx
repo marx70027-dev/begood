@@ -90,6 +90,7 @@ export default function Home() {
             <video
               ref={videoRef}
               src="/rocket-launch.mp4"
+              poster="/rocket-launch-poster.jpg"
               muted
               playsInline
               preload="auto"
