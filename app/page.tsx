@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import CookieConsent from "@/components/ui/cookie-consent";
 import AiSection from "@/components/ui/ai-section";
 import StatsSection from "@/components/ui/stats-section";
@@ -15,7 +15,7 @@ import CircularCarousel from "@/components/ui/circular-carousel";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 
-type Phase = "cookie" | "rocket" | "form";
+type Phase = "cookie" | "form";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
@@ -39,41 +39,19 @@ const CITIES = [
 export default function Home() {
   const { t, lang } = useLanguage();
   const [phase, setPhase] = useState<Phase>("cookie");
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeTeaser, setActiveTeaser] = useState<TheaterItem | null>(null);
 
   useEffect(() => {
     // Reads the cookie-consent cookie (external storage) on mount to skip
-    // the consent screen for returning visitors, and a separate flag to
-    // skip the ~8s intro video entirely once someone has already seen it
-    // once — it should never force repeat visitors through it again.
+    // the consent screen for returning visitors.
     const accepted = document.cookie.includes("cookies_accepted=true");
-    const introSeen = document.cookie.includes("intro_seen=true");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (accepted && introSeen) setPhase("form");
-    else if (accepted) setPhase("rocket");
+    if (accepted) setPhase("form");
   }, []);
-
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-
-    if (phase === "rocket") {
-      vid.currentTime = 0;
-      vid.play().catch(() => {});
-
-      const onEnd = () => {
-        document.cookie = "intro_seen=true; max-age=31536000; path=/; SameSite=Strict";
-        setPhase("form");
-      };
-      vid.addEventListener("ended", onEnd);
-      return () => vid.removeEventListener("ended", onEnd);
-    }
-  }, [phase]);
 
   const handleAcceptCookies = useCallback(() => {
     document.cookie = "cookies_accepted=true; max-age=31536000; path=/; SameSite=Strict";
-    setPhase("rocket");
+    setPhase("form");
   }, []);
 
   const carouselItems = PORTFOLIO_PROJECTS.map((p) => ({
@@ -88,39 +66,11 @@ export default function Home() {
     <div className="flex-1 flex flex-col">
       <CookieConsent visible={phase === "cookie"} onAccept={handleAcceptCookies} />
 
-      <AnimatePresence>
-        {phase === "rocket" && (
-          <motion.div
-            key="rocket-scene"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.8 } }}
-            className="fixed inset-0 z-50 bg-black"
-          >
-            <video
-              ref={videoRef}
-              src="/rocket-launch.mp4"
-              poster="/rocket-launch-poster.jpg"
-              muted
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-
-            {/* Overlay gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/*
         Main page content. It is always present in the DOM — never
         conditionally mounted — so it is fully crawlable and accessible to
-        clients that never run the cookie/launch interaction (bots, no-JS,
-        assistive tech that skips animated overlays). While the cinematic
-        intro above is active it is only hidden visually (opacity + inert),
-        not removed, and the opaque fixed overlay covers it for human
-        visitors in the meantime.
+        clients that never run the cookie-consent interaction (bots, no-JS,
+        assistive tech). It only fades in once consent is resolved.
       */}
       <motion.div
         animate={{ opacity: phase === "form" ? 1 : 0 }}

@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
+import { Floating3DParticles } from "@/components/ui/floating-3d-particles";
 
 interface LiquidGlassHeroProps {
   title: ReactNode;
@@ -50,6 +51,7 @@ export function LiquidGlassHero({
         draggable={false}
       />
       <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+      <Floating3DParticles color="#ffffff" quantity={160} size={2.5} opacity={0.35} drift={0.3} depth={0.6} />
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
