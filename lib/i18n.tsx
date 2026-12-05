@@ -80,9 +80,6 @@ interface Dict {
   aiResultLine2: string;
   aiBullets: string[];
   aiLearnMore: string;
-  portfolioTag: string;
-  portfolioTitle: string;
-  portfolioHint: string;
   portfolioFooter: string;
   portfolioViewAll: string;
   showcaseTag: string;
@@ -283,9 +280,6 @@ const dictionaries: Record<Lang, Dict> = {
       "Čist semantički HTML i jasna hijerarhija naslova",
     ],
     aiLearnMore: "Kako AI i tražilice čitaju moderne stranice",
-    portfolioTag: "Naši radovi",
-    portfolioTitle: "Pogledaj što smo već napravili",
-    portfolioHint: "Pogledaj naš rad uživo",
     showcaseTag: "Portfolio",
     showcaseTitle: "Svi projekti, na jednom mjestu",
     showcaseHint: "Povuci ili klikni za bliži pregled",
@@ -546,9 +540,6 @@ const dictionaries: Record<Lang, Dict> = {
       "Clean semantic HTML and a clear heading hierarchy",
     ],
     aiLearnMore: "How AI and search engines read modern sites",
-    portfolioTag: "Our Work",
-    portfolioTitle: "See what we've already built",
-    portfolioHint: "See our work in action",
     showcaseTag: "Portfolio",
     showcaseTitle: "Every project, in one place",
     showcaseHint: "Drag or click for a closer look",

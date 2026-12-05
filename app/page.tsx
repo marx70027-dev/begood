@@ -8,7 +8,6 @@ import AiSection from "@/components/ui/ai-section";
 import StatsSection from "@/components/ui/stats-section";
 import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
-import OwnedVideoPlayer from "@/components/ui/owned-video-player";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
 import { VideoText } from "@/components/ui/video-text";
 import { KineticText } from "@/components/ui/kinetic-text";
@@ -36,11 +35,6 @@ const CITIES = [
   "Sisak",
   "Velika Gorica",
 ];
-
-// The three videos already featured in the owned-video showcase strip above —
-// shown here as lightweight teaser cards (no second video grid) so the full
-// library stays a reason to click through to /portfolio.
-const TEASER_SLUGS = ["abrt-stop-and-go", "slasticarnica", "salon-za-nokte", "marlon-modeling", "meridian"];
 
 export default function Home() {
   const { t, lang } = useLanguage();
@@ -81,8 +75,6 @@ export default function Home() {
     document.cookie = "cookies_accepted=true; max-age=31536000; path=/; SameSite=Strict";
     setPhase("rocket");
   }, []);
-
-  const teaserProjects = PORTFOLIO_PROJECTS.filter((p) => TEASER_SLUGS.includes(p.slug));
 
   const carouselItems = PORTFOLIO_PROJECTS.map((p) => ({
     src: `/portfolio-posters/${p.slug}.jpg`,
@@ -241,62 +233,9 @@ export default function Home() {
 
             <VideoShowcaseStrip />
 
-            {/* Portfolio preview teaser */}
-            <section className="border-t border-border/60 py-20 px-4 sm:px-6">
-              <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-10">
-                  <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
-                    {t.portfolioTag}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-3" style={{ fontFamily: headingFont }}>
-                    {t.portfolioTitle}
-                  </h2>
-                  <p className="text-foreground/50 text-sm md:text-base uppercase tracking-widest">{t.portfolioHint}</p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {teaserProjects.map((p, i) => (
-                    <motion.div
-                      key={p.slug}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 0.4, delay: i * 0.08 }}
-                    >
-                      <button
-                        type="button"
-                        className="block w-full text-left cursor-pointer"
-                        onClick={() =>
-                          setActiveTeaser({
-                            slug: p.slug,
-                            title: p.label,
-                            description: p.blurb[lang].solution,
-                          })
-                        }
-                      >
-                        <OwnedVideoPlayer slug={p.slug} title={p.label} showCaption={false} hideControls />
-                      </button>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <VideoTheaterModal item={activeTeaser} onClose={() => setActiveTeaser(null)} closeLabel={t.closeTheater} />
-
-                <div className="text-center mt-10">
-                  <Link
-                    href="/portfolio"
-                    className="inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
-                  >
-                    {t.portfolioViewAll}
-                  </Link>
-                </div>
-                <p className="text-center text-foreground/40 text-sm mt-6">{t.portfolioFooter}</p>
-              </div>
-            </section>
-
             {/* 3D rotating showcase of the full portfolio */}
             <section className="border-t border-border/60 py-20 px-4 sm:px-6">
-              <div className="max-w-6xl mx-auto">
+              <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-10">
                   <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
                     {t.showcaseTag}
@@ -306,12 +245,12 @@ export default function Home() {
                   </h2>
                   <p className="text-foreground/50 text-sm md:text-base uppercase tracking-widest">{t.showcaseHint}</p>
                 </div>
-                <div className="h-[380px] sm:h-[440px] md:h-[500px] text-foreground">
+                <div className="h-[460px] sm:h-[560px] md:h-[640px] text-foreground">
                   <CircularCarousel
                     items={carouselItems}
                     preset="cylinder"
                     intro="rise"
-                    cardWidth={220}
+                    cardWidth={280}
                     aspectRatio={1.5}
                     autoplay="drift"
                     speed={10}
@@ -327,6 +266,18 @@ export default function Home() {
                     }
                   />
                 </div>
+
+                <VideoTheaterModal item={activeTeaser} onClose={() => setActiveTeaser(null)} closeLabel={t.closeTheater} />
+
+                <div className="text-center mt-10">
+                  <Link
+                    href="/portfolio"
+                    className="inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
+                  >
+                    {t.portfolioViewAll}
+                  </Link>
+                </div>
+                <p className="text-center text-foreground/40 text-sm mt-6">{t.portfolioFooter}</p>
               </div>
             </section>
 
