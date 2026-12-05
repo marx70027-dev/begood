@@ -37,6 +37,7 @@ export async function POST(req: Request) {
       serviceNeeded,
       goals,
       message,
+      preferredCallDate,
     } = body;
 
     if (!phone?.trim() || !PHONE_REGEX.test(phone.trim())) {
@@ -67,6 +68,7 @@ export async function POST(req: Request) {
           ${row("Business Type", escapeHtml(businessType))}
           ${row("Service needed", escapeHtml(serviceNeeded))}
           ${row("Goals", escapeHtml(goals))}
+          ${row("Preferred call date", escapeHtml(preferredCallDate))}
           ${row("Message", escapeHtml(message) || "—")}
         </table>
       `,

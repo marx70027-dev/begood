@@ -125,6 +125,8 @@ interface Dict {
   companyLabel: string;
   companyPlaceholder: string;
   serviceNeededLabel: string;
+  callDateLabel: string;
+  callDatePlaceholder: string;
   serviceNeededPlaceholder: string;
   serviceNeededOptions: string[];
   goalsLabel: string;
@@ -333,6 +335,8 @@ const dictionaries: Record<Lang, Dict> = {
     companyLabel: "Tvrtka / postojeća stranica (opcionalno)",
     companyPlaceholder: "Naziv tvrtke ili trenutna web adresa",
     serviceNeededLabel: "Usluga koja te interesira (opcionalno)",
+    callDateLabel: "Preferirani datum za poziv (opcionalno)",
+    callDatePlaceholder: "Odaberi datum...",
     serviceNeededPlaceholder: "Odaberi uslugu...",
     serviceNeededOptions: [
       "Web dizajn",
@@ -590,6 +594,8 @@ const dictionaries: Record<Lang, Dict> = {
     companyLabel: "Company / existing site (optional)",
     companyPlaceholder: "Company name or current website URL",
     serviceNeededLabel: "Service you're interested in (optional)",
+    callDateLabel: "Preferred date for a call (optional)",
+    callDatePlaceholder: "Pick a date...",
     serviceNeededPlaceholder: "Select a service...",
     serviceNeededOptions: [
       "Web design",

@@ -2,8 +2,13 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
+import { hr, enUS } from "date-fns/locale";
+import { CalendarIcon } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import Confetti from "./confetti";
+import { Calendar } from "./calendar";
+import { Popover, PopoverTrigger, PopoverContent } from "./popover";
 
 const COUNTRIES = [
   "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
@@ -75,12 +80,14 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
 export default function BusinessForm() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [form, setForm] = useState<FormData>({
     name: "", email: "", phone: "", country: "", company: "",
     businessType: "", serviceNeeded: "",
     goals: "", message: "", honey: "",
   });
+  const [callDate, setCallDate] = useState<Date | undefined>(undefined);
+  const [callDateOpen, setCallDateOpen] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -138,6 +145,7 @@ export default function BusinessForm() {
         serviceNeeded: form.serviceNeeded,
         goals: form.goals.trim(),
         message: form.message.trim(),
+        preferredCallDate: callDate ? format(callDate, "yyyy-MM-dd") : "",
       }),
     })
       .then((res) => {
@@ -300,6 +308,33 @@ export default function BusinessForm() {
               <option key={o} value={o}>{o}</option>
             ))}
           </select>
+        </Field>
+
+        <Field variants={fieldVariants} label={t.callDateLabel}>
+          <Popover open={callDateOpen} onOpenChange={setCallDateOpen}>
+            <PopoverTrigger
+              render={
+                <button type="button" className={`${selectClass()} flex items-center justify-between gap-2`}>
+                  <span className={callDate ? "" : "text-foreground/35"}>
+                    {callDate ? format(callDate, "PPP", { locale: lang === "hr" ? hr : enUS }) : t.callDatePlaceholder}
+                  </span>
+                  <CalendarIcon className="size-4 text-foreground/50 shrink-0" />
+                </button>
+              }
+            />
+            <PopoverContent align="start" className="w-auto p-0">
+              <Calendar
+                mode="single"
+                selected={callDate}
+                onSelect={(d) => {
+                  setCallDate(d);
+                  setCallDateOpen(false);
+                }}
+                disabled={{ before: new Date() }}
+                locale={lang === "hr" ? hr : enUS}
+              />
+            </PopoverContent>
+          </Popover>
         </Field>
 
         <Field variants={fieldVariants} label={t.goalsLabel}>
