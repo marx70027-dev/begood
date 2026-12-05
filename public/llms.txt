@@ -1,0 +1,33 @@
+# WebliRev
+
+> Web design and development agency focused on Croatia (Zagreb, Split, Rijeka,
+> Osijek, Zadar, Pula, Dubrovnik, Šibenik and beyond), building fast,
+> accessible websites that are also readable by AI answer engines. See
+> /llms-full.txt for a longer summary with portfolio details.
+
+Location: Zagreb, Croatia — serving all of Croatia and the wider region.
+Languages: Croatian (primary), English.
+Contact: https://weblirev.com/contact
+
+## Pages
+
+- [Home](https://weblirev.com/): Value proposition, owned-video showcase, portfolio preview, process overview, AI/SEO authority, final CTA.
+- [Portfolio](https://weblirev.com/portfolio): Full library of real client projects with video, filterable by service type (Web Design, Web Development, Landing Pages, E-commerce, Video Showcases).
+- [Services](https://weblirev.com/services): Web design, building new websites, redesigning existing ones, technical SEO & AI visibility (included on every site, not a paid tier), maintenance & growth retainers. Includes an interactive scope & investment estimator. Typical delivery: 2-6 days depending on page count. Pricing: 500 EUR, or by agreement depending on scope — one straightforward price, not tiered packages.
+- [About](https://weblirev.com/about): Philosophy, engineering standards (Core Web Vitals, accessibility, security), and an explainer on how AI and search engines read modern websites.
+- [Contact](https://weblirev.com/contact): Project inquiry form and FAQ.
+
+## Portfolio highlights (real client projects, shown with real video)
+
+- STOP&GO Caffe Bar — coffee shop landing page
+- BeGood Fasade — facades & construction business site
+- Marlon Modeling — fashion/modeling e-commerce site
+- Ironhouse — e-commerce store
+- Gym — fitness studio landing page
+- Slastičarnica (Chocolat 041) — patisserie/dessert shop landing page
+- Salon za Nokte (Aurelia) — nail salon landing page
+- Meridian — boutique real estate agency, multi-page site
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion.

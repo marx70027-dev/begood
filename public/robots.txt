@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI / LLM answer-engine summary (llmstxt.org convention)
+# See: https://weblirev.com/llms.txt and https://weblirev.com/llms-full.txt
+
+Sitemap: https://weblirev.com/sitemap.xml
