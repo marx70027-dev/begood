@@ -44,6 +44,12 @@ export interface Floating3DParticlesProps extends Omit<
    * @default 0.5
    */
   depth?: number
+  /**
+   * When true, particles are pushed away from the pointer as it moves
+   * nearby, and burst outward on click/tap, settling back afterwards.
+   * @default false
+   */
+  interactive?: boolean
 }
 
 // ---------------------------------------------------------------------------
@@ -60,6 +66,9 @@ interface Particle {
   screenX: number
   screenY: number
   projectedScale: number
+  /** Extra screen-space offset from pointer repulsion / click bursts. */
+  dx: number
+  dy: number
 }
 
 // ---------------------------------------------------------------------------
@@ -69,6 +78,11 @@ interface Particle {
 const MOBILE_BREAKPOINT = 768
 const SPREAD_FACTOR = 1.2
 const MAX_DPR = 2
+const POINTER_RADIUS = 110
+const POINTER_STRENGTH = 2.4
+const CLICK_RADIUS = 220
+const CLICK_STRENGTH = 34
+const DISPLACEMENT_RELAX = 0.9
 
 function hexToRgba(hex: string, alpha: number) {
   const clean = hex.replace("#", "").trim()
@@ -119,6 +133,8 @@ function spawnParticle(
     screenX: 0,
     screenY: 0,
     projectedScale: 1,
+    dx: 0,
+    dy: 0,
   }
 }
 
@@ -133,6 +149,7 @@ export function Floating3DParticles({
   opacity = 0.3,
   drift = 0.8,
   depth = 0.5,
+  interactive = false,
   className,
   style,
   ...canvasProps
@@ -145,6 +162,8 @@ export function Floating3DParticles({
     reducedMotion: false,
     rafId: null as number | null,
   })
+  const pointerRef = React.useRef({ x: 0, y: 0, active: false })
+  const burstRef = React.useRef<{ x: number; y: number } | null>(null)
 
   // Read fresh on every frame, so recolouring (e.g. a theme switch) does not
   // tear down the effect and respawn the whole field.
@@ -204,6 +223,40 @@ export function Floating3DParticles({
       }
     }
 
+    // Pointer repulsion + click bursts: an extra screen-space offset that
+    // relaxes back to zero every frame, layered on top of the particle's
+    // own orbital/drift motion.
+    const applyInteraction = (p: Particle) => {
+      const pointer = pointerRef.current
+      if (pointer.active) {
+        const px = p.screenX - pointer.x
+        const py = p.screenY - pointer.y
+        const dist = Math.hypot(px, py)
+        if (dist > 0.001 && dist < POINTER_RADIUS) {
+          const force = (1 - dist / POINTER_RADIUS) * POINTER_STRENGTH
+          p.dx += (px / dist) * force
+          p.dy += (py / dist) * force
+        }
+      }
+
+      const burst = burstRef.current
+      if (burst) {
+        const bx = p.screenX - burst.x
+        const by = p.screenY - burst.y
+        const dist = Math.hypot(bx, by)
+        if (dist > 0.001 && dist < CLICK_RADIUS) {
+          const force = (1 - dist / CLICK_RADIUS) * CLICK_STRENGTH
+          p.dx += (bx / dist) * force
+          p.dy += (by / dist) * force
+        }
+      }
+
+      p.dx *= DISPLACEMENT_RELAX
+      p.dy *= DISPLACEMENT_RELAX
+      p.screenX += p.dx
+      p.screenY += p.dy
+    }
+
     // Animation loop: continuous 3D field rotation and buoyant drift
     const tick = () => {
       if (!s.mounted) return
@@ -256,7 +309,13 @@ export function Floating3DParticles({
         p.screenX = cx + Math.cos(p.angle) * p.radius * scale
         p.screenY = cy + p.y * scale
         p.projectedScale = scale
+
+        if (interactive) applyInteraction(p)
       }
+
+      // A click burst only pushes for a single frame; it keeps decaying
+      // afterwards purely through each particle's own relaxing `dx`/`dy`.
+      burstRef.current = null
 
       // Painter's algorithm: draw farthest particles first
       particles.sort((a, b) => a.projectedScale - b.projectedScale)
@@ -314,6 +373,34 @@ export function Floating3DParticles({
     document.addEventListener("visibilitychange", onVisibilityChange)
     mq.addEventListener("change", syncReducedMotion)
 
+    // Pointer tracking lives on `window` (not the canvas) so the canvas can
+    // stay `pointer-events-none` and never block clicks/drags on whatever
+    // sits above it; positions are converted to canvas-local coordinates.
+    const onPointerMove = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+      const inside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height
+      pointerRef.current = { x, y, active: inside }
+    }
+    const onPointerLeaveWindow = () => {
+      pointerRef.current.active = false
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+        burstRef.current = { x, y }
+      }
+    }
+    if (interactive) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true })
+      window.addEventListener("pointerdown", onPointerDown, { passive: true })
+      window.addEventListener("blur", onPointerLeaveWindow)
+      document.addEventListener("pointerleave", onPointerLeaveWindow)
+    }
+
     resize()
     s.rafId = requestAnimationFrame(tick)
 
@@ -329,8 +416,14 @@ export function Floating3DParticles({
       ioRef.current = null
       document.removeEventListener("visibilitychange", onVisibilityChange)
       mq.removeEventListener("change", syncReducedMotion)
+      if (interactive) {
+        window.removeEventListener("pointermove", onPointerMove)
+        window.removeEventListener("pointerdown", onPointerDown)
+        window.removeEventListener("blur", onPointerLeaveWindow)
+        document.removeEventListener("pointerleave", onPointerLeaveWindow)
+      }
     }
-  }, [quantity, size, opacity, drift, depth])
+  }, [quantity, size, opacity, drift, depth, interactive])
 
   return (
     <canvas

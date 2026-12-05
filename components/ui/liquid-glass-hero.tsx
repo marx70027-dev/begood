@@ -14,9 +14,6 @@ interface LiquidGlassHeroProps {
    */
   imageSrc?: string;
   shape?: "circle" | "pill";
-  scale?: number;
-  aberration?: number;
-  bevelDepth?: number;
   frost?: number;
   tint?: number;
 }
@@ -29,11 +26,8 @@ export function LiquidGlassHero({
   subtitle,
   imageSrc = PLACEHOLDER_IMAGE,
   shape = "circle",
-  scale = 48,
-  aberration = 14,
-  bevelDepth = 37,
-  frost = 0.4,
-  tint = 0.12,
+  frost = 18,
+  tint = 0.14,
 }: LiquidGlassHeroProps) {
   const constraintsRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -42,7 +36,7 @@ export function LiquidGlassHero({
   return (
     <div
       ref={constraintsRef}
-      className="relative h-[32rem] sm:h-[36rem] w-full overflow-hidden bg-neutral-900"
+      className="relative h-screen min-h-[32rem] w-full overflow-hidden bg-neutral-900"
     >
       <img
         src={imageSrc}
@@ -51,7 +45,15 @@ export function LiquidGlassHero({
         draggable={false}
       />
       <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
-      <Floating3DParticles color="#ffffff" quantity={160} size={2.5} opacity={0.35} drift={0.3} depth={0.6} />
+      <Floating3DParticles
+        color="#ffffff"
+        quantity={220}
+        size={2.5}
+        opacity={0.4}
+        drift={0.3}
+        depth={0.6}
+        interactive
+      />
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
@@ -92,9 +94,6 @@ export function LiquidGlassHero({
       >
         <LiquidGlass
           radius={size.h / 2}
-          scale={scale}
-          aberration={aberration}
-          bevelDepth={bevelDepth}
           frost={frost}
           tint={tint}
           className="size-full shadow-[0_12px_40px_rgb(0_0_0/0.25),inset_0_1px_0_rgb(255_255_255/0.5)]"
