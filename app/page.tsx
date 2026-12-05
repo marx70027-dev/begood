@@ -9,7 +9,7 @@ import StatsSection from "@/components/ui/stats-section";
 import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
-import { VideoText } from "@/components/ui/video-text";
+import { LiquidGlassHero } from "@/components/ui/liquid-glass-hero";
 import { KineticText } from "@/components/ui/kinetic-text";
 import CircularCarousel from "@/components/ui/circular-carousel";
 import { useLanguage } from "@/lib/i18n";
@@ -132,43 +132,7 @@ export default function Home() {
         className="flex-1 flex flex-col"
       >
             {/* Hero value proposition — the page's single semantic H1. */}
-            <section className="relative pt-16 pb-10 px-4 sm:px-6 text-center overflow-hidden">
-              {/* Decorative video-textured wordmark — purely visual; the
-                  real, accessible <h1> below carries the actual heading
-                  text, so this never duplicates or competes with it. */}
-              <div
-                aria-hidden="true"
-                className="relative mx-auto mb-2 h-20 w-full max-w-4xl sm:h-28 md:h-36"
-              >
-                <VideoText
-                  src="/rocket-launch.mp4"
-                  fontFamily='"Bodoni MT Black", "Bodoni MT", "Didot", Georgia, serif'
-                  fontWeight={900}
-                  fontSize={10}
-                >
-                  WebliRev
-                </VideoText>
-              </div>
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="text-3xl md:text-5xl text-foreground mb-4 leading-tight tracking-tight max-w-3xl mx-auto"
-                style={{ fontFamily: headingFont }}
-              >
-                {t.heroTitle}
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-foreground/55 text-base md:text-lg max-w-2xl mx-auto"
-              >
-                {t.heroSubtitle}
-              </motion.p>
-            </section>
+            <LiquidGlassHero title={t.heroTitle} subtitle={t.heroSubtitle} />
 
             {/* Value prop recap + CTAs */}
             <section className="py-16 px-4 sm:px-6 text-center border-y border-border/60">
