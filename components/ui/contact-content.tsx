@@ -1,13 +1,16 @@
 "use client";
 
+import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n";
 import BusinessForm from "@/components/ui/business-form";
 import FaqAccordion from "@/components/ui/faq-accordion";
+import VariableProximity from "@/components/ui/variable-proximity";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
 export default function ContactContent() {
   const { t } = useLanguage();
+  const directContactRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="flex-1 py-16 px-4 sm:px-6">
@@ -23,8 +26,17 @@ export default function ContactContent() {
           <BusinessForm />
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-border/60 bg-foreground/[0.03] p-6">
-              <h2 className="text-foreground font-bold mb-4">{t.directContactTitle}</h2>
+            <div ref={directContactRef} className="rounded-2xl border border-border/60 bg-foreground/[0.03] p-6">
+              <h2 className="text-foreground font-bold mb-4">
+                <VariableProximity
+                  label={t.directContactTitle}
+                  containerRef={directContactRef}
+                  radius={90}
+                  falloff="linear"
+                  fromFontVariationSettings="'wght' 400, 'opsz' 9"
+                  toFontVariationSettings="'wght' 900, 'opsz' 40"
+                />
+              </h2>
               <dl className="space-y-3 text-sm">
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directEmailLabel}</dt>
