@@ -47,10 +47,14 @@ export default function Home() {
 
   useEffect(() => {
     // Reads the cookie-consent cookie (external storage) on mount to skip
-    // the consent screen for returning visitors.
+    // the consent screen for returning visitors, and a separate flag to
+    // skip the ~8s intro video entirely once someone has already seen it
+    // once — it should never force repeat visitors through it again.
     const accepted = document.cookie.includes("cookies_accepted=true");
+    const introSeen = document.cookie.includes("intro_seen=true");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (accepted) setPhase("rocket");
+    if (accepted && introSeen) setPhase("form");
+    else if (accepted) setPhase("rocket");
   }, []);
 
   useEffect(() => {
@@ -61,7 +65,10 @@ export default function Home() {
       vid.currentTime = 0;
       vid.play().catch(() => {});
 
-      const onEnd = () => setPhase("form");
+      const onEnd = () => {
+        document.cookie = "intro_seen=true; max-age=31536000; path=/; SameSite=Strict";
+        setPhase("form");
+      };
       vid.addEventListener("ended", onEnd);
       return () => vid.removeEventListener("ended", onEnd);
     }
