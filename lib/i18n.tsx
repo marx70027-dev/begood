@@ -142,6 +142,7 @@ interface Dict {
   thankYouTitle: string;
   thankYouBody: string;
   yourDetails: string;
+  errorNameRequired: string;
   errorPhoneRequired: string;
   errorPhoneInvalid: string;
   errorCountryRequired: string;
@@ -362,6 +363,7 @@ const dictionaries: Record<Lang, Dict> = {
     thankYouTitle: "Hvala ti!",
     thankYouBody: "Tvoj upit je zaprimljen. Javit ćemo ti se u roku od 24 sata telefonom ili porukom.",
     yourDetails: "Tvoji podaci",
+    errorNameRequired: "Ime i prezime je obavezno",
     errorPhoneRequired: "Broj telefona je obavezan",
     errorPhoneInvalid: "Neispravan format broja",
     errorCountryRequired: "Molimo odaberi državu",
@@ -624,6 +626,7 @@ const dictionaries: Record<Lang, Dict> = {
     thankYouTitle: "Thank You!",
     thankYouBody: "Your request has been received. We will contact you within 24 hours by phone or message.",
     yourDetails: "Your Details",
+    errorNameRequired: "Full name is required",
     errorPhoneRequired: "Phone number is required",
     errorPhoneInvalid: "Invalid phone format",
     errorCountryRequired: "Please select a country",

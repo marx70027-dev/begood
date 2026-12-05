@@ -102,6 +102,7 @@ export default function BusinessForm() {
 
   const validate = useCallback((): boolean => {
     const e: Partial<Record<keyof FormData, string>> = {};
+    if (!form.name.trim()) e.name = t.errorNameRequired;
     if (!form.phone.trim()) e.phone = t.errorPhoneRequired;
     else if (!PHONE_REGEX.test(form.phone.trim())) e.phone = t.errorPhoneInvalid;
     if (!form.country) e.country = t.errorCountryRequired;
@@ -224,14 +225,14 @@ export default function BusinessForm() {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-6">
-          <Field variants={fieldVariants} label={t.nameLabel}>
+          <Field variants={fieldVariants} label={t.nameLabel} required error={errors.name}>
             <input
               type="text"
               value={form.name}
               onChange={(e) => update("name", e.target.value)}
               placeholder={t.namePlaceholder}
               maxLength={120}
-              className={inputClass()}
+              className={inputClass(!!errors.name)}
             />
           </Field>
 
