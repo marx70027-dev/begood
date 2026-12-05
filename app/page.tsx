@@ -10,6 +10,8 @@ import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
 import OwnedVideoPlayer from "@/components/ui/owned-video-player";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
+import { HexagonPattern } from "@/components/ui/hexagon-pattern";
+import { VideoText } from "@/components/ui/video-text";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 
@@ -129,16 +131,29 @@ export default function Home() {
         className="flex-1 flex flex-col"
       >
             {/* Hero value proposition — the page's single semantic H1. */}
-            <section className="pt-16 pb-10 px-4 sm:px-6 text-center">
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="inline-block bg-foreground text-background text-[10px] font-black tracking-[3px] uppercase px-3 py-1.5 rounded-full mb-6"
+            <section className="relative pt-16 pb-10 px-4 sm:px-6 text-center overflow-hidden">
+              <HexagonPattern
+                radius={36}
+                gap={6}
+                aria-hidden="true"
+                className="fill-foreground/[0.07] stroke-foreground/[0.07] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_40%,black,transparent)]"
+              />
+              {/* Decorative video-textured wordmark — purely visual; the
+                  real, accessible <h1> below carries the actual heading
+                  text, so this never duplicates or competes with it. */}
+              <div
+                aria-hidden="true"
+                className="relative mx-auto mb-2 h-20 w-full max-w-4xl sm:h-28 md:h-36"
               >
-                WebliRev — Web Design
-              </motion.span>
+                <VideoText
+                  src="/rocket-launch.mp4"
+                  fontFamily='"Bodoni MT Black", "Bodoni MT", "Didot", Georgia, serif'
+                  fontWeight={900}
+                  fontSize={10}
+                >
+                  WebliRev
+                </VideoText>
+              </div>
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
