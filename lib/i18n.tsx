@@ -85,6 +85,9 @@ interface Dict {
   portfolioHint: string;
   portfolioFooter: string;
   portfolioViewAll: string;
+  showcaseTag: string;
+  showcaseTitle: string;
+  showcaseHint: string;
 
   videoShowcaseTag: string;
   videoShowcaseTitle: string;
@@ -282,6 +285,9 @@ const dictionaries: Record<Lang, Dict> = {
     portfolioTag: "Naši radovi",
     portfolioTitle: "Pogledaj što smo već napravili",
     portfolioHint: "Pogledaj naš rad uživo",
+    showcaseTag: "Portfolio",
+    showcaseTitle: "Svi projekti, na jednom mjestu",
+    showcaseHint: "Povuci ili klikni za bliži pregled",
     portfolioFooter: "Bavimo se i drugim vrstama biznisa — javi nam se za svoju ideju.",
     portfolioViewAll: "Pogledaj cijeli portfolio",
 
@@ -541,6 +547,9 @@ const dictionaries: Record<Lang, Dict> = {
     portfolioTag: "Our Work",
     portfolioTitle: "See what we've already built",
     portfolioHint: "See our work in action",
+    showcaseTag: "Portfolio",
+    showcaseTitle: "Every project, in one place",
+    showcaseHint: "Drag or click for a closer look",
     portfolioFooter: "We also work with other types of businesses — reach out with your idea.",
     portfolioViewAll: "View the full portfolio",
 

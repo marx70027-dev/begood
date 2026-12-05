@@ -6,21 +6,33 @@ import OwnedVideoPlayer from "@/components/ui/owned-video-player";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.5, ease: "easeOut" as const },
+};
+
 export default function AboutContent() {
   const { t, lang } = useLanguage();
 
   return (
     <div className="flex-1">
-      <section className="py-16 px-4 sm:px-6">
+      <motion.section
+        className="py-16 px-4 sm:px-6"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl text-foreground mb-4" style={{ fontFamily: headingFont }}>
             {t.aboutPageTitle}
           </h1>
           <p className="text-foreground/50 text-sm md:text-base">{t.aboutPageSubtitle}</p>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-t border-border/60 py-16 px-4 sm:px-6">
+      <motion.section className="border-t border-border/60 py-16 px-4 sm:px-6" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl text-foreground mb-6" style={{ fontFamily: headingFont }}>
             {t.philosophyTitle}
@@ -33,9 +45,9 @@ export default function AboutContent() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-t border-border/60 py-16 px-4 sm:px-6 bg-foreground/[0.03]">
+      <motion.section className="border-t border-border/60 py-16 px-4 sm:px-6 bg-foreground/[0.03]" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
             {t.standardsTag}
@@ -45,17 +57,24 @@ export default function AboutContent() {
           </h2>
           <p className="text-foreground/50 text-sm mb-6">{t.standardsSubtitle}</p>
           <ul className="space-y-3">
-            {t.standardsBullets.map((b) => (
-              <li key={b} className="flex gap-3 text-foreground/70 text-sm md:text-base">
+            {t.standardsBullets.map((b, i) => (
+              <motion.li
+                key={b}
+                className="flex gap-3 text-foreground/70 text-sm md:text-base"
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+              >
                 <span className="text-foreground/40 mt-0.5" aria-hidden="true">✓</span>
                 <span>{b}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
-      </section>
+      </motion.section>
 
-      <section id="ai-search" className="border-t border-border/60 py-16 px-4 sm:px-6">
+      <motion.section id="ai-search" className="border-t border-border/60 py-16 px-4 sm:px-6" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
             {t.aiExplainerTag}
@@ -65,33 +84,47 @@ export default function AboutContent() {
           </h2>
           <p className="text-foreground/50 text-sm mb-6">{t.aiExplainerSubtitle}</p>
           <ul className="space-y-3">
-            {t.aiExplainerBullets.map((b) => (
-              <li key={b} className="flex gap-3 text-foreground/70 text-sm md:text-base">
+            {t.aiExplainerBullets.map((b, i) => (
+              <motion.li
+                key={b}
+                className="flex gap-3 text-foreground/70 text-sm md:text-base"
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+              >
                 <span className="text-foreground/40 mt-0.5" aria-hidden="true">→</span>
                 <span>{b}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-t border-border/60 py-16 px-4 sm:px-6 bg-foreground/[0.03]">
+      <motion.section className="border-t border-border/60 py-16 px-4 sm:px-6 bg-foreground/[0.03]" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl text-foreground mb-6" style={{ fontFamily: headingFont }}>
             {t.glanceTitle}
           </h2>
           <dl className="grid sm:grid-cols-2 gap-5">
-            {t.glanceItems.map((item) => (
-              <div key={item.label} className="rounded-xl border border-border/60 p-4">
+            {t.glanceItems.map((item, i) => (
+              <motion.div
+                key={item.label}
+                className="rounded-xl border border-border/60 p-4"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: i * 0.08 }}
+              >
                 <dt className="text-foreground/40 text-xs uppercase tracking-wider mb-1">{item.label}</dt>
                 <dd className="text-foreground/80 text-sm leading-relaxed">{item.value}</dd>
-              </div>
+              </motion.div>
             ))}
           </dl>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="border-t border-border/60 py-16 px-4 sm:px-6">
+      <motion.section className="border-t border-border/60 py-16 px-4 sm:px-6" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl text-foreground mb-2" style={{ fontFamily: headingFont }}>
             {t.behindScenesTitle}
@@ -110,7 +143,7 @@ export default function AboutContent() {
             />
           </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

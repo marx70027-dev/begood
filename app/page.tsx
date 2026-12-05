@@ -12,6 +12,7 @@ import OwnedVideoPlayer from "@/components/ui/owned-video-player";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
 import { VideoText } from "@/components/ui/video-text";
 import { KineticText } from "@/components/ui/kinetic-text";
+import CircularCarousel from "@/components/ui/circular-carousel";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 
@@ -82,6 +83,14 @@ export default function Home() {
   }, []);
 
   const teaserProjects = PORTFOLIO_PROJECTS.filter((p) => TEASER_SLUGS.includes(p.slug));
+
+  const carouselItems = PORTFOLIO_PROJECTS.map((p) => ({
+    src: `/portfolio-posters/${p.slug}.jpg`,
+    alt: p.label,
+    title: p.label,
+    subtitle: p.businessType[lang],
+    slug: p.slug,
+  }));
 
   return (
     <div className="flex-1 flex flex-col">
@@ -282,6 +291,42 @@ export default function Home() {
                   </Link>
                 </div>
                 <p className="text-center text-foreground/40 text-sm mt-6">{t.portfolioFooter}</p>
+              </div>
+            </section>
+
+            {/* 3D rotating showcase of the full portfolio */}
+            <section className="border-t border-border/60 py-20 px-4 sm:px-6">
+              <div className="max-w-6xl mx-auto">
+                <div className="text-center mb-10">
+                  <span className="inline-block bg-foreground text-background text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
+                    {t.showcaseTag}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-3" style={{ fontFamily: headingFont }}>
+                    {t.showcaseTitle}
+                  </h2>
+                  <p className="text-foreground/50 text-sm md:text-base uppercase tracking-widest">{t.showcaseHint}</p>
+                </div>
+                <div className="h-[380px] sm:h-[440px] md:h-[500px] text-foreground">
+                  <CircularCarousel
+                    items={carouselItems}
+                    preset="cylinder"
+                    intro="rise"
+                    cardWidth={220}
+                    aspectRatio={1.5}
+                    autoplay="drift"
+                    speed={10}
+                    captions
+                    fadeColor="var(--background)"
+                    onItemClick={(item) =>
+                      setActiveTeaser({
+                        slug: item.slug ?? "",
+                        title: item.title ?? "",
+                        description:
+                          PORTFOLIO_PROJECTS.find((p) => p.slug === item.slug)?.blurb[lang].solution ?? "",
+                      })
+                    }
+                  />
+                </div>
               </div>
             </section>
 
