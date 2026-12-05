@@ -10,8 +10,8 @@ import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
 import OwnedVideoPlayer from "@/components/ui/owned-video-player";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
-import { HexagonPattern } from "@/components/ui/hexagon-pattern";
 import { VideoText } from "@/components/ui/video-text";
+import { KineticText } from "@/components/ui/kinetic-text";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 
@@ -132,12 +132,6 @@ export default function Home() {
       >
             {/* Hero value proposition — the page's single semantic H1. */}
             <section className="relative pt-16 pb-10 px-4 sm:px-6 text-center overflow-hidden">
-              <HexagonPattern
-                radius={36}
-                gap={6}
-                aria-hidden="true"
-                className="fill-foreground/[0.07] stroke-foreground/[0.07] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_40%,black,transparent)]"
-              />
               {/* Decorative video-textured wordmark — purely visual; the
                   real, accessible <h1> below carries the actual heading
                   text, so this never duplicates or competes with it. */}
@@ -194,7 +188,7 @@ export default function Home() {
                 className="text-2xl md:text-3xl text-foreground mb-3"
                 style={{ fontFamily: headingFont }}
               >
-                {t.citiesTitle}
+                <KineticText as="span" text={t.citiesTitle} className="justify-center" />
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
