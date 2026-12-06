@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, Shuffle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { PORTFOLIO_PROJECTS, CATEGORY_KEYS, Category } from "@/lib/portfolio-data";
 import OwnedVideoPlayer from "@/components/ui/owned-video-player";
@@ -36,6 +36,13 @@ export default function PortfolioExplorer() {
     }
     return items;
   }, [filter, query, sort, lang]);
+
+  const handleSurprise = () => {
+    const pool = filtered.length ? filtered : PORTFOLIO_PROJECTS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
+    setActive({ slug: pick.slug, title: pick.label, description: pick.blurb[lang].solution });
+  };
 
   return (
     <div>
@@ -82,6 +89,14 @@ export default function PortfolioExplorer() {
               <option value="az">{t.sortAz}</option>
             </select>
           </label>
+          <button
+            type="button"
+            onClick={handleSurprise}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border/60 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-foreground/60 transition-colors hover:text-foreground hover:border-foreground/40 cursor-pointer"
+          >
+            <Shuffle className="size-3.5" aria-hidden="true" />
+            {t.surpriseMe}
+          </button>
         </div>
       </div>
 

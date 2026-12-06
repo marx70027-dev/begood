@@ -223,6 +223,20 @@ export default function Home() {
               </div>
             </section>
 
+            {/* Big editorial statement divider */}
+            <section className="border-t border-border/60 py-24 px-4 sm:px-6 text-center overflow-hidden">
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7 }}
+                className="text-3xl sm:text-5xl md:text-6xl text-foreground leading-[1.05] tracking-tight max-w-4xl mx-auto"
+                style={{ fontFamily: headingFont }}
+              >
+                {t.editorialStatement}
+              </motion.p>
+            </section>
+
             {/* Final high-conversion CTA */}
             <section className="border-t border-border/60 py-20 px-4 sm:px-6 text-center bg-foreground/[0.03]">
               <h2 className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-3" style={{ fontFamily: headingFont }}>

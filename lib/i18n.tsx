@@ -99,6 +99,8 @@ interface Dict {
   socialProofTitle: string;
   socialProofBullets: string[];
 
+  editorialStatement: string;
+
   homeCtaTitle: string;
   homeCtaSubtitle: string;
   homeCtaPrimary: string;
@@ -162,6 +164,7 @@ interface Dict {
   sortLabel: string;
   sortDefault: string;
   sortAz: string;
+  surpriseMe: string;
   noResults: string;
   watchVideo: string;
   closeTheater: string;
@@ -312,6 +315,8 @@ const dictionaries: Record<Lang, Dict> = {
       "Hosting, održavanje i sigurnosne kopije uključeni, bez iznenađenja.",
     ],
 
+    editorialStatement: "Jedna ideja. Jedna stranica. Jedan rok koji se poštuje.",
+
     homeCtaTitle: "Spreman/na za svoju web stranicu?",
     homeCtaSubtitle: "Ispuni kratku formu i javit ćemo ti se s prilagođenim prijedlogom u roku od 24 sata.",
     homeCtaPrimary: "Zatraži besplatnu ponudu",
@@ -381,6 +386,7 @@ const dictionaries: Record<Lang, Dict> = {
     sortLabel: "Sortiraj",
     sortDefault: "Zadano",
     sortAz: "Naziv A-Z",
+    surpriseMe: "Iznenadi me",
     noResults: "Nema projekata koji odgovaraju filtru.",
     watchVideo: "Pogledaj video",
     closeTheater: "Zatvori",
@@ -574,6 +580,8 @@ const dictionaries: Record<Lang, Dict> = {
       "Hosting, maintenance and backups included, no surprises.",
     ],
 
+    editorialStatement: "One idea. One site. One deadline we actually keep.",
+
     homeCtaTitle: "Ready for your website?",
     homeCtaSubtitle: "Fill out a short form and we'll get back to you with a tailored proposal within 24 hours.",
     homeCtaPrimary: "Get a free quote",
@@ -643,6 +651,7 @@ const dictionaries: Record<Lang, Dict> = {
     sortLabel: "Sort",
     sortDefault: "Default",
     sortAz: "Name A-Z",
+    surpriseMe: "Surprise me",
     noResults: "No projects match this filter.",
     watchVideo: "Watch video",
     closeTheater: "Close",
