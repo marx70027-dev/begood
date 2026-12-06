@@ -6,6 +6,7 @@ import Navbar from "@/components/ui/navbar";
 import Footer from "@/components/ui/footer";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import { HexagonPattern } from "@/components/ui/hexagon-pattern";
+import CursorGlow from "@/components/ui/cursor-glow";
 import BackToTop from "@/components/ui/back-to-top";
 import StickyCta from "@/components/ui/sticky-cta";
 import JsonLd from "@/components/ui/json-ld";
@@ -83,6 +84,7 @@ export default function RootLayout({
           aria-hidden="true"
           className="fixed inset-0 -z-10 fill-foreground/[0.05] stroke-foreground/[0.05]"
         />
+        <CursorGlow />
         <JsonLd data={rootJsonLd} />
         <Providers>
           <ScrollProgress />

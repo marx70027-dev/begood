@@ -166,6 +166,8 @@ interface Dict {
   watchVideo: string;
   closeTheater: string;
   resultsCount: (n: number) => string;
+  copyLabel: string;
+  copiedLabel: string;
   problemLabel: string;
   solutionLabel: string;
 
@@ -382,6 +384,8 @@ const dictionaries: Record<Lang, Dict> = {
     noResults: "Nema projekata koji odgovaraju filtru.",
     watchVideo: "Pogledaj video",
     closeTheater: "Zatvori",
+    copyLabel: "Kopiraj",
+    copiedLabel: "Kopirano!",
     resultsCount: (n: number) => `${n} ${n === 1 ? "projekt" : "projekata"}`,
     problemLabel: "Problem",
     solutionLabel: "Rješenje",
@@ -642,6 +646,8 @@ const dictionaries: Record<Lang, Dict> = {
     noResults: "No projects match this filter.",
     watchVideo: "Watch video",
     closeTheater: "Close",
+    copyLabel: "Copy",
+    copiedLabel: "Copied!",
     resultsCount: (n: number) => `${n} project${n === 1 ? "" : "s"}`,
     problemLabel: "Problem",
     solutionLabel: "Solution",

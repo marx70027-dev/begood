@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/i18n";
 import BusinessForm from "@/components/ui/business-form";
 import FaqAccordion from "@/components/ui/faq-accordion";
 import VariableProximity from "@/components/ui/variable-proximity";
+import CopyButton from "@/components/ui/copy-button";
 
 const headingFont = "'Bodoni MT Black', 'Bodoni MT', 'Didot', 'Georgia', serif";
 
@@ -40,23 +41,28 @@ export default function ContactContent() {
               <dl className="space-y-3 text-sm">
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directEmailLabel}</dt>
-                  <dd className="text-foreground/80">
+                  <dd className="flex items-center justify-between gap-2 text-foreground/80">
                     <a href={`mailto:${t.directEmailValue}`} className="hover:text-foreground transition-colors">
                       {t.directEmailValue}
                     </a>
+                    <CopyButton value={t.directEmailValue} />
                   </dd>
                 </div>
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directPhoneLabel}</dt>
-                  <dd className="text-foreground/80">
+                  <dd className="flex items-center justify-between gap-2 text-foreground/80">
                     <a href={`tel:${t.directPhoneValue.replace(/\s/g, "")}`} className="hover:text-foreground transition-colors">
                       {t.directPhoneValue}
                     </a>
+                    <CopyButton value={t.directPhoneValue} />
                   </dd>
                 </div>
                 <div>
                   <dt className="text-foreground/40 text-xs uppercase tracking-wider">{t.directLocationLabel}</dt>
-                  <dd className="text-foreground/80">{t.directLocationValue}</dd>
+                  <dd className="flex items-center justify-between gap-2 text-foreground/80">
+                    <span>{t.directLocationValue}</span>
+                    <CopyButton value={t.directLocationValue} />
+                  </dd>
                 </div>
               </dl>
             </div>
