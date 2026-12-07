@@ -71,6 +71,8 @@ interface Dict {
   citiesTitle: string;
   citiesSubtitle: string;
   citiesCount: string;
+  globeTitle: string;
+  globeSubtitle: string;
   stats: StatItem[];
   aiTag: string;
   aiTitle: string;
@@ -266,6 +268,8 @@ const dictionaries: Record<Lang, Dict> = {
     citiesTitle: "Radimo u svim gradovima",
     citiesSubtitle: "Bez obzira jesi li u glavnom gradu ili manjem mjestu — dolazimo do tebe, online i uživo.",
     citiesCount: "14+ gradova diljem Hrvatske",
+    globeTitle: "Od Zagreba do najmanjeg mjesta",
+    globeSubtitle: "Udaljenost nije problem — klijente upoznajemo online, a posao obavljamo jednako kvalitetno bez obzira gdje se nalaziš.",
     stats: [
       { value: 14, suffix: "+", label: "Gradova pokriveno" },
       { value: 24, suffix: "h", label: "Vrijeme odgovora" },
@@ -531,6 +535,8 @@ const dictionaries: Record<Lang, Dict> = {
     citiesTitle: "We work in every city",
     citiesSubtitle: "Whether you're in the capital or a smaller town — we come to you, online and in person.",
     citiesCount: "14+ cities across Croatia",
+    globeTitle: "From Zagreb to the smallest town",
+    globeSubtitle: "Distance isn't a problem — we meet clients online and deliver the same quality no matter where you are.",
     stats: [
       { value: 14, suffix: "+", label: "Cities covered" },
       { value: 24, suffix: "h", label: "Response time" },

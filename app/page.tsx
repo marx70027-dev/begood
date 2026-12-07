@@ -10,6 +10,7 @@ import VideoShowcaseStrip from "@/components/ui/video-showcase-strip";
 import ProcessOverview from "@/components/ui/process-overview";
 import VideoTheaterModal, { TheaterItem } from "@/components/ui/video-theater-modal";
 import { LiquidGlassHero } from "@/components/ui/liquid-glass-hero";
+import GlobeDemo from "@/components/globe-demo";
 import { KineticText } from "@/components/ui/kinetic-text";
 import CircularCarousel from "@/components/ui/circular-carousel";
 import { useLanguage } from "@/lib/i18n";
@@ -83,6 +84,8 @@ export default function Home() {
       >
             {/* Hero value proposition — the page's single semantic H1. */}
             <LiquidGlassHero title={t.heroTitle} subtitle={t.heroSubtitle} />
+
+            <GlobeDemo />
 
             {/* Value prop recap + CTAs */}
             <section className="py-16 px-4 sm:px-6 text-center border-y border-border/60">
