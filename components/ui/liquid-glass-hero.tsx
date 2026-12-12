@@ -1,50 +1,17 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { LiquidGlass } from "@/components/ui/liquid-glass";
+import { type ReactNode } from "react";
+import { motion } from "framer-motion";
 import { Floating3DParticles } from "@/components/ui/floating-3d-particles";
 
 interface LiquidGlassHeroProps {
   title: ReactNode;
   subtitle: ReactNode;
-  /**
-   * Background photo behind the glass. Defaults to a placeholder stock shot
-   * until a real WebliRev photo replaces it.
-   */
-  imageSrc?: string;
-  shape?: "circle" | "pill";
-  frost?: number;
-  tint?: number;
 }
 
-const PLACEHOLDER_IMAGE =
-  "https://assets.aceternity.com/screenshots/colourful-office.webp";
-
-export function LiquidGlassHero({
-  title,
-  subtitle,
-  imageSrc = PLACEHOLDER_IMAGE,
-  shape = "circle",
-  frost = 18,
-  tint = 0.14,
-}: LiquidGlassHeroProps) {
-  const constraintsRef = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const size = shape === "pill" ? { w: 320, h: 120 } : { w: 200, h: 200 };
-
+export function LiquidGlassHero({ title, subtitle }: LiquidGlassHeroProps) {
   return (
-    <div
-      ref={constraintsRef}
-      className="relative h-screen min-h-[32rem] w-full overflow-hidden bg-neutral-900"
-    >
-      <img
-        src={imageSrc}
-        alt=""
-        className="absolute inset-0 size-full object-cover"
-        draggable={false}
-      />
-      <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+    <div className="relative h-screen min-h-[32rem] w-full overflow-hidden bg-neutral-900">
       <Floating3DParticles
         color="#ffffff"
         quantity={220}
@@ -79,26 +46,6 @@ export function LiquidGlassHero({
           ))}
         </div>
       </div>
-      <motion.div
-        drag
-        dragConstraints={constraintsRef}
-        dragElastic={0.1}
-        whileDrag={reduceMotion ? undefined : { scale: 1.04 }}
-        className="absolute top-1/2 left-1/2 cursor-grab touch-none active:cursor-grabbing"
-        style={{
-          width: size.w,
-          height: size.h,
-          marginLeft: -size.w / 2,
-          marginTop: -size.h / 2,
-        }}
-      >
-        <LiquidGlass
-          radius={size.h / 2}
-          frost={frost}
-          tint={tint}
-          className="size-full shadow-[0_12px_40px_rgb(0_0_0/0.25),inset_0_1px_0_rgb(255_255_255/0.5)]"
-        />
-      </motion.div>
     </div>
   );
 }
