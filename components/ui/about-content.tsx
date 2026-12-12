@@ -137,9 +137,9 @@ export default function AboutContent() {
             transition={{ duration: 0.4 }}
           >
             <OwnedVideoPlayer
-              slug="begood-fasade"
-              title="BeGood Fasade"
-              description={lang === "hr" ? "Fasade i gradnja — primjer izrade stranice iz portfolija." : "Facades & construction — a build example from the portfolio."}
+              slug="marlon-modeling"
+              title="Marlon Modeling"
+              description={lang === "hr" ? "Modna / modeling agencija — primjer izrade stranice iz portfolija." : "Fashion / modeling agency — a build example from the portfolio."}
             />
           </motion.div>
         </div>

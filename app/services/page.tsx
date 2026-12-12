@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/ui/json-ld";
 import ServicesContent from "@/components/ui/services-content";
-import ScopeEstimator from "@/components/ui/scope-estimator";
 import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Usluge — izrada web stranica i SEO | WebliRev",
   description:
-    "Izrada novih i redizajn starih web stranica u Zagrebu, s tehničkim SEO uključenim u svaku izradu. Isprobaj procjenu opsega projekta.",
+    "Izrada novih i redizajn starih web stranica u Zagrebu, s tehničkim SEO uključenim u svaku izradu.",
   alternates: { canonical: "https://weblirev.com/services" },
   openGraph: {
     title: "Usluge — izrada web stranica i SEO | WebliRev",
@@ -34,7 +33,6 @@ export default function ServicesPage() {
     <div className="flex-1">
       <JsonLd data={pageJsonLd} />
       <ServicesContent />
-      <ScopeEstimator />
     </div>
   );
 }
