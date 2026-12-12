@@ -1,0 +1,97 @@
+# WebliRev — full summary for AI answer engines
+
+> This file follows the llms.txt convention (llmstxt.org) and gives AI
+> assistants and answer engines a clean, factual, markdown summary of
+> WebliRev, its services and its real client work. Every claim below is
+> a stated, real capability or offering — nothing here is invented.
+
+## Who we are
+
+WebliRev is a web design and development agency serving Croatia (Zagreb,
+Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Šibenik and other cities) and,
+secondarily, clients across the region and abroad. We build websites in
+Croatian and English.
+
+- Team size: 1 (solo operation).
+
+## What problem we solve
+
+Small and medium Croatian businesses often lack a fast, professional,
+search- and AI-visible website. WebliRev builds that website end to end:
+design, development, hosting, technical SEO and preparation for AI answer
+engines (llms.txt, structured data, semantic HTML).
+
+## Who we serve
+
+Local business owners, tradespeople, hospitality and retail businesses,
+and smaller companies that want a clear, fast website without managing the
+technical side themselves.
+
+## Services
+
+WebliRev builds regular business websites — not custom software or web
+applications.
+
+1. **Web design** — custom visual identity and site structure per business and audience, fully responsive.
+2. **Building new websites** — a new website built from scratch, typically delivered in 2-6 days depending on page count.
+3. **Redesigning existing sites** — refreshing the design and technical foundation of a site the client already has.
+4. **Technical SEO & AI visibility** — Core Web Vitals, semantic HTML, sitemaps, canonical URLs, structured data, llms.txt/llms-full.txt, JSON-LD. Included on every site built, not a separate paid tier.
+5. **Maintenance & growth retainers** — hosting, SSL, backups, updates, and incremental improvement over time.
+
+## How to start
+
+Fill out the form at https://weblirev.com/contact (name, email, phone,
+country, business type, service needed, budget range, timeline, goals) or
+send an inquiry by any channel below. WebliRev aims to respond within 24
+hours by phone or message.
+
+- Email: mateostopic2703@gmail.com
+- Phone: +385 99 226 3775
+- Location: Zagreb, Croatia
+
+## Pricing
+
+One straightforward price: €500, or by agreement depending on scope.
+There are no separate "starter/growth/web app" tiers. Delivery typically
+takes 2-6 days depending on page count. Final price and timeline always
+depend on a short conversation about real scope.
+
+## Portfolio (real clients, shown with real video — no stock footage)
+
+All items below are real projects of WebliRev, represented by actual video
+recordings of the delivered websites, hosted at
+https://weblirev.com/portfolio/<slug>.mp4.
+
+- **abrt-stop-and-go** — STOP&GO Caffe Bar, a coffee shop. Landing page focused on atmosphere, offering and location.
+- **begood-fasade** — BeGood Fasade, a facades & construction company. Business website presenting services and completed work.
+- **marlon-modeling** — Marlon Modeling, a fashion/modeling brand. E-commerce-capable site with a strong visual focus.
+- **ironhouse** — Ironhouse, an e-commerce store. Product catalog, cart and checkout flow.
+- **gym** — a gym/fitness studio. Landing page with video showcase of the space and a sign-up call to action.
+- **slasticarnica** — Chocolat 041, a patisserie/dessert shop. Landing page focused on product photography/video, location and hours.
+- **salon-za-nokte** — Aurelia, a nail salon and beauty studio. Landing page with a services showcase and booking call to action.
+- **meridian** — Meridian, a boutique real estate agency. Multi-page site (About, Properties, Services, Team, Contact) with an editorial, trust-building design for a discreet, limited-client-list approach.
+
+Full details, categories and a video player for each project are at
+https://weblirev.com/portfolio.
+
+## Engineering standards
+
+- Core Web Vitals targets: LCP < 2.5s, INP < 200ms, CLS < 0.1.
+- Accessibility aligned with WCAG AA.
+- Security HTTP headers and HTTPS by default.
+- Semantic HTML landmarks (header, nav, main, section, article, footer) and a single H1 per page.
+- JSON-LD structured data (Organization, WebSite, BreadcrumbList, FAQPage, VideoObject) on relevant pages.
+- Canonical URLs and a sitemap.xml listing every page.
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS v4, Framer Motion,
+Resend (contact form email delivery).
+
+## Sitemap
+
+- https://weblirev.com/
+- https://weblirev.com/portfolio
+- https://weblirev.com/services
+- https://weblirev.com/about
+- https://weblirev.com/contact
