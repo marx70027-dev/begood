@@ -59,7 +59,7 @@ export default function VideoTheaterModal({
               type="button"
               onClick={onClose}
               aria-label={closeLabel}
-              className="absolute -top-11 right-0 inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm cursor-pointer"
+              className="press-feedback absolute -top-11 right-0 inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm cursor-pointer transition-colors"
             >
               <X className="size-4" /> {closeLabel}
             </button>

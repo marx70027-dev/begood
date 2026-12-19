@@ -40,7 +40,7 @@ export default function VideoShowcaseStrip() {
             >
               <button
                 type="button"
-                className="block w-full text-left cursor-pointer"
+                className="hover-lift block w-full text-left cursor-pointer"
                 onClick={() =>
                   setActive({
                     slug: p.slug,

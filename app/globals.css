@@ -146,3 +146,56 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Shared motion tokens — one place for the curves/durations used across
+   every interactive element below, instead of hand-typed one-offs per
+   component. */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer utilities {
+  /* Press feedback for any clickable control — button, link-as-button,
+     filter pill, card. Subtle (never scale(0)), transform-only. */
+  .press-feedback {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+  .press-feedback:active {
+    transform: scale(0.97);
+  }
+
+  /* A card/tile that should read as liftable on hover, transform-only. */
+  .hover-lift {
+    transition: transform 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hover-lift:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* Animated underline that grows from the left on hover — for plain text
+     links (footer, nav) where a scale/press effect would look wrong. */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover::after {
+      transform: scaleX(1);
+    }
+  }
+}

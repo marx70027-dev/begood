@@ -319,7 +319,9 @@ export default function BusinessForm() {
                   <span className={callDate ? "" : "text-foreground/35"}>
                     {callDate ? format(callDate, "PPP", { locale: lang === "hr" ? hr : enUS }) : t.callDatePlaceholder}
                   </span>
-                  <CalendarIcon className="size-4 text-foreground/50 shrink-0" />
+                  <CalendarIcon
+                    className={`size-4 text-foreground/50 shrink-0 transition-transform duration-200 ${callDateOpen ? "rotate-12 scale-110" : ""}`}
+                  />
                 </button>
               }
             />
@@ -383,11 +385,11 @@ export default function BusinessForm() {
 const fieldVariants = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } };
 
 function inputClass(hasError = false) {
-  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-foreground/40 transition-colors`;
+  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground placeholder:text-foreground/35 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10`;
 }
 
 function selectClass(hasError = false) {
-  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-foreground/40 transition-colors cursor-pointer [&>option]:bg-background [&>option]:text-foreground`;
+  return `w-full bg-foreground/[0.05] border ${hasError ? "border-red-400" : "border-border/60"} rounded-xl px-4 py-3 text-foreground transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 cursor-pointer [&>option]:bg-background [&>option]:text-foreground`;
 }
 
 function Field({

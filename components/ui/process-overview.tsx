@@ -27,7 +27,7 @@ export default function ProcessOverview() {
           {t.processSteps.map((step) => (
             <li
               key={step.step}
-              className="flex flex-col rounded-2xl border border-border/60 bg-background/90 p-4"
+              className="hover-lift flex flex-col rounded-2xl border border-border/60 bg-background/90 p-4 transition-colors hover:border-foreground/30"
             >
               <span className="text-foreground/30 text-2xl font-black" style={{ fontFamily: headingFont }}>
                 {step.step}

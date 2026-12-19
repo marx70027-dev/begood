@@ -58,7 +58,11 @@ export default function Navbar() {
           aria-label="Primary"
           className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 h-16"
         >
-          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="WebliRev — home">
+          <Link
+            href="/"
+            className="flex items-center gap-2 shrink-0 press-feedback"
+            aria-label="WebliRev — home"
+          >
             <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <path
                 d="M5 15 L27 85 L40 45 L28 15 Z M40 45 L53 85 L65 45 L53 15 L40 45 Z M65 45 L78 85 L95 15 L78 15 Z"
@@ -81,7 +85,7 @@ export default function Navbar() {
                   <Link
                     href={r.href}
                     aria-current={active ? "page" : undefined}
-                    className={`px-3 py-2 rounded-lg transition-colors ${
+                    className={`press-feedback px-3 py-2 rounded-lg transition-colors ${
                       active
                         ? "text-foreground bg-foreground/10"
                         : "text-foreground/60 hover:text-foreground hover:bg-foreground/5"
@@ -99,7 +103,7 @@ export default function Navbar() {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-foreground text-background text-sm font-bold px-4 py-2 hover:opacity-85 transition-opacity"
+              className="press-feedback inline-flex items-center justify-center rounded-full bg-foreground text-background text-sm font-bold px-4 py-2 hover:opacity-85 transition-opacity"
             >
               {t.nav.ctaButton}
             </Link>
@@ -107,12 +111,23 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-foreground"
+            className="press-feedback md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-foreground"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={open ? "close" : "open"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="inline-flex"
+              >
+                {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </nav>
       </header>
@@ -136,7 +151,7 @@ export default function Navbar() {
                 type="button"
                 aria-label={t.nav.closeMenu}
                 onClick={() => setOpen(false)}
-                className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-lg text-foreground"
+                className="press-feedback absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-lg text-foreground"
               >
                 <X className="size-5" />
               </button>
@@ -146,7 +161,7 @@ export default function Navbar() {
                     <Link
                       href={r.href}
                       onClick={() => setOpen(false)}
-                      className="block py-3 text-foreground border-b border-border/40"
+                      className="press-feedback block py-3 text-foreground border-b border-border/40"
                       style={{ fontFamily: headingFont }}
                     >
                       {t.nav[r.key]}
@@ -161,7 +176,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-8 inline-flex items-center justify-center rounded-full bg-foreground text-background text-base font-bold px-5 py-3"
+                className="press-feedback mt-8 inline-flex items-center justify-center rounded-full bg-foreground text-background text-base font-bold px-5 py-3"
               >
                 {t.nav.ctaButton}
               </Link>
@@ -179,12 +194,12 @@ function LanguageToggleCompact() {
     <button
       type="button"
       onClick={() => setLang(lang === "hr" ? "en" : "hr")}
-      className="flex items-center gap-1 text-xs font-bold tracking-widest text-foreground/70 hover:text-foreground border border-border/60 hover:border-foreground/40 rounded-full px-3 py-1.5 transition-colors"
+      className="press-feedback flex items-center gap-1 text-xs font-bold tracking-widest text-foreground/70 hover:text-foreground border border-border/60 hover:border-foreground/40 rounded-full px-3 py-1.5 transition-colors"
       aria-label="Switch language"
     >
-      <span className={lang === "hr" ? "text-foreground" : "text-foreground/40"}>HR</span>
+      <span className={`transition-colors duration-200 ${lang === "hr" ? "text-foreground" : "text-foreground/40"}`}>HR</span>
       <span className="text-foreground/30">/</span>
-      <span className={lang === "en" ? "text-foreground" : "text-foreground/40"}>EN</span>
+      <span className={`transition-colors duration-200 ${lang === "en" ? "text-foreground" : "text-foreground/40"}`}>EN</span>
     </button>
   );
 }

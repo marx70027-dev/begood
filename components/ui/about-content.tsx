@@ -110,7 +110,7 @@ export default function AboutContent() {
             {t.glanceItems.map((item, i) => (
               <motion.div
                 key={item.label}
-                className="rounded-xl border border-border/60 p-4"
+                className="hover-lift rounded-xl border border-border/60 p-4 transition-colors hover:border-foreground/30"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}

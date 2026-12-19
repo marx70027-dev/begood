@@ -74,6 +74,8 @@ export default function StickyCta() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.3 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             className="fixed bottom-6 right-6 z-[65]"
           >
             <Link

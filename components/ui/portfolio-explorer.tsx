@@ -75,7 +75,7 @@ export default function PortfolioExplorer() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-48 sm:w-56 bg-foreground/5 border border-border/60 rounded-full pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-foreground/40"
+              className="w-48 sm:w-56 bg-foreground/5 border border-border/60 rounded-full pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-foreground/35 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
             />
           </label>
           <label className="flex items-center gap-2 text-sm text-foreground/60">
@@ -83,7 +83,7 @@ export default function PortfolioExplorer() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortMode)}
-              className="bg-foreground/5 border border-border/60 rounded-full px-3 py-2 text-sm text-foreground focus:outline-none focus:border-foreground/40 cursor-pointer [&>option]:bg-background [&>option]:text-foreground"
+              className="bg-foreground/5 border border-border/60 rounded-full px-3 py-2 text-sm text-foreground transition-colors focus:outline-none focus:border-foreground/40 cursor-pointer [&>option]:bg-background [&>option]:text-foreground"
             >
               <option value="default">{t.sortDefault}</option>
               <option value="az">{t.sortAz}</option>
@@ -92,9 +92,9 @@ export default function PortfolioExplorer() {
           <button
             type="button"
             onClick={handleSurprise}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border/60 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-foreground/60 transition-colors hover:text-foreground hover:border-foreground/40 cursor-pointer"
+            className="group press-feedback inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border/60 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-foreground/60 transition-colors hover:text-foreground hover:border-foreground/40 cursor-pointer"
           >
-            <Shuffle className="size-3.5" aria-hidden="true" />
+            <Shuffle className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
             {t.surpriseMe}
           </button>
         </div>
@@ -119,7 +119,7 @@ export default function PortfolioExplorer() {
             >
               <button
                 type="button"
-                className="block text-left cursor-pointer"
+                className="hover-lift block text-left cursor-pointer"
                 onClick={() =>
                   setActive({
                     slug: p.slug,
@@ -168,7 +168,7 @@ function FilterPill({ active, onClick, label }: { active: boolean; onClick: () =
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-full border transition-colors cursor-pointer ${
+      className={`press-feedback text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-full border transition-colors cursor-pointer ${
         active
           ? "bg-foreground text-background border-foreground"
           : "bg-transparent text-foreground/60 border-border/60 hover:text-foreground hover:border-foreground/40"

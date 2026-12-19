@@ -69,8 +69,9 @@ export default function AiSection() {
               </li>
             ))}
           </ul>
-          <Link href="/about#ai-search" className="text-sm font-bold text-foreground underline underline-offset-4 hover:no-underline">
-            {t.aiLearnMore} →
+          <Link href="/about#ai-search" className="group inline-flex items-center gap-1 text-sm font-bold text-foreground underline underline-offset-4 hover:no-underline">
+            {t.aiLearnMore}
+            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         </motion.div>
 

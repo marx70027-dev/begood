@@ -17,7 +17,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               onClick={() => setOpenIndex(open ? null : i)}
               aria-expanded={open}
-              className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer hover:bg-foreground/[0.03] transition-colors"
+              className="press-feedback w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer hover:bg-foreground/[0.03] transition-colors"
             >
               <span className="text-foreground text-sm font-bold pr-4">{item.q}</span>
               <motion.span

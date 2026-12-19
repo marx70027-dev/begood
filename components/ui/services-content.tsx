@@ -26,7 +26,7 @@ export default function ServicesContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="rounded-2xl border border-border/60 bg-foreground/[0.03] p-6"
+              className="hover-lift rounded-2xl border border-border/60 bg-foreground/[0.03] p-6 transition-colors hover:border-foreground/30"
             >
               <h2 className="text-foreground font-bold text-lg mb-2">{service.title}</h2>
               <p className="text-foreground/60 text-sm leading-relaxed mb-4">{service.desc}</p>

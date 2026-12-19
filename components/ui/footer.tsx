@@ -32,11 +32,11 @@ export default function Footer() {
             {t.footer.navTitle}
           </h2>
           <ul className="space-y-2 text-sm text-foreground/60">
-            <li><Link href="/" className="hover:text-foreground transition-colors">{t.nav.home}</Link></li>
-            <li><Link href="/portfolio" className="hover:text-foreground transition-colors">{t.nav.portfolio}</Link></li>
-            <li><Link href="/services" className="hover:text-foreground transition-colors">{t.nav.services}</Link></li>
-            <li><Link href="/about" className="hover:text-foreground transition-colors">{t.nav.about}</Link></li>
-            <li><Link href="/contact" className="hover:text-foreground transition-colors">{t.nav.contact}</Link></li>
+            <li><Link href="/" className="link-underline hover:text-foreground transition-colors">{t.nav.home}</Link></li>
+            <li><Link href="/portfolio" className="link-underline hover:text-foreground transition-colors">{t.nav.portfolio}</Link></li>
+            <li><Link href="/services" className="link-underline hover:text-foreground transition-colors">{t.nav.services}</Link></li>
+            <li><Link href="/about" className="link-underline hover:text-foreground transition-colors">{t.nav.about}</Link></li>
+            <li><Link href="/contact" className="link-underline hover:text-foreground transition-colors">{t.nav.contact}</Link></li>
           </ul>
         </div>
 
@@ -47,13 +47,13 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-foreground/60">
             <li>
               <span className="text-foreground/40">{t.footer.emailLabel}: </span>
-              <a href={`mailto:${t.directEmailValue}`} className="hover:text-foreground transition-colors">
+              <a href={`mailto:${t.directEmailValue}`} className="link-underline hover:text-foreground transition-colors">
                 {t.directEmailValue}
               </a>
             </li>
             <li>
               <span className="text-foreground/40">{t.footer.phoneLabel}: </span>
-              <a href={`tel:${t.directPhoneValue.replace(/\s/g, "")}`} className="hover:text-foreground transition-colors">
+              <a href={`tel:${t.directPhoneValue.replace(/\s/g, "")}`} className="link-underline hover:text-foreground transition-colors">
                 {t.directPhoneValue}
               </a>
             </li>

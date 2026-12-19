@@ -135,13 +135,13 @@ export default function Home() {
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-foreground text-background font-black text-sm px-6 py-3 hover:opacity-85 transition-opacity"
+                  className="press-feedback inline-flex items-center justify-center rounded-full bg-foreground text-background font-black text-sm px-6 py-3 hover:opacity-85 transition-opacity"
                 >
                   {t.homeCtaPrimary}
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
+                  className="press-feedback inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
                 >
                   {t.homeCtaSecondary}
                 </Link>
@@ -189,7 +189,7 @@ export default function Home() {
                 <div className="text-center mt-10">
                   <Link
                     href="/portfolio"
-                    className="inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
+                    className="press-feedback inline-flex items-center justify-center rounded-full border border-border/60 text-foreground font-bold text-sm px-6 py-3 hover:bg-foreground/5 transition-colors"
                   >
                     {t.portfolioViewAll}
                   </Link>
@@ -248,7 +248,7 @@ export default function Home() {
               <p className="text-foreground/50 text-sm md:text-base max-w-xl mx-auto mb-8">{t.homeCtaSubtitle}</p>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-foreground text-background font-black text-base px-8 py-4 hover:opacity-85 transition-opacity"
+                className="press-feedback inline-flex items-center justify-center rounded-full bg-foreground text-background font-black text-base px-8 py-4 hover:opacity-85 transition-opacity"
               >
                 {t.homeCtaPrimary}
               </Link>

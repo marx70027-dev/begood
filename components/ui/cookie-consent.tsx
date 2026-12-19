@@ -39,7 +39,7 @@ export default function CookieConsent({ visible, onAccept }: CookieConsentProps)
             <div className="flex gap-3">
               <button
                 onClick={onAccept}
-                className="flex-1 bg-white text-black font-black text-sm py-3 px-6 rounded-xl hover:bg-white/90 transition-all cursor-pointer active:scale-95"
+                className="flex-1 bg-white text-black font-black text-sm py-3 px-6 rounded-xl hover:bg-white/90 transition-colors cursor-pointer press-feedback"
               >
                 Accept
               </button>

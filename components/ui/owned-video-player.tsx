@@ -99,7 +99,7 @@ export default function OwnedVideoPlayer({
                 type="button"
                 onClick={togglePlay}
                 aria-label={playing ? "Pause" : "Play"}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer"
+                className="press-feedback inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer transition-colors"
               >
                 {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
               </button>
@@ -107,7 +107,7 @@ export default function OwnedVideoPlayer({
                 type="button"
                 onClick={toggleMute}
                 aria-label={muted ? "Unmute" : "Mute"}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer"
+                className="press-feedback inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer transition-colors"
               >
                 {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
               </button>
@@ -118,7 +118,7 @@ export default function OwnedVideoPlayer({
                   type="button"
                   onClick={onExpand}
                   aria-label="Open in theater mode"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer"
+                  className="press-feedback inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer transition-colors"
                 >
                   <Expand className="size-4" />
                 </button>
@@ -127,7 +127,7 @@ export default function OwnedVideoPlayer({
                 type="button"
                 onClick={goFullscreen}
                 aria-label="Fullscreen"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer"
+                className="press-feedback inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm cursor-pointer transition-colors"
               >
                 <Maximize className="size-4" />
               </button>

@@ -27,7 +27,7 @@ export default function ContactContent() {
           <BusinessForm />
 
           <aside className="space-y-6">
-            <div ref={directContactRef} className="rounded-2xl border border-border/60 bg-foreground/[0.03] p-6">
+            <div ref={directContactRef} className="hover-lift rounded-2xl border border-border/60 bg-foreground/[0.03] p-6 transition-colors hover:border-foreground/30">
               <h2 className="text-foreground font-bold mb-4">
                 <VariableProximity
                   label={t.directContactTitle}
