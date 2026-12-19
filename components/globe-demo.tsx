@@ -8,18 +8,20 @@ const World = dynamic(() => import("@/components/ui/globe").then((m) => m.World)
   ssr: false,
 });
 
-// Real Croatian cities (same list used in the homepage's "Radimo u svim
-// gradovima" section) instead of the demo's invented global sales routes —
-// WebliRev builds sites for clients across Croatia, not worldwide.
-const CROATIAN_CITIES = {
-  zagreb: { lat: 45.815, lng: 15.9819 },
-  split: { lat: 43.5081, lng: 16.4402 },
-  rijeka: { lat: 45.3271, lng: 14.4422 },
-  osijek: { lat: 45.555, lng: 18.6955 },
-  zadar: { lat: 44.1194, lng: 15.2314 },
-  dubrovnik: { lat: 42.6507, lng: 18.0944 },
-  pula: { lat: 44.8666, lng: 13.8496 },
-  varazdin: { lat: 46.3044, lng: 16.3378 },
+// WebliRev is based in Zagreb but works with clients worldwide — arcs
+// radiate from the real HQ out to major cities on every continent,
+// illustrating reach rather than claiming specific real client locations.
+const ZAGREB = { lat: 45.815, lng: 15.9819 };
+const WORLD_CITIES = {
+  zagreb: ZAGREB,
+  london: { lat: 51.5072, lng: -0.1276 },
+  newYork: { lat: 40.7128, lng: -74.006 },
+  saoPaulo: { lat: -23.5505, lng: -46.6333 },
+  dubai: { lat: 25.2048, lng: 55.2708 },
+  tokyo: { lat: 35.6762, lng: 139.6503 },
+  sydney: { lat: -33.8688, lng: 151.2093 },
+  capeTown: { lat: -33.9249, lng: 18.4241 },
+  toronto: { lat: 43.6532, lng: -79.3832 },
 };
 
 export default function GlobeDemo() {
@@ -43,85 +45,30 @@ export default function GlobeDemo() {
     arcLength: 0.9,
     rings: 1,
     maxRings: 3,
-    initialPosition: CROATIAN_CITIES.zagreb,
+    initialPosition: ZAGREB,
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
   const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
-  const sampleArcs = [
-    {
-      order: 1,
-      startLat: CROATIAN_CITIES.zagreb.lat,
-      startLng: CROATIAN_CITIES.zagreb.lng,
-      endLat: CROATIAN_CITIES.split.lat,
-      endLng: CROATIAN_CITIES.split.lng,
-      arcAlt: 0.15,
-      color: colors[0 % colors.length],
-    },
-    {
-      order: 1,
-      startLat: CROATIAN_CITIES.zagreb.lat,
-      startLng: CROATIAN_CITIES.zagreb.lng,
-      endLat: CROATIAN_CITIES.rijeka.lat,
-      endLng: CROATIAN_CITIES.rijeka.lng,
-      arcAlt: 0.1,
-      color: colors[1 % colors.length],
-    },
-    {
-      order: 2,
-      startLat: CROATIAN_CITIES.zagreb.lat,
-      startLng: CROATIAN_CITIES.zagreb.lng,
-      endLat: CROATIAN_CITIES.osijek.lat,
-      endLng: CROATIAN_CITIES.osijek.lng,
-      arcAlt: 0.15,
-      color: colors[2 % colors.length],
-    },
-    {
-      order: 2,
-      startLat: CROATIAN_CITIES.split.lat,
-      startLng: CROATIAN_CITIES.split.lng,
-      endLat: CROATIAN_CITIES.zadar.lat,
-      endLng: CROATIAN_CITIES.zadar.lng,
-      arcAlt: 0.1,
-      color: colors[3 % colors.length],
-    },
-    {
-      order: 3,
-      startLat: CROATIAN_CITIES.split.lat,
-      startLng: CROATIAN_CITIES.split.lng,
-      endLat: CROATIAN_CITIES.dubrovnik.lat,
-      endLng: CROATIAN_CITIES.dubrovnik.lng,
-      arcAlt: 0.15,
-      color: colors[4 % colors.length],
-    },
-    {
-      order: 3,
-      startLat: CROATIAN_CITIES.rijeka.lat,
-      startLng: CROATIAN_CITIES.rijeka.lng,
-      endLat: CROATIAN_CITIES.pula.lat,
-      endLng: CROATIAN_CITIES.pula.lng,
-      arcAlt: 0.1,
-      color: colors[5 % colors.length],
-    },
-    {
-      order: 4,
-      startLat: CROATIAN_CITIES.zagreb.lat,
-      startLng: CROATIAN_CITIES.zagreb.lng,
-      endLat: CROATIAN_CITIES.varazdin.lat,
-      endLng: CROATIAN_CITIES.varazdin.lng,
-      arcAlt: 0.1,
-      color: colors[6 % colors.length],
-    },
-    {
-      order: 4,
-      startLat: CROATIAN_CITIES.osijek.lat,
-      startLng: CROATIAN_CITIES.osijek.lng,
-      endLat: CROATIAN_CITIES.dubrovnik.lat,
-      endLng: CROATIAN_CITIES.dubrovnik.lng,
-      arcAlt: 0.3,
-      color: colors[7 % colors.length],
-    },
+  const destinations = [
+    { city: WORLD_CITIES.london, arcAlt: 0.15 },
+    { city: WORLD_CITIES.newYork, arcAlt: 0.3 },
+    { city: WORLD_CITIES.saoPaulo, arcAlt: 0.35 },
+    { city: WORLD_CITIES.dubai, arcAlt: 0.2 },
+    { city: WORLD_CITIES.tokyo, arcAlt: 0.3 },
+    { city: WORLD_CITIES.sydney, arcAlt: 0.4 },
+    { city: WORLD_CITIES.capeTown, arcAlt: 0.25 },
+    { city: WORLD_CITIES.toronto, arcAlt: 0.3 },
   ];
+  const sampleArcs = destinations.map((d, i) => ({
+    order: i + 1,
+    startLat: ZAGREB.lat,
+    startLng: ZAGREB.lng,
+    endLat: d.city.lat,
+    endLng: d.city.lng,
+    arcAlt: d.arcAlt,
+    color: colors[i % colors.length],
+  }));
 
   return (
     <div className="flex flex-row items-center justify-center py-20 h-screen md:h-auto dark:bg-black bg-white relative w-full">

@@ -7,25 +7,25 @@
 
 ## Who we are
 
-WebliRev is a web design and development agency serving Croatia (Zagreb,
-Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik, Šibenik and other cities) and,
-secondarily, clients across the region and abroad. We build websites in
+WebliRev is a web design and development agency based in Zagreb, Croatia,
+serving clients worldwide. The whole process runs online — design calls,
+revisions and delivery — fit to the client's timezone. We build websites in
 Croatian and English.
 
 - Team size: 1 (solo operation).
 
 ## What problem we solve
 
-Small and medium Croatian businesses often lack a fast, professional,
-search- and AI-visible website. WebliRev builds that website end to end:
-design, development, hosting, technical SEO and preparation for AI answer
-engines (llms.txt, structured data, semantic HTML).
+Small and medium businesses, wherever they're based, often lack a fast,
+professional, search- and AI-visible website. WebliRev builds that website
+end to end: design, development, hosting, technical SEO and preparation for
+AI answer engines (llms.txt, structured data, semantic HTML).
 
 ## Who we serve
 
 Local business owners, tradespeople, hospitality and retail businesses,
-and smaller companies that want a clear, fast website without managing the
-technical side themselves.
+and smaller companies anywhere in the world that want a clear, fast website
+without managing the technical side themselves.
 
 ## Services
 
@@ -40,14 +40,13 @@ applications.
 
 ## How to start
 
-Fill out the form at https://weblirev.com/contact (name, email, phone,
-country, business type, service needed, budget range, timeline, goals) or
-send an inquiry by any channel below. WebliRev aims to respond within 24
-hours by phone or message.
+Fill out the form at https://weblirev.com/contact (name, phone, email,
+country, business type, service needed, goals) or send an inquiry by any
+channel below. WebliRev aims to respond within 24 hours.
 
 - Email: mateostopic2703@gmail.com
 - Phone: +385 99 226 3775
-- Location: Zagreb, Croatia
+- Location: Zagreb, Croatia (HQ) — serving clients worldwide
 
 ## Pricing
 

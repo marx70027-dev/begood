@@ -17,7 +17,7 @@ export const faqHr: FaqItem[] = [
   { q: "Radite li online trgovine?", a: "Da. Možemo napraviti punu e-commerce funkcionalnost — stranice proizvoda, košaricu, plaćanje i upravljanje narudžbama." },
   { q: "Kako te kontaktiramo nakon upita?", a: "Javljamo se telefonom ili porukom u roku od 24 sata kako bismo dogovorili detalje i sljedeće korake." },
   { q: "Što znači da je stranica 'vidljiva AI alatima'?", a: "Svaka stranica dolazi s llms.txt datotekom, strukturiranim podacima (JSON-LD) i čistim semantičkim HTML-om — to pomaže alatima poput ChatGPT-a i Perplexity da razumiju i preporuče tvoj biznis." },
-  { q: "Radite li i za biznise izvan Hrvatske?", a: "Da. Iako smo fokusirani na hrvatsko tržište, gradimo stranice i za klijente iz regije i šire, na hrvatskom ili engleskom jeziku." },
+  { q: "Radite li s klijentima izvan Hrvatske?", a: "Da — radimo s klijentima diljem svijeta, na hrvatskom ili engleskom jeziku. Cijela suradnja ide online, prilagođeno tvojoj vremenskoj zoni." },
 ];
 
 export const faqEn: FaqItem[] = [
@@ -31,5 +31,5 @@ export const faqEn: FaqItem[] = [
   { q: "Do you build online stores?", a: "Yes. We can build full e-commerce functionality — product pages, cart, checkout, payment integration, and order management." },
   { q: "How do you reach out after I submit the form?", a: "We'll contact you by phone or message within 24 hours to go over the details and next steps." },
   { q: "What does it mean that a site is 'built for AI visibility'?", a: "Every site ships with an llms.txt file, structured data (JSON-LD) and clean semantic HTML — this helps tools like ChatGPT and Perplexity understand and recommend your business." },
-  { q: "Do you work with businesses outside Croatia?", a: "Yes. While we focus on the Croatian market, we also build websites for clients across the region and beyond, in Croatian or English." },
+  { q: "Do you work with clients outside Croatia?", a: "Yes — we work with clients worldwide, in Croatian or English. The whole collaboration happens online, fit to your timezone." },
 ];

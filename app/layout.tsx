@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://weblirev.com"),
-  title: "WebliRev - Izrada web stranica Hrvatska | Web Design Croatia",
+  title: "WebliRev - Izrada web stranica diljem svijeta | Web Design Worldwide",
   description:
-    "Izrada web stranica za cijelu Hrvatsku. Bilo koji grad - Zagreb, Split, Rijeka, Osijek, Zadar, Pula. Website design for any city in Croatia.",
+    "Izrada web stranica za klijente diljem svijeta, sa sjedištem u Zagrebu. Website design for clients worldwide, based in Zagreb, Croatia.",
   alternates: {
     canonical: "https://weblirev.com/",
     languages: {
@@ -45,16 +45,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "WebliRev",
-    title: "WebliRev - Izrada web stranica Hrvatska | Web Design Croatia",
+    title: "WebliRev - Izrada web stranica diljem svijeta | Web Design Worldwide",
     description:
-      "Izrada web stranica za cijelu Hrvatsku. Dizajn, razvoj, SEO i AI vidljivost u jednom paketu.",
+      "Izrada web stranica za klijente diljem svijeta. Dizajn, razvoj, SEO i AI vidljivost u jednom paketu.",
     url: "https://weblirev.com/",
     locale: "hr_HR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebliRev - Izrada web stranica Hrvatska",
-    description: "Izrada web stranica za cijelu Hrvatsku. Website design for any city in Croatia.",
+    title: "WebliRev - Izrada web stranica diljem svijeta",
+    description: "Izrada web stranica za klijente diljem svijeta. Website design for clients worldwide.",
   },
 };
 
