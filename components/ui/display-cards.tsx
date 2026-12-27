@@ -15,22 +15,22 @@ interface DisplayCardProps {
 
 function DisplayCard({
   className,
-  icon = <Sparkles className="size-4 text-[#dc9a5f]" />,
+  icon = <Sparkles className="size-4 text-[#D9232E]" />,
   title = "Usluga",
   description = "Opis usluge",
   date = "",
-  iconClassName = "text-[#a8632f]",
-  titleClassName = "text-[#c17a3e]",
+  iconClassName = "text-[#D9232E]",
+  titleClassName = "text-[#FFD100]",
 }: DisplayCardProps) {
   return (
     <div
       className={cn(
-        "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 border-white/10 bg-white/5 backdrop-blur-sm px-4 py-3 transition-all duration-700 after:absolute after:-right-1 after:top-[-5%] after:h-[110%] after:w-[20rem] after:bg-gradient-to-l after:from-[#181410] after:to-transparent after:content-[''] hover:border-[#c17a3e]/30 hover:bg-white/10 [&>*]:flex [&>*]:items-center [&>*]:gap-2",
+        "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 border-white/10 bg-white/5 backdrop-blur-sm px-4 py-3 transition-all duration-700 after:absolute after:-right-1 after:top-[-5%] after:h-[110%] after:w-[20rem] after:bg-gradient-to-l after:from-[#1E2226] after:to-transparent after:content-[''] hover:border-[#FFD100]/30 hover:bg-white/10 [&>*]:flex [&>*]:items-center [&>*]:gap-2",
         className
       )}
     >
       <div>
-        <span className="relative inline-block rounded-full bg-[#a8632f]/20 p-1">
+        <span className="relative inline-block rounded-full bg-[#D9232E]/20 p-1">
           {icon}
         </span>
         <p className={cn("text-lg font-medium", titleClassName)}>{title}</p>
@@ -49,11 +49,11 @@ export default function DisplayCards({ cards }: DisplayCardsProps) {
   const defaultCards = [
     {
       className:
-        "[grid-area:stack] hover:-translate-y-10 before:absolute before:w-[100%] before:rounded-xl before:h-[100%] before:content-[''] before:bg-[#181410]/60 hover:before:opacity-0 before:transition-opacity before:duration-700 before:left-0 before:top-0",
+        "[grid-area:stack] hover:-translate-y-10 before:absolute before:w-[100%] before:rounded-xl before:h-[100%] before:content-[''] before:bg-[#1E2226]/60 hover:before:opacity-0 before:transition-opacity before:duration-700 before:left-0 before:top-0",
     },
     {
       className:
-        "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 before:absolute before:w-[100%] before:rounded-xl before:h-[100%] before:content-[''] before:bg-[#181410]/60 hover:before:opacity-0 before:transition-opacity before:duration-700 before:left-0 before:top-0",
+        "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 before:absolute before:w-[100%] before:rounded-xl before:h-[100%] before:content-[''] before:bg-[#1E2226]/60 hover:before:opacity-0 before:transition-opacity before:duration-700 before:left-0 before:top-0",
     },
     {
       className: "[grid-area:stack] translate-x-32 translate-y-20 hover:translate-y-10",

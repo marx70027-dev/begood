@@ -30,17 +30,17 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className="fixed bottom-0 left-0 right-0 z-[9995] bg-[#181410] border-t-2 border-[#c17a3e] px-[5%] py-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-white/80 text-sm"
+          className="fixed bottom-0 left-0 right-0 z-[9995] bg-[#1E2226] border-t-2 border-[#FFD100] px-[5%] py-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-white/80 text-sm"
         >
           <p className="flex-1 leading-relaxed">
             {t.cookie.text}{" "}
-            <Link href="/privatnost" className="underline text-[#c17a3e] hover:text-[#dc9a5f]">
+            <Link href="/privatnost" className="underline text-[#FFD100] hover:text-[#D9232E]">
               {t.cookie.more}
             </Link>
           </p>
           <button
             onClick={dismiss}
-            className="shrink-0 bg-[#c17a3e] text-[#181410] font-black px-6 py-2 rounded-lg hover:bg-[#dc9a5f] transition-colors cursor-pointer"
+            className="shrink-0 bg-[#FFD100] text-[#1E2226] font-black px-6 py-2 rounded-lg hover:bg-[#D9232E] transition-colors cursor-pointer"
           >
             {t.cookie.ok}
           </button>

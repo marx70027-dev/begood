@@ -150,7 +150,7 @@ const dict: Record<Lang, Dict> = {
     },
     stats: [
       { value: 150, suffix: "+", label: "Projekata" },
-      { value: 12, suffix: "", label: "Godina iskustva" },
+      { value: 5, suffix: "+", label: "Godina iskustva" },
       { value: 100, suffix: "%", label: "Zadovoljnih klijenata" },
       { value: 24, suffix: "h", label: "Odgovor na upit" },
     ],
@@ -178,7 +178,7 @@ const dict: Record<Lang, Dict> = {
       subtitle: "Ono što nas razlikuje od ostalih — kvaliteta, brzina i transparentnost.",
       items: [
         { title: "Brzina", desc: "Držimo se dogovorenih rokova — bez iznenađenja." },
-        { title: "Iskustvo", desc: "12+ godina na tržištu i 150+ završenih projekata." },
+        { title: "Iskustvo", desc: "5+ godina na tržištu i 150+ završenih projekata." },
         { title: "Fer cijena", desc: "Transparentne ponude bez skrivenih troškova." },
       ],
     },
@@ -282,7 +282,7 @@ const dict: Record<Lang, Dict> = {
     },
     stats: [
       { value: 150, suffix: "+", label: "Projects" },
-      { value: 12, suffix: "", label: "Years of experience" },
+      { value: 5, suffix: "+", label: "Years of experience" },
       { value: 100, suffix: "%", label: "Satisfied clients" },
       { value: 24, suffix: "h", label: "Response time" },
     ],
@@ -310,7 +310,7 @@ const dict: Record<Lang, Dict> = {
       subtitle: "What sets us apart — quality, speed and transparency.",
       items: [
         { title: "Speed", desc: "We stick to agreed deadlines — no surprises." },
-        { title: "Experience", desc: "12+ years in business and 150+ completed projects." },
+        { title: "Experience", desc: "5+ years in business and 150+ completed projects." },
         { title: "Fair price", desc: "Transparent quotes with no hidden costs." },
       ],
     },
