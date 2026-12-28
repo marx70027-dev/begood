@@ -26,6 +26,23 @@ export const metadata: Metadata = {
   description: "Profesionalne usluge fasada, moleraja i keramike u Zagrebu i okolici. Pozovite 099 2263774.",
 };
 
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "BeGood",
+  telephone: "+385992263774",
+  url: "https://begoodfasade.com",
+  areaServed: {
+    "@type": "City",
+    name: "Zagreb",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Zagreb",
+    addressCountry: "HR",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -37,6 +54,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
         <LanguageProvider>
           <SmoothScroll />
           {children}

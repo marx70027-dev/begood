@@ -8,6 +8,7 @@ export interface Dict {
   nav: {
     "sto-radimo": string;
     galerija: string;
+    cjenik: string;
     faq: string;
     kontakt: string;
     callNow: string;
@@ -80,6 +81,16 @@ export interface Dict {
     cards: { label: string; val: string }[];
     copyAria: string;
     toast: string;
+    form: {
+      name: string;
+      phone: string;
+      location: string;
+      service: string;
+      services: string[];
+      area: string;
+      message: string;
+      submit: string;
+    };
   };
   footer: {
     availability: string;
@@ -108,6 +119,7 @@ const dict: Record<Lang, Dict> = {
     nav: {
       "sto-radimo": "Što radimo",
       galerija: "Galerija",
+      cjenik: "Cjenik",
       faq: "FAQ",
       kontakt: "Kontakt",
       callNow: "Nazovite nas",
@@ -194,13 +206,22 @@ const dict: Record<Lang, Dict> = {
     faq: {
       kicker: "Česta pitanja",
       title: "Imate pitanje?",
-      subtitlePre: "Cjenik usluga uskoro stiže — za sad pogledajte odgovore na",
-      subtitleHighlight: "najčešća pitanja",
-      subtitlePost: "ili nas nazovite.",
+      subtitlePre: "Pogledajte",
+      subtitleHighlight: "cjenik usluga",
+      subtitlePost: "ili odgovore na najčešća pitanja ispod.",
       items: [
         { q: "Koliko traje besplatna procjena?", a: "Dolazimo na teren u dogovoreno vrijeme, izmjerimo prostor i odmah damo okvirnu usmenu procjenu. Pisanu ponudu dobivate u pravilu unutar 24h." },
-        { q: "Radite li i male popravke, ne samo veće projekte?", a: "Da — primamo i manje sanacije (npr. krpanje fasade, moleraj jedne prostorije) i veće cjelovite projekte." },
-        { q: "Koje područje pokrivate?", a: "Zagreb i cijela okolica. Za lokacije izvan toga, javite nam se pa dogovaramo posebno." },
+        { q: "Koje područje pokrivate?", a: "Zagreb i cijela okolica — Novi Zagreb, Sesvete, Dubrava, Trešnjevka, Črnomerec, Velika Gorica, Samobor i Zaprešić. Za lokacije izvan toga, javite nam se pa dogovaramo posebno." },
+        { q: "Koliko traje izrada fasade na obiteljskoj kući?", a: "Za prosječnu kuću izrada ETICS fasade (stiropor, grafitni stiropor ili kamena vuna) traje 2 do 4 tjedna, ovisno o vremenskim uvjetima i veličini objekta." },
+        { q: "Radite li sanaciju starih i vlažnih fasada?", a: "Da, radimo skidanje oštećene žbuke, saniranje pukotina i vlage te izradu nove izolacije i završne žbuke na starim objektima." },
+        { q: "Koja je razlika između bijelog stiropora, grafitnog stiropora i kamene vune?", a: "Bijeli stiropor je najpovoljnije rješenje, grafitni stiropor ima bolju izolaciju pri istoj debljini, a kamena vuna je negoriva i paropropusna — preporuka za pojačane protupožarne zahtjeve." },
+        { q: "Treba li prije bojanja uvijek gletati zidove?", a: "Ne nužno — ako su zidovi ravni, dovoljno je bojanje u dva sloja. Gletanje preporučujemo kod neravnina i pukotina." },
+        { q: "Koliko traje moleraj jednog stana?", a: "Za stan od 60–70 m² (gletanje, brušenje, bojanje) radovi uobičajeno traju 4 do 7 radnih dana." },
+        { q: "Radite li i male popravke, ne samo veće projekte?", a: "Da — primamo manje sanacije (npr. krpanje fasade, moleraj jedne prostorije) i veće cjelovite projekte." },
+        { q: "Radite li kompletnu adaptaciju kupaonice?", a: "Da, uključujući skidanje starih pločica, hidroizolaciju, ravnanje podloge i postavljanje novih pločica, kamena ili mozaika." },
+        { q: "Je li hidroizolacija obavezna u kupaonici?", a: "Da, hidroizolacija zidova i poda u mokrim čvorovima obavezna je prema pravilima struke i sprječava prodor vlage u konstrukciju." },
+        { q: "Postavljate li pločice na terase i balkone?", a: "Da, radimo oblaganje terasa, balkona i vanjskih stepenica protuklizim pločicama i prirodnim kamenom, uz odgovarajući pad za odvodnju vode." },
+        { q: "Mogu li se nove pločice postaviti preko starih?", a: "U pojedinim slučajevima je to moguće ako je podloga ravna i čvrsta, no u većini slučajeva preporučujemo skidanje starih pločica." },
       ],
     },
     contact: {
@@ -214,6 +235,16 @@ const dict: Record<Lang, Dict> = {
       ],
       copyAria: "Kopiraj broj",
       toast: "Broj kopiran!",
+      form: {
+        name: "Ime i prezime",
+        phone: "Broj telefona",
+        location: "Lokacija / kvart",
+        service: "Usluga",
+        services: ["Fasada", "Moleraj", "Keramika"],
+        area: "Okvirna kvadratura (m²)",
+        message: "Poruka",
+        submit: "Pošalji upit",
+      },
     },
     footer: {
       availability: "Trenutno primamo nove projekte",
@@ -240,6 +271,7 @@ const dict: Record<Lang, Dict> = {
     nav: {
       "sto-radimo": "Services",
       galerija: "Gallery",
+      cjenik: "Pricing",
       faq: "FAQ",
       kontakt: "Contact",
       callNow: "Call us",
@@ -326,13 +358,22 @@ const dict: Record<Lang, Dict> = {
     faq: {
       kicker: "FAQ",
       title: "Got a question?",
-      subtitlePre: "Our price list is coming soon — for now check the answers to the",
-      subtitleHighlight: "most common questions",
-      subtitlePost: "or give us a call.",
+      subtitlePre: "Check our",
+      subtitleHighlight: "price list",
+      subtitlePost: "or the answers to the most common questions below.",
       items: [
         { q: "How long does the free estimate take?", a: "We visit the site at the agreed time, measure the space and give you a rough verbal estimate on the spot. You usually receive a written quote within 24h." },
+        { q: "Which area do you cover?", a: "Zagreb and the entire surrounding area — Novi Zagreb, Sesvete, Dubrava, Trešnjevka, Črnomerec, Velika Gorica, Samobor and Zaprešić. For other locations, contact us and we'll arrange it separately." },
+        { q: "How long does it take to build a facade on a family house?", a: "For an average house, an ETICS facade (EPS, graphite EPS or stone wool) takes 2 to 4 weeks, depending on weather and the size of the building." },
+        { q: "Do you repair old or damp facades?", a: "Yes, we remove damaged render, repair cracks and damp, and apply new insulation and finishing render on older buildings." },
+        { q: "What's the difference between white EPS, graphite EPS and stone wool?", a: "White EPS is the most affordable option, graphite EPS gives better insulation at the same thickness, and stone wool is non-flammable and vapor-permeable — recommended where fire safety requirements are higher." },
+        { q: "Do walls always need skim coating before painting?", a: "Not necessarily — if the walls are already flat, two coats of paint are enough. We recommend skim coating when there are uneven surfaces or cracks." },
+        { q: "How long does painting an apartment take?", a: "For a 60–70 m² apartment (skim coating, sanding, painting), work usually takes 4 to 7 working days." },
         { q: "Do you also do small repairs, not just big projects?", a: "Yes — we take on smaller repairs (e.g. patching a facade, painting a single room) as well as larger, complete projects." },
-        { q: "Which area do you cover?", a: "Zagreb and the entire surrounding area. For locations outside that, contact us and we'll arrange it separately." },
+        { q: "Do you do a full bathroom renovation?", a: "Yes, including removing old tiles, waterproofing, leveling the base, and installing new tiles, stone or mosaic." },
+        { q: "Is waterproofing required in a bathroom?", a: "Yes, waterproofing the walls and floor in wet areas is required by trade standards and prevents moisture from penetrating the structure." },
+        { q: "Do you tile terraces and balconies?", a: "Yes, we cover terraces, balconies and outdoor steps with anti-slip tiles or natural stone, with the correct slope for drainage." },
+        { q: "Can new tiles be installed over old ones?", a: "In some cases, if the existing base is flat and solid, but in most cases we recommend removing the old tiles first." },
       ],
     },
     contact: {
@@ -346,6 +387,16 @@ const dict: Record<Lang, Dict> = {
       ],
       copyAria: "Copy number",
       toast: "Number copied!",
+      form: {
+        name: "Full name",
+        phone: "Phone number",
+        location: "Location / neighborhood",
+        service: "Service",
+        services: ["Facade", "Painting", "Tiling"],
+        area: "Approx. area (m²)",
+        message: "Message",
+        submit: "Send inquiry",
+      },
     },
     footer: {
       availability: "Currently accepting new projects",

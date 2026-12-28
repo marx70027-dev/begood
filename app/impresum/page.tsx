@@ -7,13 +7,13 @@ import { useLang, LangToggle } from "../i18n";
 const content = {
   hr: {
     title: "Impresum",
-    note: "⚠️ Napomena za vlasnika: polja označena s [POPUNITE] trebate zamijeniti stvarnim podacima obrta (naziv, OIB, adresa sjedišta, nadležni ured) prije nego stranica bude potpuno zakonski usklađena.",
+    note: "⚠️ Napomena za vlasnika: polje označeno s [POPUNITE] trebate zamijeniti stvarnom adresom sjedišta prije nego stranica bude potpuno zakonski usklađena. Ostali podaci su preuzeti iz sudskog registra (companywall.hr).",
     rows: [
-      { k: "Naziv obrta", v: "BeGood [POPUNITE — puni naziv obrta]" },
-      { k: "Vlasnik / odgovorna osoba", v: "[POPUNITE]" },
+      { k: "Tvrtka", v: "Be Good d.o.o." },
+      { k: "Odgovorna osoba", v: "Tanja Stopić, direktorica" },
       { k: "Sjedište / adresa", v: "[POPUNITE — ulica, kućni broj, poštanski broj, Zagreb]" },
-      { k: "OIB", v: "[POPUNITE]" },
-      { k: "Nadležni ured za obrt", v: "[POPUNITE]" },
+      { k: "OIB", v: "01743378736" },
+      { k: "MBS (matični broj subjekta)", v: "081390645" },
       { k: "Telefon", v: "099 2263774" },
       { k: "E-mail", v: "[POPUNITE]" },
       { k: "Djelatnost", v: "Fasadersko-izolaterski radovi, moleraj, keramičarski radovi" },
@@ -25,13 +25,13 @@ const content = {
   },
   en: {
     title: "Legal Notice (Impressum)",
-    note: "⚠️ Owner's note: fields marked [FILL IN] must be replaced with the real business details (registered name, tax ID, registered address, licensing authority) for this page to be fully legally compliant.",
+    note: "⚠️ Owner's note: the field marked [FILL IN] must be replaced with the real registered address for this page to be fully legally compliant. Other details are from the official Croatian court register (companywall.hr).",
     rows: [
-      { k: "Business name", v: "BeGood [FILL IN — full registered trade name]" },
-      { k: "Owner / responsible person", v: "[FILL IN]" },
+      { k: "Company", v: "Be Good d.o.o." },
+      { k: "Responsible person", v: "Tanja Stopić, director" },
       { k: "Registered address", v: "[FILL IN — street, number, postal code, Zagreb]" },
-      { k: "Tax ID (OIB)", v: "[FILL IN]" },
-      { k: "Licensing authority", v: "[FILL IN]" },
+      { k: "Tax ID (OIB)", v: "01743378736" },
+      { k: "Company registration no. (MBS)", v: "081390645" },
       { k: "Phone", v: "099 2263774" },
       { k: "Email", v: "[FILL IN]" },
       { k: "Activity", v: "Facade insulation works, painting, tiling" },
@@ -49,34 +49,34 @@ export default function ImpressumPage() {
   return (
     <main className="min-h-screen bg-white px-[6%] py-10 max-w-3xl mx-auto">
       <header className="flex items-center justify-between mb-10">
-        <Link href="/" className="text-2xl font-black text-[#1E2226] tracking-tight">
-          Be<span className="text-[#FFD100]">Good</span>
+        <Link href="/" className="text-2xl font-black text-[#615B00] tracking-tight">
+          Be<span className="text-[#FDEE00]">Good</span>
         </Link>
         <div className="flex items-center gap-4">
-          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-black/15 text-[#1E2226]/70 text-xs font-black hover:border-[#FFD100] hover:text-[#FFD100] transition-colors cursor-pointer" />
-          <Link href="/" className="inline-flex items-center gap-2 text-[#1E2226]/70 hover:text-[#FFD100] transition-colors text-sm font-bold uppercase tracking-wide">
+          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-black/15 text-[#615B00]/70 text-xs font-black hover:border-[#FDEE00] hover:text-[#FDEE00] transition-colors cursor-pointer" />
+          <Link href="/" className="inline-flex items-center gap-2 text-[#615B00]/70 hover:text-[#FDEE00] transition-colors text-sm font-bold uppercase tracking-wide">
             <ArrowLeft className="size-4" /> {lang === "hr" ? "Natrag" : "Back"}
           </Link>
         </div>
       </header>
 
-      <h1 className="text-3xl md:text-4xl font-black text-[#1E2226] mb-6">{c.title}</h1>
+      <h1 className="text-3xl md:text-4xl font-black text-[#615B00] mb-6">{c.title}</h1>
 
-      <div className="bg-[#FFD100]/10 border border-[#FFD100]/30 rounded-xl p-4 text-sm text-[#D9232E] mb-8">
+      <div className="bg-[#FDEE00]/10 border border-[#FDEE00]/30 rounded-xl p-4 text-sm text-[#9D00F2] mb-8">
         {c.note}
       </div>
 
       <dl className="divide-y divide-black/5 border-y border-black/5">
         {c.rows.map((r) => (
           <div key={r.k} className="grid grid-cols-1 sm:grid-cols-3 gap-1 py-3">
-            <dt className="font-bold text-[#1E2226] sm:col-span-1">{r.k}</dt>
+            <dt className="font-bold text-[#615B00] sm:col-span-1">{r.k}</dt>
             <dd className="text-gray-600 sm:col-span-2">{r.v}</dd>
           </div>
         ))}
       </dl>
 
       <section className="mt-10">
-        <h2 className="text-lg font-black text-[#1E2226] mb-2">{c.disputes.h}</h2>
+        <h2 className="text-lg font-black text-[#615B00] mb-2">{c.disputes.h}</h2>
         <p className="text-gray-600 leading-relaxed">{c.disputes.p}</p>
       </section>
     </main>

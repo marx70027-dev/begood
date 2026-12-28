@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckCircle } from "lucide-react";
+import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, PriceTable, PriceNote, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
+
+export const metadata: Metadata = {
+  title: "Keramičarski radovi Zagreb — pločice, cijena po m² | BeGood",
+  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Provjerene cijene, besplatna procjena — 099 2263774.",
+};
+
+const FAQ = [
+  {
+    q: "Radite li kompletnu adaptaciju kupaonice?",
+    a: "Da, izvodimo kompletnu adaptaciju kupaonice — skidanje starih pločica, hidroizolaciju zidova i poda, ravnanje podloge te postavljanje novih pločica i fugiranje, uključujući i prirodni kamen ili mozaik po želji.",
+  },
+  {
+    q: "Je li hidroizolacija obavezna u kupaonici?",
+    a: "Da. Hidroizolacija zidova i poda u mokrim čvorovima obavezna je prema pravilima struke jer sprječava prodor vlage u konstrukciju i susjedne prostorije, posebno oko tuš kabine i kade.",
+  },
+  {
+    q: "Postavljate li pločice i na terase, balkone i stepenice?",
+    a: "Da, radimo oblaganje terasa, balkona i vanjskih stepenica protuklizim pločicama i prirodnim kamenom, uz odgovarajuću hidroizolaciju i pad za odvodnju vode.",
+  },
+  {
+    q: "Mogu li se nove pločice postaviti preko starih?",
+    a: "U pojedinim slučajevima je to tehnički moguće ako je postojeća podloga ravna i čvrsto vezana, no u većini slučajeva preporučujemo skidanje starih pločica radi dugotrajnosti i ravne završne površine.",
+  },
+];
+
+const PRICES = [
+  { name: "Postavljanje standardnih pločica", price: "15 – 30 €" },
+  { name: "Postavljanje vanjskih / zahtjevnih pločica", price: "28 – 60 €" },
+  { name: "Hidroizolacija zidova (kupaonice)", price: "12,80 – 25 €" },
+  { name: "Hidroizolacija poda (kupaonice, terase)", price: "24 – 35 €" },
+  { name: "Ravnanje podloge", price: "14,40 – 20 €" },
+  { name: "Skidanje starih pločica", price: "5,60 – 20 €" },
+];
+
+export default function KeramicarskiRadoviZagrebPage() {
+  return (
+    <main className="min-h-screen bg-white">
+      <FaqJsonLd items={FAQ} />
+      <SeoPageHeader />
+      <Breadcrumb current="Keramičarski radovi Zagreb" />
+
+      <Section className="text-center">
+        <h1 className="text-3xl md:text-5xl font-black text-[#615B00] mb-5 leading-tight">
+          Keramičarski radovi Zagreb — pločice i adaptacije
+        </h1>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          Postavljamo unutarnje i vanjske pločice, radimo adaptacije kupaonica te oblaganje terasa, balkona
+          i stepenica na području Zagreba i okolice — uredno, uz pravilnu hidroizolaciju i ravnu podlogu.
+        </p>
+      </Section>
+
+      <Section>
+        <h2 className="text-2xl font-black text-[#615B00] mb-6">Usluge keramičarskih radova</h2>
+        <p className="text-gray-600 leading-relaxed mb-6">
+          Bilo da je riječ o manjoj kupaonici ili kompletnoj adaptaciji stana, naše usluge keramičarskih
+          radova uključuju:
+        </p>
+        <ul className="space-y-3 mb-6">
+          {[
+            "Postavljanje i fugiranje unutarnjih i vanjskih podnih i zidnih pločica",
+            "Kompletna adaptacija kupaonica — od rušenja starih pločica do gotove kupaonice",
+            "Oblaganje terasa, balkona i vanjskih stepenica protuklizim pločicama",
+            "Hidroizolacija zidova i poda u mokrim čvorovima prije postavljanja pločica",
+            "Skidanje starih pločica i ravnanje podloge prije ugradnje novih",
+            "Postavljanje prirodnog kamena i mozaika kao dekorativnog elementa",
+            "Silikoniranje spojeva i dilatacija radi dugotrajne zaštite od vlage",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-3">
+              <CheckCircle className="size-5 text-[#9D00F2] flex-shrink-0 mt-0.5" />
+              <span className="text-gray-700">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-gray-600 leading-relaxed">
+          Prije početka radova izlazimo na besplatan pregled kako bismo točno utvrdili stanje podloge i
+          potrebnu pripremu. Dostupni smo na cijelom području grada Zagreba i okolnim naseljima, uključujući{" "}
+          {ZAGREB_AREAS}.
+        </p>
+      </Section>
+
+      <Section>
+        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena keramičarskih radova po m²</h2>
+        <PriceTable rows={PRICES} />
+        <PriceNote />
+        <p className="text-center mt-6">
+          <Link href="/cjenik" className="text-[#9D00F2] font-bold hover:underline">
+            Pogledajte cijeli cjenik i izračunajte okvirnu cijenu →
+          </Link>
+        </p>
+      </Section>
+
+      <Section>
+        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Najčešća pitanja o keramičarskim radovima</h2>
+        <FaqList items={FAQ} />
+      </Section>
+
+      <CtaBand heading="Zatražite besplatnu procjenu za keramičarske radove" />
+      <SeoPageFooter />
+    </main>
+  );
+}

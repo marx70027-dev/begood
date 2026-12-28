@@ -1,4 +1,18 @@
-export const GALLERY = [
+const ALT_BY_LABEL: Record<string, string> = {
+  Fasade: "Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood",
+  Moleraj: "Moleraj u Zagrebu — gletanje i bojanje zidova, BeGood",
+  Keramika: "Keramičarski radovi u Zagrebu — postavljanje pločica, BeGood",
+};
+
+function withAlt<T extends { label: string }>(items: T[]): (T & { alt: string })[] {
+  const counters: Record<string, number> = {};
+  return items.map((item) => {
+    counters[item.label] = (counters[item.label] ?? 0) + 1;
+    return { ...item, alt: `${ALT_BY_LABEL[item.label]} — primjer ${counters[item.label]}` };
+  });
+}
+
+export const GALLERY = withAlt([
   { src: "/galerija/91168180-9de4-4005-8dda-1377ec6b17d6.jpeg", label: "Moleraj", tall: true },
   { src: "/galerija/e8501d74-b603-431e-800d-c39b99016f4f.jpeg", label: "Moleraj", wide: true },
   { src: "/galerija/9d48078a-c9d0-4932-8daf-322a5b61ed19.jpeg", label: "Moleraj" },
@@ -21,6 +35,6 @@ export const GALLERY = [
   { src: "/galerija/n11.jpeg", label: "Fasade" },
   { src: "/galerija/n12.jpeg", label: "Fasade", tall: true },
   { src: "/galerija/n13.jpeg", label: "Fasade" },
-];
+]);
 
 export const GALLERY_FILTERS = ["Sve", "Fasade", "Moleraj", "Keramika"] as const;

@@ -26,11 +26,11 @@ function Tile({ img, onOpen, label }: { img: Item; onOpen: () => void; label: st
         <TiltCard maxTilt={9} scale={1.04}>
           <div onClick={onOpen} className="relative overflow-hidden rounded-xl cursor-pointer group shadow-2xl shadow-black/40">
             <motion.div style={{ y: imgY, scale: 1.16 }}>
-              <Image src={img.src} alt={label} width={600} height={"tall" in img && img.tall ? 800 : 400}
+              <Image src={img.src} alt={img.alt} width={600} height={"tall" in img && img.tall ? 800 : 400}
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E2226]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-              <span className="bg-[#FFD100] text-[#1E2226] text-xs font-black uppercase px-2 py-1 rounded">{label}</span>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#615B00]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+              <span className="bg-[#FDEE00] text-[#615B00] text-xs font-black uppercase px-2 py-1 rounded">{label}</span>
             </div>
           </div>
         </TiltCard>
@@ -61,14 +61,14 @@ export default function GalerijaPage() {
   }, [lightboxIndex, items.length]);
 
   return (
-    <main className="min-h-screen bg-[#1E2226] px-[5%] pb-16">
-      <header className="flex items-center justify-between h-[68px] mb-8 border-b border-[#FFD100]/40">
+    <main className="min-h-screen bg-[#615B00] px-[5%] pb-16">
+      <header className="flex items-center justify-between h-[68px] mb-8 border-b border-[#FDEE00]/40">
         <Link href="/" className="text-2xl font-black text-white tracking-tight">
-          Be<span className="text-[#FFD100]">Good</span>
+          Be<span className="text-[#FDEE00]">Good</span>
         </Link>
         <div className="flex items-center gap-4">
-          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#FFD100] hover:text-[#FFD100] transition-colors cursor-pointer" />
-          <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-[#FFD100] transition-colors text-sm font-bold uppercase tracking-wide">
+          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#FDEE00] hover:text-[#FDEE00] transition-colors cursor-pointer" />
+          <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-[#FDEE00] transition-colors text-sm font-bold uppercase tracking-wide">
             <ArrowLeft className="size-4" /> {t.gallery.back}
           </Link>
         </div>
@@ -77,9 +77,9 @@ export default function GalerijaPage() {
       <div className="flex justify-center gap-2 mb-10 flex-wrap">
         {GALLERY_FILTERS.map((f) => (
           <button key={f} onClick={() => { setFilter(f); setLightboxIndex(null); }}
-            className={`relative z-0 px-5 py-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${filter === f ? "text-[#1E2226]" : "text-white/70 hover:text-white"}`}>
+            className={`relative z-0 px-5 py-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${filter === f ? "text-[#615B00]" : "text-white/70 hover:text-white"}`}>
             {filter === f && (
-              <motion.span layoutId="gallery-filter-bg" className="absolute inset-0 bg-[#FFD100] rounded-lg -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span layoutId="gallery-filter-bg" className="absolute inset-0 bg-[#FDEE00] rounded-lg -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
             )}
             {t.gallery.filters[f]}
           </button>
@@ -97,20 +97,20 @@ export default function GalerijaPage() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[9999] bg-black/92 backdrop-blur-md flex items-center justify-center" onClick={() => setLightboxIndex(null)}>
             <button onClick={() => setLightboxIndex(null)} aria-label={t.gallery.close}
-              className="absolute top-4 right-6 text-white hover:text-[#FFD100] transition-colors z-10 cursor-pointer">
+              className="absolute top-4 right-6 text-white hover:text-[#FDEE00] transition-colors z-10 cursor-pointer">
               <X className="size-9" />
             </button>
             <button onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i === null ? i : (i - 1 + items.length) % items.length)); }}
-              aria-label={t.gallery.prev} className="absolute left-3 md:left-6 text-white hover:text-[#FFD100] transition-colors z-10 cursor-pointer">
+              aria-label={t.gallery.prev} className="absolute left-3 md:left-6 text-white hover:text-[#FDEE00] transition-colors z-10 cursor-pointer">
               <ChevronLeft className="size-10" />
             </button>
             <button onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i === null ? i : (i + 1) % items.length)); }}
-              aria-label={t.gallery.next} className="absolute right-3 md:right-6 text-white hover:text-[#FFD100] transition-colors z-10 cursor-pointer">
+              aria-label={t.gallery.next} className="absolute right-3 md:right-6 text-white hover:text-[#FDEE00] transition-colors z-10 cursor-pointer">
               <ChevronRight className="size-10" />
             </button>
             <motion.div key={lightboxIndex} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="relative max-w-[92vw] max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-              <Image src={items[lightboxIndex].src} alt="" width={1200} height={900} className="object-contain max-h-[90vh] rounded-lg" />
+              <Image src={items[lightboxIndex].src} alt={items[lightboxIndex].alt} width={1200} height={900} className="object-contain max-h-[90vh] rounded-lg" />
               <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 text-white/50 text-sm font-[var(--font-numbers)]">
                 {lightboxIndex + 1} / {items.length}
               </span>
