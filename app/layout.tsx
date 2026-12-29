@@ -35,7 +35,7 @@ const businessJsonLd = {
   name: "BeGood",
   telephone: "+385992263774",
   url: "https://begoodfasade.com/",
-  email: "be.good.doo@gmail.com",
+  email: "info.begood.doo@gmail.com",
   image: "https://begoodfasade.com/galerija/n01.jpeg",
   priceRange: "€€",
   areaServed: [

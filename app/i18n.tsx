@@ -212,7 +212,7 @@ const dict: Record<Lang, Dict> = {
       subtitle: "Javljamo se u roku 24h. Dolazimo na pregled i mjerenje.",
       cards: [
         { label: "Telefon / WhatsApp", val: "099 2263774" },
-        { label: "E-mail", val: "be.good.doo@gmail.com" },
+        { label: "E-mail", val: "info.begood.doo@gmail.com" },
         { label: "Područje rada", val: "Zagreb i okolica" },
         { label: "Radno vrijeme", val: "Pon–Sub 7:00–19:00" },
       ],
@@ -351,7 +351,7 @@ const dict: Record<Lang, Dict> = {
       subtitle: "We respond within 24h. We come for an inspection and measurement.",
       cards: [
         { label: "Phone / WhatsApp", val: "099 2263774" },
-        { label: "Email", val: "be.good.doo@gmail.com" },
+        { label: "Email", val: "info.begood.doo@gmail.com" },
         { label: "Service area", val: "Zagreb and surrounding area" },
         { label: "Working hours", val: "Mon–Sat 7:00–19:00" },
       ],

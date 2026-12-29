@@ -15,7 +15,7 @@ const content = {
       { k: "OIB", v: "01743378736" },
       { k: "MBS (matični broj subjekta)", v: "081390645" },
       { k: "Telefon", v: "099 2263774" },
-      { k: "E-mail", v: "be.good.doo@gmail.com" },
+      { k: "E-mail", v: "info.begood.doo@gmail.com" },
       { k: "Djelatnost", v: "Fasadersko-izolaterski radovi, moleraj, keramičarski radovi" },
     ],
     disputes: {
@@ -33,7 +33,7 @@ const content = {
       { k: "Tax ID (OIB)", v: "01743378736" },
       { k: "Company registration no. (MBS)", v: "081390645" },
       { k: "Phone", v: "099 2263774" },
-      { k: "Email", v: "be.good.doo@gmail.com" },
+      { k: "Email", v: "info.begood.doo@gmail.com" },
       { k: "Activity", v: "Facade insulation works, painting, tiling" },
     ],
     disputes: {

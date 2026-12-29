@@ -28,11 +28,11 @@ const FAQ = [
 ];
 
 const PRICES = [
-  { name: "Bojanje u bijelo (2 sloja)", price: "3,50 – 5,50 €" },
-  { name: "Bojanje u boji (2 sloja)", price: "4,50 – 7,00 €" },
-  { name: "Gletanje (2 ruke + brušenje)", price: "6,00 – 9,00 €" },
-  { name: "Gletanje + brušenje + bojanje", price: "9,50 – 14,00 €" },
-  { name: "Struganje stare boje + impregnacija", price: "2,50 – 4,50 €" },
+  { name: "Bojanje u bijelo (2 sloja)", price: "7 €" },
+  { name: "Bojanje u boji (2 sloja)", price: "7,50 €" },
+  { name: "Gletanje (2 ruke + brušenje)", price: "9 €" },
+  { name: "Gletanje + brušenje + bojanje", price: "16 €" },
+  { name: "Struganje stare boje + impregnacija", price: "6 €" },
   { name: "Kutni profili (aluminij)", price: "2,50 – 4,00 €/m¹" },
 ];
 

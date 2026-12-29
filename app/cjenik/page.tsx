@@ -8,35 +8,35 @@ export const metadata: Metadata = {
 };
 
 const FASADE_PRICES = [
-  { name: "Stiropor (EPS) 10 cm", price: "33 – 46 €" },
-  { name: "Stiropor (EPS) 12 cm", price: "34 – 50 €" },
-  { name: "Stiropor (EPS) 15 cm", price: "44 – 50 €" },
-  { name: "Stiropor (EPS) 20 cm", price: "50 – 56 €" },
-  { name: "Grafitni stiropor 12 cm", price: "44 – 50 €" },
-  { name: "Grafitni stiropor 15 cm", price: "50 – 56 €" },
-  { name: "Grafitni stiropor 20 cm", price: "56 – 69 €" },
-  { name: "Kamena vuna 12 cm", price: "50 – 63 €" },
-  { name: "Kamena vuna 15 cm", price: "63 – 69 €" },
-  { name: "Kamena vuna 20 cm", price: "69 – 75 €" },
+  { name: "Stiropor (EPS) 10 cm", price: "56 €" },
+  { name: "Stiropor (EPS) 12 cm", price: "58 €" },
+  { name: "Stiropor (EPS) 15 cm", price: "63 €" },
+  { name: "Stiropor (EPS) 20 cm", price: "73 €" },
+  { name: "Grafitni stiropor 12 cm", price: "61 €" },
+  { name: "Grafitni stiropor 15 cm", price: "71 €" },
+  { name: "Grafitni stiropor 20 cm", price: "79 €" },
+  { name: "Kamena vuna 12 cm", price: "61 €" },
+  { name: "Kamena vuna 15 cm", price: "71 €" },
+  { name: "Kamena vuna 20 cm", price: "79 €" },
 ];
 
 const MOLERAJ_PRICES = [
-  { name: "Bojanje u bijelo (2 sloja, s materijalom)", price: "3,50 – 5,50 €" },
-  { name: "Bojanje u boji (2 sloja, s materijalom)", price: "4,50 – 7,00 €" },
-  { name: "Gletanje (2 ruke + brušenje, s materijalom)", price: "6,00 – 9,00 €" },
-  { name: "Komplet gletanje + brušenje + bojanje u bijelo", price: "9,50 – 14,00 €" },
-  { name: "Struganje stare boje + impregnacija podloge", price: "2,50 – 4,50 €" },
+  { name: "Bojanje u bijelo (2 sloja, s materijalom)", price: "7 €" },
+  { name: "Bojanje u boji (2 sloja, s materijalom)", price: "7,50 €" },
+  { name: "Gletanje (2 ruke + brušenje, s materijalom)", price: "9 €" },
+  { name: "Komplet gletanje + brušenje + bojanje u bijelo", price: "16 €" },
+  { name: "Struganje stare boje + impregnacija podloge", price: "6 €" },
   { name: "Ugradnja aluminijskih kutnih profila", price: "2,50 – 4,00 €/m¹" },
 ];
 
 const KERAMIKA_PRICES = [
-  { name: "Postavljanje i fugiranje standardnih pločica", price: "15 – 30 €" },
-  { name: "Postavljanje vanjskih / zahtjevnijih pločica", price: "28 – 60 €" },
-  { name: "Hidroizolacija zidova (kupaonice)", price: "12,80 – 25 €" },
-  { name: "Hidroizolacija poda (kupaonice, balkoni, terase)", price: "24 – 35 €" },
-  { name: "Ravnanje podloge", price: "14,40 – 20 €" },
-  { name: "Skidanje starih pločica", price: "5,60 – 20 €" },
-  { name: "Silikoniranje spojeva", price: "1,60 – 4 €/m¹" },
+  { name: "Postavljanje i fugiranje standardnih pločica", price: "27 €" },
+  { name: "Postavljanje vanjskih / zahtjevnijih pločica", price: "32 €" },
+  { name: "Hidroizolacija zidova (kupaonice)", price: "18 €" },
+  { name: "Hidroizolacija poda (kupaonice, balkoni, terase)", price: "27 €" },
+  { name: "Ravnanje podloge", price: "24 €" },
+  { name: "Skidanje starih pločica", price: "18 €" },
+  { name: "Silikoniranje spojeva", price: "4,50 €/m¹" },
 ];
 
 export default function CjenikPage() {

@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/app/i18n";
 
-const EMAIL = "be.good.doo@gmail.com";
+const EMAIL = "info.begood.doo@gmail.com";
 const SLOTS = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00"];
 
 const TEXT = {

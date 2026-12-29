@@ -28,12 +28,12 @@ const FAQ = [
 ];
 
 const PRICES = [
-  { name: "Postavljanje standardnih pločica", price: "15 – 30 €" },
-  { name: "Postavljanje vanjskih / zahtjevnih pločica", price: "28 – 60 €" },
-  { name: "Hidroizolacija zidova (kupaonice)", price: "12,80 – 25 €" },
-  { name: "Hidroizolacija poda (kupaonice, terase)", price: "24 – 35 €" },
-  { name: "Ravnanje podloge", price: "14,40 – 20 €" },
-  { name: "Skidanje starih pločica", price: "5,60 – 20 €" },
+  { name: "Postavljanje standardnih pločica", price: "27 €" },
+  { name: "Postavljanje vanjskih / zahtjevnih pločica", price: "32 €" },
+  { name: "Hidroizolacija zidova (kupaonice)", price: "18 €" },
+  { name: "Hidroizolacija poda (kupaonice, terase)", price: "27 €" },
+  { name: "Ravnanje podloge", price: "24 €" },
+  { name: "Skidanje starih pločica", price: "18 €" },
 ];
 
 export default function KeramicarskiRadoviZagrebPage() {

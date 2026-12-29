@@ -28,12 +28,12 @@ const FAQ = [
 ];
 
 const PRICES = [
-  { name: "Stiropor (EPS) 10 cm", price: "33 – 46 €" },
-  { name: "Stiropor (EPS) 15 cm", price: "44 – 50 €" },
-  { name: "Grafitni stiropor 15 cm", price: "50 – 56 €" },
-  { name: "Grafitni stiropor 20 cm", price: "56 – 69 €" },
-  { name: "Kamena vuna 15 cm", price: "63 – 69 €" },
-  { name: "Kamena vuna 20 cm", price: "69 – 75 €" },
+  { name: "Stiropor (EPS) 10 cm", price: "56 €" },
+  { name: "Stiropor (EPS) 15 cm", price: "63 €" },
+  { name: "Grafitni stiropor 15 cm", price: "71 €" },
+  { name: "Grafitni stiropor 20 cm", price: "79 €" },
+  { name: "Kamena vuna 15 cm", price: "71 €" },
+  { name: "Kamena vuna 20 cm", price: "79 €" },
 ];
 
 export default function FasadeZagrebPage() {

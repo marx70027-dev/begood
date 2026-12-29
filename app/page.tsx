@@ -790,7 +790,7 @@ export default function Home() {
         <div className="flex justify-center gap-4 flex-wrap mb-10 relative z-10">
           {[
             { icon: <Phone className="size-6" />, href: "https://wa.me/385992263774", copyable: true },
-            { icon: <Mail className="size-6" />, href: "mailto:be.good.doo@gmail.com" },
+            { icon: <Mail className="size-6" />, href: "mailto:info.begood.doo@gmail.com" },
             { icon: <MapPin className="size-6" /> },
             { icon: <Clock className="size-6" /> },
           ].map((c, i) => (
