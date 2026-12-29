@@ -21,7 +21,7 @@ const content = {
       },
       {
         h: "Koje podatke prikupljamo",
-        p: "Obrazac za termin traži ime i prezime, telefon, mjesto, uslugu, željeni datum i vrijeme te, po želji, e-mail i napomenu. Podaci nam stižu e-mailom, putem usluge Web3Forms ili iz vaše e-mail aplikacije. Kada kliknete na poveznicu za telefon ili WhatsApp, kontaktirate nas izravno putem svog uređaja i aplikacije (npr. WhatsApp, u vlasništvu Meta Platforms Ireland Limited).",
+        p: "Obrazac za termin traži ime i prezime, telefon, mjesto, uslugu, željeni datum i vrijeme te, po želji, e-mail i napomenu. Podaci nam stižu e-mailom, putem usluge Resend ili iz vaše e-mail aplikacije. Kada kliknete na poveznicu za telefon ili WhatsApp, kontaktirate nas izravno putem svog uređaja i aplikacije (npr. WhatsApp, u vlasništvu Meta Platforms Ireland Limited).",
       },
       {
         h: "Svrha i pravna osnova obrade",
@@ -61,7 +61,7 @@ const content = {
       },
       {
         h: "What data we collect",
-        p: "The booking form asks for your name, phone, location, service, preferred date and time and, optionally, e-mail and a note. The data reaches us by e-mail, via the Web3Forms service or from your own e-mail app. When you click a phone or WhatsApp link, you contact us directly through your device and app (e.g. WhatsApp, operated by Meta Platforms Ireland Limited).",
+        p: "The booking form asks for your name, phone, location, service, preferred date and time and, optionally, e-mail and a note. The data reaches us by e-mail, via the Resend service or from your own e-mail app. When you click a phone or WhatsApp link, you contact us directly through your device and app (e.g. WhatsApp, operated by Meta Platforms Ireland Limited).",
       },
       {
         h: "Purpose and legal basis",

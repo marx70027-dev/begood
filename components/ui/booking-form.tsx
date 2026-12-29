@@ -4,8 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/app/i18n";
 
-// Javni ključ s web3forms.com (vezan uz e-mail koji prima upite). Bez njega se otvara e-mail aplikacija posjetitelja.
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 const EMAIL = "be.good.doo@gmail.com";
 const SLOTS = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00"];
 
@@ -17,7 +15,7 @@ const TEXT = {
     services: ["Fasada", "Moleraj", "Keramika", "Više usluga"], note: "Napomena (nije obavezno)", send: "Pošalji zahtjev", sending: "Šaljem…",
     pick: "Odaberite dan i vrijeme.", ok: "Zahtjev je poslan. Nazvat ćemo vas radi potvrde termina.",
     mail: "Otvorili smo vašu e-mail aplikaciju. Zahtjev je poslan tek kad tamo pritisnete Pošalji.",
-    fail: "Slanje nije uspjelo. Nazovite nas na 099 2263774.", privacy: "Slanjem prihvaćate", policy: "politiku privatnosti",
+    privacy: "Slanjem prihvaćate", policy: "politiku privatnosti",
   },
   en: {
     kicker: "Free site visit", title: "Pick a time", subtitle: "Choose a day and time for our visit. It is confirmed only once we call you.",
@@ -26,7 +24,7 @@ const TEXT = {
     services: ["Facade", "Painting", "Tiling", "Several services"], note: "Note (optional)", send: "Send request", sending: "Sending…",
     pick: "Pick a day and a time.", ok: "Request sent. We will call you to confirm.",
     mail: "We opened your e-mail app. The request is sent only once you press Send there.",
-    fail: "Sending failed. Call us on 099 2263774.", privacy: "By sending you accept the", policy: "privacy policy",
+    privacy: "By sending you accept the", policy: "privacy policy",
   },
 };
 
@@ -40,7 +38,7 @@ export default function BookingForm() {
   const [month, setMonth] = useState<Date | null>(null);
   const [day, setDay] = useState<Date | null>(null);
   const [slot, setSlot] = useState("");
-  const [status, setStatus] = useState<"" | "pick" | "sending" | "ok" | "mail" | "fail">("");
+  const [status, setStatus] = useState<"" | "pick" | "sending" | "ok" | "mail">("");
 
   useEffect(() => {
     const now = new Date();
@@ -60,24 +58,22 @@ export default function BookingForm() {
     const subject = `Zahtjev za termin: ${when} – ${d.ime}`;
     const body = `Termin: ${when}\nIme: ${d.ime}\nTelefon: ${d.telefon}\nE-mail: ${d.email || "-"}\nMjesto: ${d.mjesto}\nUsluga: ${d.usluga}\nNapomena: ${d.napomena || "-"}`;
 
-    if (!WEB3FORMS_KEY) {
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      return setStatus("mail");
-    }
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/termin", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, message: body, from_name: "begoodfasade.com", ...(d.email && { email: d.email }) }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, termin: when }),
       });
-      if (!(await res.json()).success) return setStatus("fail");
+      if (!res.ok || !(await res.json()).success) throw new Error();
       form.reset();
       setDay(null);
       setSlot("");
       setStatus("ok");
     } catch {
-      setStatus("fail");
+      // Ako slanje ne radi, upit se ne gubi: otvara se e-mail aplikacija posjetitelja.
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("mail");
     }
   }
 
