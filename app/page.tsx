@@ -53,9 +53,9 @@ const WHAT_WE_DO_ICONS = [
 ];
 
 const SERVICE_PHOTOS = [
-  "/galerija/n01.jpeg",
-  "/galerija/e8501d74-b603-431e-800d-c39b99016f4f.jpeg",
-  "/galerija/1d658dbe-9cdc-4369-81ce-4a240c5a9646.jpeg",
+  "/galerija/n30.jpg",
+  "/galerija/9d48078a-c9d0-4932-8daf-322a5b61ed19.jpeg",
+  "/galerija/c1cdb7a1-dd85-4c03-a8f0-3ec0f8a13131_1.jpeg",
 ];
 
 const MOTION_COLUMN_ITEMS = [
@@ -241,37 +241,6 @@ function GradientText({ children, className }: { children: React.ReactNode; clas
 }
 
 /* ─── Floating Particles (client-only to avoid hydration mismatch) ─── */
-/* ─── Hero Before/After Reveal (follows cursor) ─── */
-function HeroReveal() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 50, y: 40 });
-  const [active, setActive] = useState(false);
-
-  function updatePos(e: { clientX: number; clientY: number }) {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setPos({ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 });
-  }
-
-  return (
-    <div ref={containerRef} className="absolute inset-0 bg-[#0B1F3D] overflow-hidden"
-      onPointerMove={(e) => { updatePos(e); setActive(true); }}
-      onPointerLeave={() => setActive(false)}>
-      <Image src="/hero/before-no-facade.jpg" alt="Kuća u izgradnji prije fasade i moleraja" fill priority
-        sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 transition-opacity duration-300 ease-out"
-        style={{
-          opacity: active ? 1 : 0,
-          WebkitMaskImage: `radial-gradient(circle 220px at ${pos.x}% ${pos.y}%, black 55%, transparent 100%)`,
-          maskImage: `radial-gradient(circle 220px at ${pos.x}% ${pos.y}%, black 55%, transparent 100%)`,
-        }}>
-        <Image src="/hero/after-facade.jpg" alt="Kuća nakon izrade fasade i moleraja" fill
-          sizes="100vw" className="object-cover" />
-      </div>
-    </div>
-  );
-}
-
 function FloatingParticles() {
   const [particles, setParticles] = useState<{ id: number; x: string; y: string; size: number; dur: number; delay: number }[]>([]);
   useEffect(() => {
@@ -608,7 +577,8 @@ export default function Home() {
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
         <div className="relative w-full overflow-hidden flex flex-col justify-end min-h-[100svh] pt-[68px] md:min-h-0 md:pt-0 md:aspect-[4/3] md:flex-row md:items-center md:justify-start">
-          <HeroReveal />
+          <Image src="/hero/house-main.png" alt="Obiteljska kuća s izvedenom fasadom" fill priority
+            sizes="100vw" className="absolute inset-0 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:from-black/30 md:via-transparent pointer-events-none" />
 
