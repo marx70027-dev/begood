@@ -55,13 +55,13 @@ const WHAT_WE_DO_ICONS = [
 const SERVICE_PHOTOS = [
   "/galerija/n30.jpg",
   "/galerija/9d48078a-c9d0-4932-8daf-322a5b61ed19.jpeg",
-  "/galerija/c1cdb7a1-dd85-4c03-a8f0-3ec0f8a13131_1.jpeg",
+  "/galerija/1d658dbe-9cdc-4369-81ce-4a240c5a9646.jpeg",
 ];
 
 const MOTION_COLUMN_ITEMS = [
   { src: "/galerija/n28.jpg", label: "Fasade" },
   { src: "/hero/after-facade.jpg", label: "Fasade" },
-  { src: "/galerija/c1cdb7a1-dd85-4c03-a8f0-3ec0f8a13131.jpeg", label: "Keramika" },
+  { src: "/galerija/c1cdb7a1-dd85-4c03-a8f0-3ec0f8a13131.jpeg", label: "Fasade" },
   { src: "/galerija/91168180-9de4-4005-8dda-1377ec6b17d6.jpeg", label: "Moleraj" },
   { src: "/galerija/n14.jpg", label: "Fasade" },
   { src: "/galerija/n30.jpg", label: "Fasade" },
