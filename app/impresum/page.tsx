@@ -47,7 +47,7 @@ export default function ImpressumPage() {
   const { lang } = useLang();
   const c = content[lang];
   return (
-    <main className="min-h-screen bg-white px-[6%] py-10 max-w-3xl mx-auto">
+    <main className="min-h-screen bg-[#FFFBEB] px-[6%] py-10 max-w-3xl mx-auto">
       <header className="flex items-center justify-between mb-10">
         <Link href="/" className="text-2xl font-black text-[#615B00] tracking-tight">
           Be<span className="text-[#FDEE00]">Good</span>

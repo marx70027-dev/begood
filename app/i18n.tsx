@@ -51,9 +51,6 @@ export interface Dict {
     kicker: string;
     title: string;
     subtitle: string;
-    before: string;
-    after: string;
-    labels: string[];
   };
   why: {
     kicker: string;
@@ -178,11 +175,8 @@ const dict: Record<Lang, Dict> = {
     },
     beforeAfter: {
       kicker: "Naši radovi",
-      title: "Prije i nakon",
-      subtitle: "Povuci klizač i usporedi.",
-      before: "Prije",
-      after: "Nakon",
-      labels: ["Prednja fasada", "Bočna fasada"],
+      title: "Izvedeni radovi",
+      subtitle: "Pregled naših najboljih fasadnih, moleraj i keramičarskih radova.",
     },
     why: {
       kicker: "Zašto baš mi",
@@ -330,11 +324,8 @@ const dict: Record<Lang, Dict> = {
     },
     beforeAfter: {
       kicker: "Our work",
-      title: "Before and after",
-      subtitle: "Drag the slider to compare.",
-      before: "Before",
-      after: "After",
-      labels: ["Front facade", "Side facade"],
+      title: "Finished projects",
+      subtitle: "A look at our best facade, painting and tiling work.",
     },
     why: {
       kicker: "Why choose us",

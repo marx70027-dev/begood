@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform, useMotionValue, AnimatePresence, useInView } from "framer-motion";
-import { Phone, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronLeft, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Shield, Sparkles } from "lucide-react";
+import { Phone, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Shield, Sparkles } from "lucide-react";
 import { useState, useEffect, useRef, useCallback, FormEvent } from "react";
 import DisplayCards from "@/components/ui/display-cards";
 import { Button } from "@/components/ui/neon-button";
@@ -57,9 +57,13 @@ const SERVICE_PHOTOS = [
   "/galerija/1d658dbe-9cdc-4369-81ce-4a240c5a9646.jpeg",
 ];
 
-const BEFORE_AFTER = [
-  { before: "/prije-poslije/prije-13.png", after: "/prije-poslije/nakon-16.png", ratio: "aspect-[3/4]" },
-  { before: "/prije-poslije/prije-12.png", after: "/galerija/n02.jpeg", ratio: "aspect-[3/4]" },
+const MOTION_COLUMN_ITEMS = [
+  { src: "/galerija/n28.jpg", label: "Fasade" },
+  { src: "/hero/after-facade.jpg", label: "Fasade" },
+  { src: "/galerija/c1cdb7a1-dd85-4c03-a8f0-3ec0f8a13131.jpeg", label: "Keramika" },
+  { src: "/galerija/91168180-9de4-4005-8dda-1377ec6b17d6.jpeg", label: "Moleraj" },
+  { src: "/galerija/n14.jpg", label: "Fasade" },
+  { src: "/galerija/n30.jpg", label: "Fasade" },
 ];
 
 /* ─── Animated Counter Component ─── */
@@ -283,6 +287,37 @@ function GradientText({ children, className }: { children: React.ReactNode; clas
 }
 
 /* ─── Floating Particles (client-only to avoid hydration mismatch) ─── */
+/* ─── Hero Before/After Reveal (follows cursor) ─── */
+function HeroReveal() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 50, y: 40 });
+  const [active, setActive] = useState(false);
+
+  function updatePos(e: { clientX: number; clientY: number }) {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPos({ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 });
+  }
+
+  return (
+    <div ref={containerRef} className="absolute inset-0 bg-[#615B00] overflow-hidden"
+      onPointerMove={(e) => { updatePos(e); setActive(true); }}
+      onPointerLeave={() => setActive(false)}>
+      <Image src="/hero/before-no-facade.jpg" alt="Kuća u izgradnji prije fasade i moleraja" fill priority
+        sizes="100vw" className="object-cover" />
+      <div className="absolute inset-0 transition-opacity duration-300 ease-out"
+        style={{
+          opacity: active ? 1 : 0,
+          WebkitMaskImage: `radial-gradient(circle 220px at ${pos.x}% ${pos.y}%, black 55%, transparent 100%)`,
+          maskImage: `radial-gradient(circle 220px at ${pos.x}% ${pos.y}%, black 55%, transparent 100%)`,
+        }}>
+        <Image src="/hero/after-facade.jpg" alt="Kuća nakon izrade fasade i moleraja" fill
+          sizes="100vw" className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
 function FloatingParticles() {
   const [particles, setParticles] = useState<{ id: number; x: string; y: string; size: number; dur: number; delay: number }[]>([]);
   useEffect(() => {
@@ -362,43 +397,103 @@ function StaggerWords({ text, className }: { text: string; className?: string })
 }
 
 /* ─── Before / After Slider ─── */
-function BeforeAfter({ t }: { t: Dict }) {
-  const [idx, setIdx] = useState(0);
-  const [pos, setPos] = useState(50);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const pair = BEFORE_AFTER[idx];
+/* Looping vertical card column: image layer and caption layer drift at
+   different speeds, and the card nearest the frame's centre scales up. */
+function MotionColumn() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const items = [...MOTION_COLUMN_ITEMS, ...MOTION_COLUMN_ITEMS];
+  const CARD_H = 320;
+  const GAP = 38;
+  const STEP = CARD_H + GAP;
+  const SET_H = STEP * MOTION_COLUMN_ITEMS.length;
 
-  function move(clientX: number) {
-    const rect = boxRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setPos(Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)));
-  }
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const cards = Array.from(scroller.querySelectorAll<HTMLElement>("[data-card]"));
+    const speed = STEP / 1.8; // px per second, paced by the 1.8s step duration
+
+    function applyScale() {
+      if (!scroller) return;
+      const centerY = scroller.getBoundingClientRect().top + scroller.clientHeight / 2;
+      const half = scroller.clientHeight / 2 + CARD_H / 2;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const dist = Math.abs(rect.top + rect.height / 2 - centerY);
+        const proximity = Math.max(0, 1 - dist / half); // 1 at center, 0 at edges
+        const scale = 1 + 0.12 * proximity;
+        const img = card.querySelector<HTMLElement>("[data-layer-image]");
+        const caption = card.querySelector<HTMLElement>("[data-layer-caption]");
+        card.style.transform = `scale(${scale})`;
+        card.style.zIndex = String(Math.round(proximity * 100));
+        if (img) img.style.transform = `translateY(${(1 - proximity) * -14}px) scale(${1 + proximity * 0.08})`;
+        if (caption) caption.style.transform = `translateY(${(1 - proximity) * 10}px)`;
+        if (caption) caption.style.opacity = String(0.55 + proximity * 0.45);
+      }
+    }
+
+    if (reduced) {
+      applyScale();
+      return;
+    }
+
+    let raf = 0;
+    let last = performance.now();
+    function tick(now: number) {
+      const dt = (now - last) / 1000;
+      last = now;
+      if (scroller) {
+        scroller.scrollTop += speed * dt;
+        if (scroller.scrollTop >= SET_H) scroller.scrollTop -= SET_H;
+      }
+      applyScale();
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [SET_H, STEP]);
 
   return (
-    <div className="max-w-md mx-auto">
-      <div ref={boxRef}
-        className={`relative ${pair.ratio} rounded-2xl overflow-hidden select-none touch-pan-y cursor-ew-resize shadow-2xl shadow-black/30`}
-        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e.clientX); }}
-        onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientX); }}>
-        <Image src={pair.after} alt="Fasada nakon izvedbe radova — BeGood Zagreb" fill sizes="(max-width: 768px) 100vw, 448px" className="object-cover pointer-events-none" />
-        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Image src={pair.before} alt="Fasada prije izvedbe radova — BeGood Zagreb" fill sizes="(max-width: 768px) 100vw, 448px" className="object-cover pointer-events-none" />
+    <div className="max-w-[360px] mx-auto">
+      <div
+        ref={scrollerRef}
+        className="relative h-[560px] overflow-y-hidden"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+        }}
+      >
+        <div className="flex flex-col" style={{ gap: GAP }}>
+          {items.map((item, i) => (
+            <div
+              key={i}
+              data-card
+              className="relative shrink-0 w-full rounded-[32px] overflow-hidden shadow-xl shadow-black/30 transition-transform duration-150 ease-out"
+              style={{ height: CARD_H }}
+            >
+              <div data-layer-image className="absolute inset-0 transition-transform duration-150 ease-out">
+                <Image
+                  src={item.src}
+                  alt={`${item.label} — izvedeni radovi, BeGood Zagreb`}
+                  fill
+                  sizes="360px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div
+                data-layer-caption
+                className="absolute bottom-4 left-4 transition-transform duration-150 ease-out"
+              >
+                <span className="bg-[#FDEE00] text-[#615B00] text-xs font-black uppercase tracking-wider px-3 py-1 rounded">
+                  {item.label}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
-        <span className="absolute top-3 left-3 bg-[#615B00]/80 text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded">{t.beforeAfter.before}</span>
-        <span className="absolute top-3 right-3 bg-[#FDEE00] text-[#615B00] text-xs font-black uppercase tracking-wider px-3 py-1 rounded">{t.beforeAfter.after}</span>
-        <div className="absolute top-0 bottom-0 w-[3px] bg-white shadow-lg pointer-events-none" style={{ left: `${pos}%`, transform: "translateX(-50%)" }}>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-xl flex items-center justify-center text-[#615B00]">
-            <ChevronLeft className="size-4 -mr-1" /><ChevronRight className="size-4 -ml-1" />
-          </div>
-        </div>
-      </div>
-      <div className="flex justify-center gap-2 mt-5">
-        {t.beforeAfter.labels.map((label, i) => (
-          <button key={label} onClick={() => { setIdx(i); setPos(50); }}
-            className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer ${i === idx ? "bg-[#FDEE00] text-[#615B00]" : "bg-[#615B00]/10 text-[#615B00]/70 hover:bg-[#615B00]/20"}`}>
-            {label}
-          </button>
-        ))}
       </div>
     </div>
   );
@@ -428,26 +523,9 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.2 });
 
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    v.muted = true;
-    const play = () => { v.play().catch(() => {}); };
-    play();
-    v.addEventListener("pause", play);
-    document.addEventListener("visibilitychange", play);
-    window.addEventListener("touchstart", play, { once: true });
-    return () => { v.removeEventListener("pause", play); document.removeEventListener("visibilitychange", play); };
-  }, []);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroContentY = useTransform(heroProgress, [0, 1], ["0%", "30%"]);
   const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const heroGlowX = useSpring(mouseX, { stiffness: 50, damping: 30 });
-  const heroGlowY = useSpring(mouseY, { stiffness: 50, damping: 30 });
 
   useEffect(() => {
     const t = setTimeout(() => setSplashDone(true), 1800);
@@ -480,14 +558,8 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const move = (e: MouseEvent) => { mouseX.set(e.clientX); mouseY.set(e.clientY); };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, [mouseX, mouseY]);
-
   return (
-    <div className="bg-white overflow-x-clip">
+    <div className="bg-[#FFFBEB] overflow-x-clip">
 
       {/* ─── LOADING SPLASH ─── */}
       <AnimatePresence>
@@ -581,16 +653,15 @@ export default function Home() {
 
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#615B00]">
-        <div className="relative h-screen min-h-[600px] w-full overflow-hidden flex items-center">
-          <video ref={heroVideoRef} autoPlay loop muted playsInline preload="auto" onEnded={(e) => { e.currentTarget.currentTime = 0; e.currentTarget.play().catch(() => {}); }}
-            className="absolute inset-0 w-full h-full object-cover" src="/videos/hero-facade.mp4" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden flex items-center">
+          <HeroReveal />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
           <FloatingParticles />
 
           <motion.div style={{ opacity: heroOpacity }}
-            className="absolute top-1/2 left-[4%] md:left-[6%] -translate-y-1/2 z-10 max-w-5xl text-left px-4">
+            className="absolute top-1/2 left-[4%] md:left-[6%] -translate-y-1/2 z-10 max-w-5xl text-left px-4 pointer-events-none">
             <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
               className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] drop-shadow-2xl">
               {t.hero.titleLine1}<br />{t.hero.titleAnd} <span className="text-[#FDEE00]">{t.hero.titleHighlight}</span>
@@ -637,10 +708,10 @@ export default function Home() {
         </div>
       </section>
 
-      <WaveDivider from="#615B00" to="#f4f6fa" />
+      <WaveDivider from="#615B00" to="#FDF4C8" />
 
       {/* ═══ ŠTO RADIMO ═══ */}
-      <section id="sto-radimo" className="bg-[#f4f6fa] py-24 px-[6%]">
+      <section id="sto-radimo" className="bg-[#FDF4C8] py-24 px-[6%]">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-16">
           <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.services.kicker}</span>
           <h2 className="text-4xl md:text-5xl font-black text-[#615B00]">
@@ -705,7 +776,7 @@ export default function Home() {
         </div>
       </section>
 
-      <WaveDivider from="#f4f6fa" to="#615B00" />
+      <WaveDivider from="#FDF4C8" to="#615B00" />
 
       {/* ═══ STATS ═══ */}
       <ParallaxSection speed={0.05} className="bg-[#615B00] py-20 px-[6%]">
@@ -719,10 +790,10 @@ export default function Home() {
         </div>
       </ParallaxSection>
 
-      <WaveDivider from="#615B00" to="#f4f6fa" />
+      <WaveDivider from="#615B00" to="#FDF4C8" />
 
       {/* ═══ PRIJE / NAKON ═══ */}
-      <section className="bg-white py-24 px-[6%]">
+      <section className="bg-[#FFFBEB] py-24 px-[6%]">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-10">
           <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.beforeAfter.kicker}</span>
           <h2 className="text-4xl md:text-5xl font-black text-[#615B00]">
@@ -730,11 +801,11 @@ export default function Home() {
           </h2>
           <p className="text-gray-500 mt-3 text-lg">{t.beforeAfter.subtitle}</p>
         </motion.div>
-        <BeforeAfter t={t} />
+        <MotionColumn />
       </section>
 
       {/* ═══ FAQ ═══ */}
-      <section id="faq" className="bg-white py-24 px-[6%] relative overflow-hidden">
+      <section id="faq" className="bg-[#FFFBEB] py-24 px-[6%] relative overflow-hidden">
         <MorphBlob className="absolute -top-32 -left-32 w-[500px] h-[500px] opacity-20" />
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-10 text-center max-w-2xl mx-auto">
           <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.faq.kicker}</span>
@@ -762,7 +833,7 @@ export default function Home() {
           {t.faq.items.map((item, i) => (
             <motion.div key={item.q} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="bg-[#f4f6fa] rounded-xl shadow-sm overflow-hidden border border-black/5">
+              className="bg-[#FDF4C8] rounded-xl shadow-sm overflow-hidden border border-black/5">
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer group">
                 <span className="font-bold text-[#615B00] group-hover:text-[#FDEE00] transition-colors">{item.q}</span>

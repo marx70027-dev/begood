@@ -38,7 +38,7 @@ const PRICES = [
 
 export default function MolerajZagrebPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#FFFBEB]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Moleraj Zagreb" />
