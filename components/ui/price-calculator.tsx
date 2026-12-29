@@ -58,13 +58,13 @@ export default function PriceCalculator() {
   );
 
   return (
-    <div className="max-w-2xl mx-auto bg-[#0EA5E9] rounded-2xl p-6 md:p-8 text-white">
+    <div className="max-w-2xl mx-auto bg-[#0B1F3D] rounded-2xl p-6 md:p-8 text-white">
       <h3 className="text-xl font-black mb-5">Izračunaj okvirnu cijenu</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         {(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map((key) => (
           <button key={key} type="button"
             onClick={() => { setCat(key); setOptionIdx(0); }}
-            className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors cursor-pointer ${cat === key ? "bg-[#FDEE00] text-[#0EA5E9]" : "bg-white/10 hover:bg-white/20"}`}>
+            className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors cursor-pointer ${cat === key ? "bg-[#D4A64A] text-[#0B1F3D]" : "bg-white/10 hover:bg-white/20"}`}>
             {CATEGORIES[key].label}
           </button>
         ))}
@@ -72,7 +72,7 @@ export default function PriceCalculator() {
 
       <label className="block text-sm font-semibold text-white/70 mb-1.5">Vrsta radova</label>
       <select value={optionIdx} onChange={(e) => setOptionIdx(Number(e.target.value))}
-        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-[#0EA5E9] cursor-pointer">
+        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-[#0B1F3D] cursor-pointer">
         {options.map((o, i) => (
           <option key={o.label} value={i} className="text-black">{o.label} ({o.min}–{o.max} €/m²)</option>
         ))}
@@ -80,11 +80,11 @@ export default function PriceCalculator() {
 
       <label className="block text-sm font-semibold text-white/70 mb-1.5">Kvadratura (m²)</label>
       <input type="number" min={1} value={area} onChange={(e) => setArea(Math.max(1, Number(e.target.value) || 0))}
-        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-[#0EA5E9]" />
+        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-[#0B1F3D]" />
 
-      <div className="bg-[#FDEE00]/10 border border-[#FDEE00]/30 rounded-xl p-5 text-center">
+      <div className="bg-[#D4A64A]/10 border border-[#D4A64A]/30 rounded-xl p-5 text-center">
         <p className="text-sm text-white/60 mb-1">Okvirna cijena za {area} m²</p>
-        <p className="text-3xl font-black text-[#FDEE00] font-[var(--font-numbers)]">{min} € – {max} €</p>
+        <p className="text-3xl font-black text-[#D4A64A] font-[var(--font-numbers)]">{min} € – {max} €</p>
       </div>
       <p className="text-xs text-white/40 mt-4 text-center">
         * Okvirni izračun na temelju prosječnih tržišnih cijena. Konačna ponuda formira se nakon besplatnog izlaska na teren i izmjere.

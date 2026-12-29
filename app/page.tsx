@@ -34,9 +34,9 @@ const letterReveal = {
 };
 
 const SERVICE_ICONS = [
-  <Hammer key="fasade" className="size-4 text-[#0EA5E9]" />,
-  <Paintbrush key="moleraj" className="size-4 text-[#0EA5E9]" />,
-  <Grid3x3 key="keramika" className="size-4 text-[#0EA5E9]" />,
+  <Hammer key="fasade" className="size-4 text-[#0B1F3D]" />,
+  <Paintbrush key="moleraj" className="size-4 text-[#0B1F3D]" />,
+  <Grid3x3 key="keramika" className="size-4 text-[#0B1F3D]" />,
 ];
 
 const SERVICE_CARD_STACK_CLASS = [
@@ -84,7 +84,7 @@ function AnimatedCounter({ end, suffix, label }: { end: number; suffix: string; 
   }, [inView, end]);
   return (
     <div className="text-center">
-      <span ref={ref} className="text-4xl md:text-5xl font-black text-[#FDEE00] font-[var(--font-numbers)] tabular-nums">
+      <span ref={ref} className="text-4xl md:text-5xl font-black text-[#D4A64A] font-[var(--font-numbers)] tabular-nums">
         {count}{suffix}
       </span>
       <p className="text-white/50 text-sm mt-2 font-semibold uppercase tracking-wider">{label}</p>
@@ -114,7 +114,7 @@ function CursorFollower() {
     window.addEventListener("mousemove", move);
     return () => window.removeEventListener("mousemove", move);
   }, [cursorX, cursorY]);
-  return <motion.div style={{ x: springX, y: springY }} className="fixed w-5 h-5 rounded-full border-2 border-[#FDEE00] pointer-events-none z-[9998] mix-blend-difference hidden lg:block" />;
+  return <motion.div style={{ x: springX, y: springY }} className="fixed w-5 h-5 rounded-full border-2 border-[#D4A64A] pointer-events-none z-[9998] mix-blend-difference hidden lg:block" />;
 }
 
 /* ─── Wave Divider SVG ─── */
@@ -174,7 +174,7 @@ function useRipple() {
     <>
       {ripples.map((r) => (
         <motion.span key={r.id} initial={{ scale: 0, opacity: 0.5 }} animate={{ scale: 4, opacity: 0 }}
-          transition={{ duration: 0.6 }} className="absolute rounded-full bg-[#FDEE00]/30 w-10 h-10 pointer-events-none"
+          transition={{ duration: 0.6 }} className="absolute rounded-full bg-[#D4A64A]/30 w-10 h-10 pointer-events-none"
           style={{ left: r.x - 20, top: r.y - 20 }} />
       ))}
     </>
@@ -188,8 +188,8 @@ function Toast({ message, show }: { message: string; show: boolean }) {
     <AnimatePresence>
       {show && (
         <motion.div initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 50, opacity: 0 }}
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[9999] bg-[#0EA5E9] border border-[#FDEE00] text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-2 font-bold text-sm">
-          <Check className="size-4 text-[#FDEE00]" /> {message}
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[9999] bg-[#0B1F3D] border border-[#D4A64A] text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-2 font-bold text-sm">
+          <Check className="size-4 text-[#D4A64A]" /> {message}
         </motion.div>
       )}
     </AnimatePresence>
@@ -233,7 +233,7 @@ function ParallaxSection({ children, className, speed = 0.1 }: { children: React
 /* ─── Gradient Text ─── */
 function GradientText({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={`bg-gradient-to-r from-[#FDEE00] via-[#CFCA80] to-[#FDEE00] bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] ${className ?? ""}`}>
+    <span className={`bg-gradient-to-r from-[#D4A64A] via-[#CFCA80] to-[#D4A64A] bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] ${className ?? ""}`}>
       {children}
     </span>
   );
@@ -253,7 +253,7 @@ function HeroReveal() {
   }
 
   return (
-    <div ref={containerRef} className="absolute inset-0 bg-[#0EA5E9] overflow-hidden"
+    <div ref={containerRef} className="absolute inset-0 bg-[#0B1F3D] overflow-hidden"
       onPointerMove={(e) => { updatePos(e); setActive(true); }}
       onPointerLeave={() => setActive(false)}>
       <Image src="/hero/before-no-facade.jpg" alt="Kuća u izgradnji prije fasade i moleraja" fill priority
@@ -287,7 +287,7 @@ function FloatingParticles() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
       {particles.map((p) => (
-        <motion.div key={p.id} className="absolute rounded-full bg-[#FDEE00]"
+        <motion.div key={p.id} className="absolute rounded-full bg-[#D4A64A]"
           style={{ left: p.x, top: p.y, width: p.size, height: p.size }}
           animate={{ y: [0, -120, 0], opacity: [0, 0.6, 0] }}
           transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeInOut" }} />
@@ -304,7 +304,7 @@ function RevealLine({ className }: { className?: string }) {
     <div ref={ref} className={className}>
       <motion.div initial={{ scaleX: 0 }} animate={inView ? { scaleX: 1 } : {}}
         transition={{ duration: 1.2, ease: [0.65, 0, 0.35, 1] }}
-        className="h-[2px] bg-gradient-to-r from-transparent via-[#FDEE00] to-transparent origin-center" />
+        className="h-[2px] bg-gradient-to-r from-transparent via-[#D4A64A] to-transparent origin-center" />
     </div>
   );
 }
@@ -317,7 +317,7 @@ function TextHighlight({ children, className }: { children: React.ReactNode; cla
     <span ref={ref} className={`relative inline ${className ?? ""}`}>
       <motion.span initial={{ width: "0%" }} animate={inView ? { width: "100%" } : {}}
         transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-        className="absolute left-0 bottom-0 h-[30%] bg-[#FDEE00]/20 -z-10 rounded" />
+        className="absolute left-0 bottom-0 h-[30%] bg-[#D4A64A]/20 -z-10 rounded" />
       {children}
     </span>
   );
@@ -329,7 +329,7 @@ function MorphBlob({ className }: { className?: string }) {
     <motion.div
       animate={{ scale: [1, 1.15, 1], rotate: [0, 90, 0], borderRadius: ["30% 70% 70% 30% / 30% 30% 70% 70%", "50% 50% 30% 70% / 60% 40% 60% 40%", "30% 70% 70% 30% / 30% 30% 70% 70%"] }}
       transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      className={`bg-[#FDEE00]/[0.06] ${className ?? ""}`}
+      className={`bg-[#D4A64A]/[0.06] ${className ?? ""}`}
     />
   );
 }
@@ -440,7 +440,7 @@ function MotionColumn() {
                 data-layer-caption
                 className="absolute bottom-4 left-4 transition-transform duration-150 ease-out"
               >
-                <span className="bg-[#FDEE00] text-[#0EA5E9] text-xs font-black uppercase tracking-wider px-3 py-1 rounded">
+                <span className="bg-[#D4A64A] text-[#0B1F3D] text-xs font-black uppercase tracking-wider px-3 py-1 rounded">
                   {item.label}
                 </span>
               </div>
@@ -518,13 +518,13 @@ export default function Home() {
       <AnimatePresence>
         {!splashDone && (
           <motion.div exit={{ opacity: 0 }} transition={{ duration: 0.5 }}
-            className="fixed inset-0 z-[9999] bg-[#0EA5E9] flex flex-col items-center justify-center">
+            className="fixed inset-0 z-[9999] bg-[#0B1F3D] flex flex-col items-center justify-center">
             <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.6 }}
               className="text-5xl font-black text-white">
-              Be<span className="text-[#FDEE00]">Good</span>
+              Be<span className="text-[#D4A64A]">Good</span>
             </motion.div>
             <motion.div initial={{ width: 0 }} animate={{ width: 120 }} transition={{ duration: 1, delay: 0.4 }}
-              className="h-[3px] bg-[#FDEE00] mt-4 rounded-full" />
+              className="h-[3px] bg-[#D4A64A] mt-4 rounded-full" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -536,32 +536,32 @@ export default function Home() {
       <CursorFollower />
 
       {/* ─── SCROLL PROGRESS BAR ─── */}
-      <motion.div style={{ scaleX: progress }} className="fixed top-0 left-0 right-0 h-[3px] bg-[#FDEE00] origin-left z-[60]" />
+      <motion.div style={{ scaleX: progress }} className="fixed top-0 left-0 right-0 h-[3px] bg-[#D4A64A] origin-left z-[60]" />
 
       {/* ─── TOAST ─── */}
       <Toast message={t.contact.toast} show={phoneCopied} />
 
       {/* ═══ NAV ═══ */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0EA5E9]/97 backdrop-blur-md border-b-2 border-[#FDEE00] flex items-center justify-between px-[6%] h-[68px]">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0B1F3D]/97 backdrop-blur-md border-b-2 border-[#D4A64A] flex items-center justify-between px-[6%] h-[68px]">
         <motion.a href="#" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="text-2xl font-black text-white tracking-tight">
-          Be<span className="text-[#FDEE00]">Good</span>
+          Be<span className="text-[#D4A64A]">Good</span>
         </motion.a>
         <ul className="hidden md:flex gap-8 list-none">
           {SECTIONS.map((id) => (
             <li key={id} className="relative">
-              <a href={hrefFor(id)} className={`text-sm font-semibold uppercase tracking-wide transition-colors hover:text-[#FDEE00] ${activeSection === id ? "text-[#FDEE00]" : "text-white/80"}`}>
+              <a href={hrefFor(id)} className={`text-sm font-semibold uppercase tracking-wide transition-colors hover:text-[#D4A64A] ${activeSection === id ? "text-[#D4A64A]" : "text-white/80"}`}>
                 {sectionLabel(id, t)}
               </a>
               {activeSection === id && (
-                <motion.div layoutId="nav-underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#FDEE00]" />
+                <motion.div layoutId="nav-underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D4A64A]" />
               )}
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-3">
-          <LangToggle className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#FDEE00] hover:text-[#FDEE00] transition-colors cursor-pointer" />
+          <LangToggle className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#D4A64A] hover:text-[#D4A64A] transition-colors cursor-pointer" />
           <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
-            className="bg-[#FDE68A] text-[#0369A1] px-4 py-2 rounded-lg font-black text-sm hover:bg-[#0EA5E9] hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+            className="bg-[#D4A64A] text-[#0B1F3D] px-4 py-2 rounded-lg font-black text-sm hover:bg-[#0B1F3D] hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
             <Phone className="size-3.5" />
             <span className="font-[var(--font-numbers)]">099 2263774</span>
           </MagneticButton>
@@ -576,9 +576,9 @@ export default function Home() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-[#0EA5E9]/98 backdrop-blur-md flex flex-col" onClick={() => setMobileMenuOpen(false)}>
-            <div className="flex items-center justify-between px-[6%] h-[68px] border-b-2 border-[#FDEE00]">
-              <span className="text-2xl font-black text-white">Be<span className="text-[#FDEE00]">Good</span></span>
+            className="fixed inset-0 z-[70] bg-[#0B1F3D]/98 backdrop-blur-md flex flex-col" onClick={() => setMobileMenuOpen(false)}>
+            <div className="flex items-center justify-between px-[6%] h-[68px] border-b-2 border-[#D4A64A]">
+              <span className="text-2xl font-black text-white">Be<span className="text-[#D4A64A]">Good</span></span>
               <button onClick={() => setMobileMenuOpen(false)} aria-label={t.nav.closeMenu} className="text-white cursor-pointer">
                 <X className="size-7" />
               </button>
@@ -587,7 +587,7 @@ export default function Home() {
               {SECTIONS.map((id, i) => (
                 <motion.a key={id} href={hrefFor(id)} onClick={() => setMobileMenuOpen(false)}
                   initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                  className={`text-3xl font-black uppercase tracking-wide ${activeSection === id ? "text-[#FDEE00]" : "text-white"}`}>
+                  className={`text-3xl font-black uppercase tracking-wide ${activeSection === id ? "text-[#D4A64A]" : "text-white"}`}>
                   {sectionLabel(id, t)}
                 </motion.a>
               ))}
@@ -596,7 +596,7 @@ export default function Home() {
                 <LangToggle className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/30 text-white text-sm font-black cursor-pointer" />
               </motion.div>
               <motion.a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-                className="mt-4 bg-[#FDEE00] text-[#0EA5E9] font-black px-8 py-3 rounded-xl text-lg">
+                className="mt-4 bg-[#D4A64A] text-[#0B1F3D] font-black px-8 py-3 rounded-xl text-lg">
                 {t.nav.callNow}
               </motion.a>
             </div>
@@ -605,7 +605,7 @@ export default function Home() {
       </AnimatePresence>
 
       {/* ═══ HERO ═══ */}
-      <section ref={heroRef} className="relative w-full bg-[#0EA5E9]">
+      <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
         <div className="relative aspect-[4/3] w-full overflow-hidden flex items-center">
           <HeroReveal />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
@@ -617,30 +617,30 @@ export default function Home() {
             className="absolute top-1/2 left-[4%] md:left-[6%] -translate-y-1/2 z-10 max-w-5xl text-left px-4 pointer-events-none">
             <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
               className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] drop-shadow-2xl">
-              {t.hero.titleLine1}<br />{t.hero.titleAnd} <span className="text-[#FDEE00]">{t.hero.titleHighlight}</span>
+              {t.hero.titleLine1}<br />{t.hero.titleAnd} <span className="text-[#D4A64A]">{t.hero.titleHighlight}</span>
             </motion.h1>
           </motion.div>
 
           <motion.div style={{ y: heroContentY, opacity: heroOpacity }}
             className="absolute bottom-24 md:bottom-28 left-[6%] md:left-[8%] z-10">
             <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
-              <span className="inline-block bg-white text-[#0EA5E9] text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
+              <span className="inline-block bg-white text-[#0B1F3D] text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
                 {t.hero.badge}
               </span>
             </motion.div>
             <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible" className="flex gap-2 flex-wrap">
               <MagneticButton href="#kontakt"
-                className="bg-[#FDE68A] text-[#0369A1] font-black text-sm px-5 py-2 rounded-lg hover:bg-[#0EA5E9] hover:text-white transition-colors">
+                className="bg-[#D4A64A] text-[#0B1F3D] font-black text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] hover:text-white transition-colors">
                 {t.hero.ctaQuote}
               </MagneticButton>
               <MagneticButton href="/galerija"
-                className="text-white border border-[#0EA5E9] text-sm px-5 py-2 rounded-lg hover:bg-[#0EA5E9] transition-colors">
+                className="text-white border border-[#0B1F3D] text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] transition-colors">
                 {t.hero.ctaGallery}
               </MagneticButton>
             </motion.div>
           </motion.div>
 
-          <motion.div style={{ opacity: heroOpacity }} className="absolute bottom-0 left-0 right-0 bg-[#0EA5E9]/60 backdrop-blur-sm border-t border-white/15 flex justify-center items-center gap-8 py-3 px-[6%] flex-wrap z-10">
+          <motion.div style={{ opacity: heroOpacity }} className="absolute bottom-0 left-0 right-0 bg-[#0B1F3D]/60 backdrop-blur-sm border-t border-white/15 flex justify-center items-center gap-8 py-3 px-[6%] flex-wrap z-10">
             {[
               <Shield key="0" className="size-4" />,
               <Hammer key="1" className="size-4" />,
@@ -648,7 +648,7 @@ export default function Home() {
               <Clock key="3" className="size-4" />,
             ].map((icon, i) => (
               <span key={i} className="text-white text-sm font-semibold flex items-center gap-2">
-                <span className="text-[#FDEE00]">{icon}</span> {t.hero.trust[i]}
+                <span className="text-[#D4A64A]">{icon}</span> {t.hero.trust[i]}
               </span>
             ))}
           </motion.div>
@@ -661,13 +661,13 @@ export default function Home() {
         </div>
       </section>
 
-      <WaveDivider from="#0EA5E9" to="#FFFFFF" />
+      <WaveDivider from="#0B1F3D" to="#FFFFFF" />
 
       {/* ═══ ŠTO RADIMO ═══ */}
       <section id="sto-radimo" className="bg-[#FFFFFF] py-24 px-[6%]">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-16">
-          <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.services.kicker}</span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#0EA5E9]">
+          <span className="text-[#D4A64A] text-xs font-black tracking-[3px] uppercase block mb-2">{t.services.kicker}</span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0B1F3D]">
             <AnimatedLetters text={t.services.title} />
           </h2>
           <p className="text-gray-500 mt-4 max-w-xl mx-auto text-lg">{t.services.descPre} <TextHighlight>{t.services.descHighlight}</TextHighlight> {t.services.descPost}</p>
@@ -680,16 +680,16 @@ export default function Home() {
                 <div className="relative h-44 w-full">
                   <Image src={SERVICE_PHOTOS[i]} alt={s.title} fill sizes="(max-width: 768px) 100vw, 360px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute -bottom-6 left-6 w-14 h-14 rounded-2xl bg-black/70 flex items-center justify-center text-[#FDEE00] shadow-lg">{WHAT_WE_DO_ICONS[i]}</div>
+                  <div className="absolute -bottom-6 left-6 w-14 h-14 rounded-2xl bg-black/70 flex items-center justify-center text-[#D4A64A] shadow-lg">{WHAT_WE_DO_ICONS[i]}</div>
                 </div>
                 <div className="p-8 pt-10">
-                  <h3 className="text-2xl font-black text-[#0EA5E9] mb-3">{s.title}</h3>
+                  <h3 className="text-2xl font-black text-[#0B1F3D] mb-3">{s.title}</h3>
                   <ul className="space-y-2">
                     {s.items.map((item, j) => (
                       <motion.li key={item} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }} transition={{ delay: i * 0.15 + j * 0.05 }}
                         className="flex items-center gap-2 text-gray-600 text-sm">
-                        <CheckCircle className="size-4 text-[#FDEE00] flex-shrink-0" />{item}
+                        <CheckCircle className="size-4 text-[#D4A64A] flex-shrink-0" />{item}
                       </motion.li>
                     ))}
                   </ul>
@@ -700,15 +700,15 @@ export default function Home() {
         </div>
 
         {/* Display Cards */}
-        <div className="bg-[#FDEE00] rounded-3xl py-16 px-6 max-w-6xl mx-auto flex flex-col items-center">
-          <span className="text-[#0369A1] text-xs font-black tracking-[3px] uppercase mb-10">{t.services.specializationsKicker}</span>
+        <div className="bg-[#D4A64A] rounded-3xl py-16 px-6 max-w-6xl mx-auto flex flex-col items-center">
+          <span className="text-[#0B1F3D] text-xs font-black tracking-[3px] uppercase mb-10">{t.services.specializationsKicker}</span>
           <div className="hidden md:block">
             <DisplayCards cards={t.services.displayCards.map((c, i) => ({
               icon: SERVICE_ICONS[i],
               title: c.title,
               description: c.description,
               date: c.date,
-              titleClassName: "text-[#0369A1]",
+              titleClassName: "text-[#0B1F3D]",
               descriptionClassName: "text-black/70",
               dateClassName: "text-black/40",
               className: SERVICE_CARD_STACK_CLASS[i],
@@ -720,8 +720,8 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="rounded-xl border border-black/10 bg-white/50 px-4 py-3 flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[#0EA5E9]/15 p-1">{SERVICE_ICONS[i]}</span>
-                  <p className="text-lg font-medium text-[#0369A1]">{c.title}</p>
+                  <span className="rounded-full bg-[#0B1F3D]/15 p-1">{SERVICE_ICONS[i]}</span>
+                  <p className="text-lg font-medium text-[#0B1F3D]">{c.title}</p>
                 </div>
                 <p className="text-black/70">{c.description}</p>
                 <p className="text-black/40 text-sm">{c.date}</p>
@@ -731,10 +731,10 @@ export default function Home() {
         </div>
       </section>
 
-      <WaveDivider from="#FFFFFF" to="#0EA5E9" />
+      <WaveDivider from="#FFFFFF" to="#0B1F3D" />
 
       {/* ═══ STATS ═══ */}
-      <ParallaxSection speed={0.05} className="bg-[#0EA5E9] py-20 px-[6%]">
+      <ParallaxSection speed={0.05} className="bg-[#0B1F3D] py-20 px-[6%]">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
           {t.stats.map((s, i) => (
             <motion.div key={s.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
@@ -745,13 +745,13 @@ export default function Home() {
         </div>
       </ParallaxSection>
 
-      <WaveDivider from="#0EA5E9" to="#FFFFFF" />
+      <WaveDivider from="#0B1F3D" to="#FFFFFF" />
 
       {/* ═══ PRIJE / NAKON ═══ */}
       <section className="bg-[#FFFFFF] py-24 px-[6%]">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-10">
-          <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.beforeAfter.kicker}</span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#0EA5E9]">
+          <span className="text-[#D4A64A] text-xs font-black tracking-[3px] uppercase block mb-2">{t.beforeAfter.kicker}</span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0B1F3D]">
             <AnimatedLetters text={t.beforeAfter.title} />
           </h2>
           <p className="text-gray-500 mt-3 text-lg">{t.beforeAfter.subtitle}</p>
@@ -763,13 +763,13 @@ export default function Home() {
       <section id="faq" className="bg-[#FFFFFF] py-24 px-[6%] relative overflow-hidden">
         <MorphBlob className="absolute -top-32 -left-32 w-[500px] h-[500px] opacity-20" />
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-10 text-center max-w-2xl mx-auto">
-          <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-2">{t.faq.kicker}</span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#0EA5E9]">
+          <span className="text-[#D4A64A] text-xs font-black tracking-[3px] uppercase block mb-2">{t.faq.kicker}</span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0B1F3D]">
             <AnimatedLetters text={t.faq.title} />
           </h2>
           <p className="text-gray-500 mt-3 text-lg">
             {t.faq.subtitlePre}{" "}
-            <Link href="/cjenik" className="text-[#0EA5E9] font-bold hover:underline">{t.faq.subtitleHighlight}</Link>
+            <Link href="/cjenik" className="text-[#0B1F3D] font-bold hover:underline">{t.faq.subtitleHighlight}</Link>
             {" "}{t.faq.subtitlePost}
           </p>
         </motion.div>
@@ -791,8 +791,8 @@ export default function Home() {
               className="bg-[#FFFFFF] rounded-xl shadow-sm overflow-hidden border border-black/5">
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer group">
-                <span className="font-bold text-[#0EA5E9] group-hover:text-[#FDEE00] transition-colors">{item.q}</span>
-                <motion.span animate={{ rotate: openFaq === i ? 180 : 0 }} transition={{ duration: 0.3 }} className="text-[#FDEE00] flex-shrink-0">
+                <span className="font-bold text-[#0B1F3D] group-hover:text-[#D4A64A] transition-colors">{item.q}</span>
+                <motion.span animate={{ rotate: openFaq === i ? 180 : 0 }} transition={{ duration: 0.3 }} className="text-[#D4A64A] flex-shrink-0">
                   <ChevronDown className="size-5" />
                 </motion.span>
               </button>
@@ -810,16 +810,16 @@ export default function Home() {
       </section>
 
       {/* ═══ KONTAKT ═══ */}
-      <section id="kontakt" className="bg-gradient-to-br from-[#0EA5E9] to-[#0EA5E9] py-24 px-[6%] text-center relative overflow-hidden"
+      <section id="kontakt" className="bg-gradient-to-br from-[#0B1F3D] to-[#0B1F3D] py-24 px-[6%] text-center relative overflow-hidden"
         onClick={contactRipple.onClick}>
         <contactRipple.Ripples />
         <motion.div className="absolute inset-0 pointer-events-none" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-          <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-[#FDEE00]/5 blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-[#FDEE00]/5 blur-3xl" />
+          <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-[#D4A64A]/5 blur-3xl" />
+          <div className="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-[#D4A64A]/5 blur-3xl" />
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative z-10">
-          <span className="text-[#FDEE00] text-xs font-black tracking-[3px] uppercase block mb-3">{t.contact.kicker}</span>
+          <span className="text-[#D4A64A] text-xs font-black tracking-[3px] uppercase block mb-3">{t.contact.kicker}</span>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
             <AnimatedLetters text={t.contact.title} />
           </h2>
@@ -837,14 +837,14 @@ export default function Home() {
             <motion.div key={t.contact.cards[i].label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }} whileHover={{ y: -6, transition: { duration: 0.3 } }}>
               <GlowCard className="bg-white/[0.08] border border-white/15 rounded-2xl px-8 py-6 flex flex-col items-center gap-2 min-w-[200px] transition-colors backdrop-blur-sm">
-                <span className="text-[#FDEE00]">{c.icon}</span>
+                <span className="text-[#D4A64A]">{c.icon}</span>
                 <span className="text-white/40 text-xs uppercase tracking-wider font-semibold">{t.contact.cards[i].label}</span>
                 {c.href ? (
                   <div className="flex items-center gap-2">
-                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-[#FDEE00] font-black text-xl hover:underline font-[var(--font-numbers)]">{t.contact.cards[i].val}</a>
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-[#D4A64A] font-black text-xl hover:underline font-[var(--font-numbers)]">{t.contact.cards[i].val}</a>
                     {c.copyable && (
                       <button onClick={(e) => { e.stopPropagation(); copyPhone(); }} aria-label={t.contact.copyAria}
-                        className="text-white/40 hover:text-[#FDEE00] transition-colors cursor-pointer p-1">
+                        className="text-white/40 hover:text-[#D4A64A] transition-colors cursor-pointer p-1">
                         {phoneCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
                       </button>
                     )}
@@ -859,9 +859,9 @@ export default function Home() {
 
         <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" className="inline-block relative z-10">
           <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-            animate={{ boxShadow: ["0 0 0 0 rgba(14,165,233,0.4)", "0 0 0 16px rgba(14,165,233,0)", "0 0 0 0 rgba(14,165,233,0)"] }}
+            animate={{ boxShadow: ["0 0 0 0 rgba(11,31,61,0.4)", "0 0 0 16px rgba(11,31,61,0)", "0 0 0 0 rgba(11,31,61,0)"] }}
             transition={{ boxShadow: { duration: 2.5, repeat: Infinity } }}
-            className="inline-flex items-center gap-2 bg-[#FDE68A] text-[#0369A1] font-black text-xl px-12 py-4 rounded-2xl hover:bg-[#0EA5E9] hover:text-white shadow-2xl shadow-[#0EA5E9]/30">
+            className="inline-flex items-center gap-2 bg-[#D4A64A] text-[#0B1F3D] font-black text-xl px-12 py-4 rounded-2xl hover:bg-[#0B1F3D] hover:text-white shadow-2xl shadow-[#0B1F3D]/30">
             <Phone className="size-5" />
             <span className="font-[var(--font-numbers)]">099 2263774</span>
           </motion.span>
@@ -869,32 +869,32 @@ export default function Home() {
       </section>
 
       {/* ═══ FOOTER ═══ */}
-      <footer className="bg-[#0EA5E9] text-white/30 text-center py-10 text-sm relative overflow-hidden">
+      <footer className="bg-[#0B1F3D] text-white/30 text-center py-10 text-sm relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#FDEE00]/20 to-transparent" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#D4A64A]/20 to-transparent" />
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="relative z-10">
           <motion.div whileHover={{ scale: 1.08 }} className="inline-block text-2xl font-black text-white mb-3 cursor-default">
-            Be<span className="text-[#FDEE00]">Good</span>
+            Be<span className="text-[#D4A64A]">Good</span>
           </motion.div>
           <p className="flex items-center justify-center gap-2 flex-wrap">
             <motion.span animate={{ scale: [1, 1.4, 1] }} transition={{ duration: 2, repeat: Infinity }}
               className="inline-block w-2 h-2 rounded-full bg-green-500" />
             <span>{t.footer.availability}</span>
           </p>
-          <p className="mt-2">&copy; {new Date().getFullYear()} <span className="text-[#FDEE00] font-bold">BeGood</span> {t.footer.copyright} <span className="font-[var(--font-numbers)]">099 2263774</span></p>
+          <p className="mt-2">&copy; {new Date().getFullYear()} <span className="text-[#D4A64A] font-bold">BeGood</span> {t.footer.copyright} <span className="font-[var(--font-numbers)]">099 2263774</span></p>
           <p className="mt-1 text-xs">{t.footer.tagline}</p>
           <div className="flex justify-center gap-6 mt-4 flex-wrap">
             {SECTIONS.map((id) => (
-              <motion.a key={id} href={hrefFor(id)} whileHover={{ y: -2, color: "#FDEE00" }}
+              <motion.a key={id} href={hrefFor(id)} whileHover={{ y: -2, color: "#D4A64A" }}
                 className="text-white/30 transition-colors text-xs uppercase tracking-wider">
                 {sectionLabel(id, t)}
               </motion.a>
             ))}
-            <a href="/privatnost" className="text-white/30 hover:text-[#FDEE00] transition-colors text-xs uppercase tracking-wider">
+            <a href="/privatnost" className="text-white/30 hover:text-[#D4A64A] transition-colors text-xs uppercase tracking-wider">
               {t.footer.privacy}
             </a>
-            <a href="/impresum" className="text-white/30 hover:text-[#FDEE00] transition-colors text-xs uppercase tracking-wider">
+            <a href="/impresum" className="text-white/30 hover:text-[#D4A64A] transition-colors text-xs uppercase tracking-wider">
               {t.footer.impressum}
             </a>
           </div>
@@ -906,7 +906,7 @@ export default function Home() {
         {showStickyCta && (
           <motion.a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            className="md:hidden fixed bottom-0 left-0 right-0 z-[55] bg-[#FDEE00] text-[#0EA5E9] font-black text-center py-4 flex items-center justify-center gap-2 shadow-2xl">
+            className="md:hidden fixed bottom-0 left-0 right-0 z-[55] bg-[#D4A64A] text-[#0B1F3D] font-black text-center py-4 flex items-center justify-center gap-2 shadow-2xl">
             <Phone className="size-5" /> <span className="font-[var(--font-numbers)]">{t.nav.callNow} — 099 2263774</span>
           </motion.a>
         )}
@@ -920,7 +920,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }}
             whileHover={{ scale: 1.1, rotate: -10 }} whileTap={{ scale: 0.9 }}
             aria-label={t.backToTop}
-            className="fixed bottom-6 right-6 z-[55] bg-[#0EA5E9] border-2 border-[#FDEE00] text-[#FDEE00] rounded-full p-3 shadow-xl cursor-pointer md:bottom-6 bottom-20">
+            className="fixed bottom-6 right-6 z-[55] bg-[#0B1F3D] border-2 border-[#D4A64A] text-[#D4A64A] rounded-full p-3 shadow-xl cursor-pointer md:bottom-6 bottom-20">
             <ArrowUp className="size-5" />
           </motion.button>
         )}

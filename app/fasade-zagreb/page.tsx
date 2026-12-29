@@ -44,7 +44,7 @@ export default function FasadeZagrebPage() {
       <Breadcrumb current="Fasade Zagreb" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
           Fasade Zagreb — izrada, izolacija i obnova
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -55,7 +55,7 @@ export default function FasadeZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Što uključuje izrada fasade</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6">Što uključuje izrada fasade</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           Izrada fasade kod nas obuhvaća pripremu podloge, lijepljenje i tipliranje izolacijskih ploča,
           armiranje s mrežicom, nanošenje temeljnog premaza i završni sloj dekorativne žbuke u boji po
@@ -71,7 +71,7 @@ export default function FasadeZagrebPage() {
             "Montaža aluminijskih klupčica na prozorima i vratima",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <CheckCircle className="size-5 text-[#0EA5E9] flex-shrink-0 mt-0.5" />
+              <CheckCircle className="size-5 text-[#0B1F3D] flex-shrink-0 mt-0.5" />
               <span className="text-gray-700">{item}</span>
             </li>
           ))}
@@ -85,18 +85,18 @@ export default function FasadeZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena fasade po m²</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6 text-center">Cijena fasade po m²</h2>
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
-          <Link href="/cjenik" className="text-[#0EA5E9] font-bold hover:underline">
+          <Link href="/cjenik" className="text-[#0B1F3D] font-bold hover:underline">
             Pogledajte cijeli cjenik i izračunajte okvirnu cijenu →
           </Link>
         </p>
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Najčešća pitanja o izradi fasada</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6 text-center">Najčešća pitanja o izradi fasada</h2>
         <FaqList items={FAQ} />
       </Section>
 

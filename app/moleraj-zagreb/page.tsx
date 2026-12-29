@@ -44,7 +44,7 @@ export default function MolerajZagrebPage() {
       <Breadcrumb current="Moleraj Zagreb" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
           Moleraj Zagreb — gletanje i bojanje stanova i kuća
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -55,7 +55,7 @@ export default function MolerajZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Usluge molerskih radova</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6">Usluge molerskih radova</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           Prije bojanja uvijek pregledamo stanje zidova i stropova te predlažemo najbolji pristup za vaš
           prostor — od jednostavnog bojanja do potpunog izravnavanja gletanjem. Naše usluge uključuju:
@@ -71,7 +71,7 @@ export default function MolerajZagrebPage() {
             "Ličenje unutarnje stolarije — vrata, prozorskih okvira i radijatora",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <CheckCircle className="size-5 text-[#0EA5E9] flex-shrink-0 mt-0.5" />
+              <CheckCircle className="size-5 text-[#0B1F3D] flex-shrink-0 mt-0.5" />
               <span className="text-gray-700">{item}</span>
             </li>
           ))}
@@ -84,18 +84,18 @@ export default function MolerajZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena molerskih radova po m²</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6 text-center">Cijena molerskih radova po m²</h2>
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
-          <Link href="/cjenik" className="text-[#0EA5E9] font-bold hover:underline">
+          <Link href="/cjenik" className="text-[#0B1F3D] font-bold hover:underline">
             Pogledajte cijeli cjenik i izračunajte okvirnu cijenu →
           </Link>
         </p>
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Najčešća pitanja o moleraju</h2>
+        <h2 className="text-2xl font-black text-[#0B1F3D] mb-6 text-center">Najčešća pitanja o moleraju</h2>
         <FaqList items={FAQ} />
       </Section>
 
