@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Keramičarski radovi Zagreb — pločice, cijena po m² | BeGood",
-  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Provjerene cijene, besplatna procjena — 099 2263774.",
+  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Provjerene cijene, procjena na terenu — 099 2263774.",
 };
 
 const FAQ = [
@@ -98,7 +98,7 @@ export default function KeramicarskiRadoviZagrebPage() {
         <FaqList items={FAQ} />
       </Section>
 
-      <CtaBand heading="Zatražite besplatnu procjenu za keramičarske radove" />
+      <CtaBand heading="Zatražite procjenu za keramičarske radove" />
       <SeoPageFooter />
     </main>
   );

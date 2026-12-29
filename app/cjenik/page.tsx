@@ -4,7 +4,7 @@ import PriceCalculator from "@/components/ui/price-calculator";
 
 export const metadata: Metadata = {
   title: "Cjenik — fasade, moleraj, keramika | BeGood Zagreb",
-  description: "Cjenik usluga BeGood: cijene fasada, molerskih i keramičarskih radova po m². Izračunajte okvirnu cijenu vašeg projekta ili zatražite besplatnu ponudu.",
+  description: "Cjenik usluga BeGood: cijene fasada, molerskih i keramičarskih radova po m². Izračunajte okvirnu cijenu vašeg projekta ili zatražite ponudu.",
 };
 
 const FASADE_PRICES = [
@@ -65,7 +65,7 @@ export default function CjenikPage() {
         <p className="text-gray-600 leading-relaxed mb-4">
           Cijene u ovom cjeniku su okvirne i predstavljaju prosjek na tržištu Republike Hrvatske za 2026.
           godinu. Konačna cijena za vaš projekt ovisi o nekoliko faktora koje procjenjujemo prilikom
-          besplatnog izlaska na teren:
+          izlaska na teren:
         </p>
         <ul className="space-y-3 mb-4">
           {[
@@ -104,7 +104,7 @@ export default function CjenikPage() {
         <PriceNote />
       </Section>
 
-      <CtaBand heading="Trebate točnu ponudu? Javite nam se za besplatnu procjenu" />
+      <CtaBand heading="Trebate točnu ponudu? Javite nam se za procjenu na terenu" />
       <SeoPageFooter />
     </main>
   );
