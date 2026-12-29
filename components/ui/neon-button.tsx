@@ -7,8 +7,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#9D00F2]/10 hover:bg-[#9D00F2]/5 border-[#9D00F2]/30",
-        solid: "bg-[#9D00F2] hover:bg-[#FDEE00] text-[#0EA5E9] border-transparent font-bold transition-all duration-200",
+        default: "bg-[#0EA5E9]/10 hover:bg-[#0EA5E9]/5 border-[#0EA5E9]/30",
+        solid: "bg-[#FDE68A] hover:bg-[#0EA5E9] text-[#0369A1] hover:text-white border-transparent font-bold transition-all duration-200",
         ghost: "border-transparent bg-transparent hover:border-white/30 hover:bg-white/10",
       },
       size: {

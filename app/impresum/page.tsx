@@ -62,7 +62,7 @@ export default function ImpressumPage() {
 
       <h1 className="text-3xl md:text-4xl font-black text-[#0EA5E9] mb-6">{c.title}</h1>
 
-      <div className="bg-[#FDEE00]/10 border border-[#FDEE00]/30 rounded-xl p-4 text-sm text-[#9D00F2] mb-8">
+      <div className="bg-[#FDEE00]/10 border border-[#FDEE00]/30 rounded-xl p-4 text-sm text-[#0EA5E9] mb-8">
         {c.note}
       </div>
 

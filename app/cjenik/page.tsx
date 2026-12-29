@@ -76,7 +76,7 @@ export default function CjenikPage() {
             "Rok izvedbe i razdoblje u godini — ljetni termini za fasaderske radove uobičajeno su najtraženiji",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <span className="text-[#9D00F2] font-black">•</span>
+              <span className="text-[#0EA5E9] font-black">•</span>
               <span className="text-gray-700">{item}</span>
             </li>
           ))}

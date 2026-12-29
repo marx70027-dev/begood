@@ -71,7 +71,7 @@ export default function MolerajZagrebPage() {
             "Ličenje unutarnje stolarije — vrata, prozorskih okvira i radijatora",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <CheckCircle className="size-5 text-[#9D00F2] flex-shrink-0 mt-0.5" />
+              <CheckCircle className="size-5 text-[#0EA5E9] flex-shrink-0 mt-0.5" />
               <span className="text-gray-700">{item}</span>
             </li>
           ))}
@@ -88,7 +88,7 @@ export default function MolerajZagrebPage() {
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
-          <Link href="/cjenik" className="text-[#9D00F2] font-bold hover:underline">
+          <Link href="/cjenik" className="text-[#0EA5E9] font-bold hover:underline">
             Pogledajte cijeli cjenik i izračunajte okvirnu cijenu →
           </Link>
         </p>

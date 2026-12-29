@@ -34,13 +34,13 @@ export default function CookieConsent() {
         >
           <p className="flex-1 leading-relaxed">
             {t.cookie.text}{" "}
-            <Link href="/privatnost" className="underline text-[#FDEE00] hover:text-[#9D00F2]">
+            <Link href="/privatnost" className="underline text-[#FDEE00] hover:text-[#0EA5E9]">
               {t.cookie.more}
             </Link>
           </p>
           <button
             onClick={dismiss}
-            className="shrink-0 bg-[#FDEE00] text-[#0EA5E9] font-black px-6 py-2 rounded-lg hover:bg-[#9D00F2] transition-colors cursor-pointer"
+            className="shrink-0 bg-[#FDEE00] text-[#0EA5E9] font-black px-6 py-2 rounded-lg hover:bg-white transition-colors cursor-pointer"
           >
             {t.cookie.ok}
           </button>

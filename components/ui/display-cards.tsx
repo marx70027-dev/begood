@@ -17,7 +17,7 @@ interface DisplayCardProps {
 
 function DisplayCard({
   className,
-  icon = <Sparkles className="size-4 text-[#9D00F2]" />,
+  icon = <Sparkles className="size-4 text-[#0EA5E9]" />,
   title = "Usluga",
   description = "Opis usluge",
   date = "",
@@ -28,12 +28,12 @@ function DisplayCard({
   return (
     <div
       className={cn(
-        "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 border-white/10 bg-white/5 backdrop-blur-sm px-4 py-3 transition-all duration-700 after:absolute after:-right-1 after:top-[-5%] after:h-[110%] after:w-[20rem] after:bg-gradient-to-l after:from-[#0EA5E9] after:to-transparent after:content-[''] hover:border-[#FDEE00]/30 hover:bg-white/10 [&>*]:flex [&>*]:items-center [&>*]:gap-2",
+        "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 border-black/10 bg-white px-4 py-3 shadow-lg transition-all duration-700 hover:border-[#0EA5E9]/40 hover:shadow-xl [&>*]:flex [&>*]:items-center [&>*]:gap-2",
         className
       )}
     >
       <div>
-        <span className="relative inline-block rounded-full bg-[#9D00F2]/20 p-1">
+        <span className="relative inline-block rounded-full bg-[#0EA5E9]/20 p-1">
           {icon}
         </span>
         <p className={cn("text-lg font-medium", titleClassName)}>{title}</p>

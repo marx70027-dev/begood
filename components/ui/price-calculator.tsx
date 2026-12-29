@@ -72,7 +72,7 @@ export default function PriceCalculator() {
 
       <label className="block text-sm font-semibold text-white/70 mb-1.5">Vrsta radova</label>
       <select value={optionIdx} onChange={(e) => setOptionIdx(Number(e.target.value))}
-        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-[#9D00F2] cursor-pointer">
+        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-[#0EA5E9] cursor-pointer">
         {options.map((o, i) => (
           <option key={o.label} value={i} className="text-black">{o.label} ({o.min}–{o.max} €/m²)</option>
         ))}
@@ -80,7 +80,7 @@ export default function PriceCalculator() {
 
       <label className="block text-sm font-semibold text-white/70 mb-1.5">Kvadratura (m²)</label>
       <input type="number" min={1} value={area} onChange={(e) => setArea(Math.max(1, Number(e.target.value) || 0))}
-        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-[#9D00F2]" />
+        className="w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-[#0EA5E9]" />
 
       <div className="bg-[#FDEE00]/10 border border-[#FDEE00]/30 rounded-xl p-5 text-center">
         <p className="text-sm text-white/60 mb-1">Okvirna cijena za {area} m²</p>

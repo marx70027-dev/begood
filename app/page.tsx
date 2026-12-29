@@ -111,7 +111,7 @@ function ContactForm({ form }: { form: Dict["contact"]["form"] }) {
     setSent(true);
   }
 
-  const inputClass = "w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-[#9D00F2] transition-colors";
+  const inputClass = "w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0EA5E9] transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto mb-10 text-left grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -132,7 +132,7 @@ function ContactForm({ form }: { form: Dict["contact"]["form"] }) {
       <textarea name="message" rows={4} value={values.message} onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
         placeholder={form.message} className={`${inputClass} sm:col-span-2 resize-none`} />
       <button type="submit"
-        className="sm:col-span-2 bg-[#9D00F2] text-white font-black text-sm px-6 py-3 rounded-lg hover:bg-[#FDEE00] hover:text-[#0EA5E9] transition-colors cursor-pointer">
+        className="sm:col-span-2 bg-[#FDE68A] text-[#0369A1] font-black text-sm px-6 py-3 rounded-lg hover:bg-[#0EA5E9] hover:text-white transition-colors cursor-pointer">
         {form.submit}
       </button>
       {sent && <p className="sm:col-span-2 text-[#FDEE00] text-sm">✓</p>}
@@ -608,7 +608,7 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <LangToggle className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#FDEE00] hover:text-[#FDEE00] transition-colors cursor-pointer" />
           <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
-            className="bg-[#9D00F2] text-white px-4 py-2 rounded-lg font-black text-sm hover:bg-[#FDEE00] hover:text-[#0EA5E9] transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+            className="bg-[#FDE68A] text-[#0369A1] px-4 py-2 rounded-lg font-black text-sm hover:bg-[#0EA5E9] hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
             <Phone className="size-3.5" />
             <span className="font-[var(--font-numbers)]">099 2263774</span>
           </MagneticButton>
@@ -677,11 +677,11 @@ export default function Home() {
             </motion.div>
             <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible" className="flex gap-2 flex-wrap">
               <MagneticButton href="#kontakt"
-                className="bg-[#9D00F2] text-white font-black text-sm px-5 py-2 rounded-lg hover:bg-white hover:text-[#0EA5E9] transition-colors">
+                className="bg-[#FDE68A] text-[#0369A1] font-black text-sm px-5 py-2 rounded-lg hover:bg-[#0EA5E9] hover:text-white transition-colors">
                 {t.hero.ctaQuote}
               </MagneticButton>
               <MagneticButton href="/galerija"
-                className="text-white border border-[#9D00F2] text-sm px-5 py-2 rounded-lg hover:bg-[#9D00F2] transition-colors">
+                className="text-white border border-[#0EA5E9] text-sm px-5 py-2 rounded-lg hover:bg-[#0EA5E9] transition-colors">
                 {t.hero.ctaGallery}
               </MagneticButton>
             </motion.div>
@@ -726,8 +726,8 @@ export default function Home() {
               <TiltCard className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
                 <div className="relative h-44 w-full">
                   <Image src={SERVICE_PHOTOS[i]} alt={s.title} fill sizes="(max-width: 768px) 100vw, 360px" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0EA5E9]/60 to-transparent" />
-                  <div className="absolute -bottom-6 left-6 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0EA5E9] to-[#0EA5E9] flex items-center justify-center text-[#FDEE00] shadow-lg">{WHAT_WE_DO_ICONS[i]}</div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute -bottom-6 left-6 w-14 h-14 rounded-2xl bg-black/70 flex items-center justify-center text-[#FDEE00] shadow-lg">{WHAT_WE_DO_ICONS[i]}</div>
                 </div>
                 <div className="p-8 pt-10">
                   <h3 className="text-2xl font-black text-[#0EA5E9] mb-3">{s.title}</h3>
@@ -816,7 +816,7 @@ export default function Home() {
           </h2>
           <p className="text-gray-500 mt-3 text-lg">
             {t.faq.subtitlePre}{" "}
-            <Link href="/cjenik" className="text-[#9D00F2] font-bold hover:underline">{t.faq.subtitleHighlight}</Link>
+            <Link href="/cjenik" className="text-[#0EA5E9] font-bold hover:underline">{t.faq.subtitleHighlight}</Link>
             {" "}{t.faq.subtitlePost}
           </p>
         </motion.div>
@@ -907,9 +907,9 @@ export default function Home() {
 
         <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" className="inline-block relative z-10">
           <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-            animate={{ boxShadow: ["0 0 0 0 rgba(157,0,242,0.4)", "0 0 0 16px rgba(157,0,242,0)", "0 0 0 0 rgba(157,0,242,0)"] }}
+            animate={{ boxShadow: ["0 0 0 0 rgba(14,165,233,0.4)", "0 0 0 16px rgba(14,165,233,0)", "0 0 0 0 rgba(14,165,233,0)"] }}
             transition={{ boxShadow: { duration: 2.5, repeat: Infinity } }}
-            className="inline-flex items-center gap-2 bg-[#9D00F2] text-white font-black text-xl px-12 py-4 rounded-2xl hover:bg-[#FDEE00] hover:text-[#0EA5E9] shadow-2xl shadow-[#9D00F2]/30">
+            className="inline-flex items-center gap-2 bg-[#FDE68A] text-[#0369A1] font-black text-xl px-12 py-4 rounded-2xl hover:bg-[#0EA5E9] hover:text-white shadow-2xl shadow-[#0EA5E9]/30">
             <Phone className="size-5" />
             <span className="font-[var(--font-numbers)]">099 2263774</span>
           </motion.span>

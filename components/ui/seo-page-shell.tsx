@@ -24,7 +24,7 @@ export function SeoPageHeader() {
         ))}
       </nav>
       <a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
-        className="bg-[#9D00F2] text-white px-4 py-2 rounded-lg font-black text-sm hover:bg-[#FDEE00] hover:text-[#0EA5E9] transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+        className="bg-[#FDE68A] text-[#0369A1] px-4 py-2 rounded-lg font-black text-sm hover:bg-white hover:text-[#0EA5E9] transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
         <Phone className="size-3.5" /> 099 2263774
       </a>
     </header>
@@ -48,7 +48,7 @@ export function SeoPageFooter() {
 export function Breadcrumb({ current }: { current: string }) {
   return (
     <div className="px-[6%] pt-6 text-sm text-[#0EA5E9]/60 flex items-center gap-2">
-      <Link href="/" className="hover:text-[#9D00F2] inline-flex items-center gap-1"><ArrowLeft className="size-3.5" /> Početna</Link>
+      <Link href="/" className="hover:text-[#0EA5E9] inline-flex items-center gap-1"><ArrowLeft className="size-3.5" /> Početna</Link>
       <span>/</span>
       <span className="text-[#0EA5E9] font-semibold">{current}</span>
     </div>
@@ -61,10 +61,10 @@ export function CtaBand({ heading }: { heading: string }) {
       <h2 className="text-2xl md:text-3xl font-black text-white mb-6 max-w-2xl mx-auto">{heading}</h2>
       <div className="flex justify-center gap-3 flex-wrap">
         <a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#9D00F2] text-white font-black px-8 py-3 rounded-xl hover:bg-[#FDEE00] hover:text-[#0EA5E9] transition-colors">
+          className="inline-flex items-center gap-2 bg-[#FDE68A] text-[#0369A1] font-black px-8 py-3 rounded-xl hover:bg-white hover:text-[#0EA5E9] transition-colors">
           <Phone className="size-4" /> 099 2263774
         </a>
-        <Link href="/cjenik" className="inline-flex items-center gap-2 border border-[#9D00F2] text-[#9D00F2] font-black px-8 py-3 rounded-xl hover:bg-[#9D00F2] hover:text-white transition-colors">
+        <Link href="/cjenik" className="inline-flex items-center gap-2 border border-white text-white font-black px-8 py-3 rounded-xl hover:bg-white hover:text-[#0EA5E9] transition-colors">
           Pogledaj cjenik
         </Link>
       </div>
@@ -92,7 +92,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
         <details key={i.q} className="py-4 group">
           <summary className="font-bold text-[#0EA5E9] cursor-pointer list-none flex items-center justify-between gap-4">
             {i.q}
-            <span className="text-[#9D00F2] group-open:rotate-45 transition-transform">+</span>
+            <span className="text-[#0EA5E9] group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p className="text-gray-600 mt-2 leading-relaxed">{i.a}</p>
         </details>
