@@ -22,6 +22,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://begoodfasade.com"),
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", locale: "hr_HR", siteName: "BeGood", images: "/galerija/n01.jpeg" },
   title: "BeGood – Fasade, Moleraj, Keramika | Zagreb",
   description: "Profesionalne usluge fasada, moleraja i keramike u Zagrebu i okolici. Pozovite 099 2263774.",
 };
@@ -31,7 +34,9 @@ const businessJsonLd = {
   "@type": "HomeAndConstructionBusiness",
   name: "BeGood",
   telephone: "+385992263774",
-  url: "https://begoodfasade.com",
+  url: "https://begoodfasade.com/",
+  email: "be.good.doo@gmail.com",
+  image: "https://begoodfasade.com/galerija/n01.jpeg",
   areaServed: {
     "@type": "City",
     name: "Zagreb",

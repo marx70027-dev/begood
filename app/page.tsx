@@ -9,6 +9,7 @@ import TiltCard from "@/components/ui/tilt-card";
 import Image from "next/image";
 import Link from "next/link";
 import { useLang, LangToggle, type Dict } from "./i18n";
+import BookingForm from "@/components/ui/booking-form";
 
 const SECTIONS = ["sto-radimo", "galerija", "cjenik", "faq", "kontakt"] as const;
 const ROUTES: Record<string, string> = { galerija: "/galerija", cjenik: "/cjenik" };
@@ -560,7 +561,7 @@ export default function Home() {
         </ul>
         <div className="flex items-center gap-3">
           <LangToggle className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#D4A64A] hover:text-[#D4A64A] transition-colors cursor-pointer" />
-          <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
+          <MagneticButton href="tel:+385992263774"
             className="bg-[#D4A64A] text-[#0B1F3D] px-4 py-2 rounded-lg font-black text-sm hover:bg-[#0B1F3D] hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
             <Phone className="size-3.5" />
             <span className="font-[var(--font-numbers)]">099 2263774</span>
@@ -595,7 +596,7 @@ export default function Home() {
                 onClick={(e) => e.stopPropagation()}>
                 <LangToggle className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/30 text-white text-sm font-black cursor-pointer" />
               </motion.div>
-              <motion.a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+              <motion.a href="tel:+385992263774" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
                 className="mt-4 bg-[#D4A64A] text-[#0B1F3D] font-black px-8 py-3 rounded-xl text-lg">
                 {t.nav.callNow}
               </motion.a>
@@ -606,41 +607,41 @@ export default function Home() {
 
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
-        <div className="relative aspect-[4/3] w-full overflow-hidden flex items-center">
+        <div className="relative w-full overflow-hidden flex flex-col justify-end min-h-[100svh] pt-[68px] md:min-h-0 md:pt-0 md:aspect-[4/3] md:flex-row md:items-center md:justify-start">
           <HeroReveal />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:from-black/30 md:via-transparent pointer-events-none" />
 
           <FloatingParticles />
 
           <motion.div style={{ opacity: heroOpacity }}
-            className="absolute top-1/2 left-[4%] md:left-[6%] -translate-y-1/2 z-10 max-w-5xl text-left px-4 pointer-events-none">
+            className="relative z-10 px-6 text-left pointer-events-none max-md:!opacity-100 md:absolute md:top-1/2 md:left-[6%] md:-translate-y-1/2 md:max-w-5xl md:px-4">
             <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] drop-shadow-2xl">
+              className="text-[clamp(2.5rem,11vw,3.5rem)] md:text-7xl lg:text-8xl font-black text-white leading-[1.05] drop-shadow-2xl">
               {t.hero.titleLine1}<br />{t.hero.titleAnd} <span className="text-[#D4A64A]">{t.hero.titleHighlight}</span>
             </motion.h1>
           </motion.div>
 
           <motion.div style={{ y: heroContentY, opacity: heroOpacity }}
-            className="absolute bottom-24 md:bottom-28 left-[6%] md:left-[8%] z-10">
+            className="relative z-10 px-6 pt-4 pb-6 max-md:!opacity-100 max-md:!transform-none md:absolute md:bottom-28 md:left-[8%] md:p-0">
             <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
               <span className="inline-block bg-white text-[#0B1F3D] text-xs font-black tracking-[2px] uppercase px-3 py-1.5 rounded mb-4">
                 {t.hero.badge}
               </span>
             </motion.div>
-            <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible" className="flex gap-2 flex-wrap">
-              <MagneticButton href="#kontakt"
-                className="bg-[#D4A64A] text-[#0B1F3D] font-black text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] hover:text-white transition-colors">
+            <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible" className="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-2">
+              <MagneticButton href="#termin"
+                className="min-h-12 flex items-center justify-center md:min-h-0 bg-[#D4A64A] text-[#0B1F3D] font-black text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] hover:text-white transition-colors">
                 {t.hero.ctaQuote}
               </MagneticButton>
               <MagneticButton href="/galerija"
-                className="text-white border border-[#0B1F3D] text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] transition-colors">
+                className="min-h-12 flex items-center justify-center md:min-h-0 text-white border border-white md:border-[#0B1F3D] text-sm px-5 py-2 rounded-lg hover:bg-[#0B1F3D] transition-colors">
                 {t.hero.ctaGallery}
               </MagneticButton>
             </motion.div>
           </motion.div>
 
-          <motion.div style={{ opacity: heroOpacity }} className="absolute bottom-0 left-0 right-0 bg-[#0B1F3D]/60 backdrop-blur-sm border-t border-white/15 flex justify-center items-center gap-8 py-3 px-[6%] flex-wrap z-10">
+          <motion.div style={{ opacity: heroOpacity }} className="relative z-10 grid grid-cols-2 gap-3 bg-[#0B1F3D]/80 backdrop-blur-sm border-t border-white/15 py-4 px-6 max-md:!opacity-100 md:absolute md:bottom-0 md:left-0 md:right-0 md:flex md:flex-wrap md:justify-center md:items-center md:gap-8 md:bg-[#0B1F3D]/60 md:py-3 md:px-[6%]">
             {[
               <Shield key="0" className="size-4" />,
               <Hammer key="1" className="size-4" />,
@@ -809,6 +810,8 @@ export default function Home() {
         </div>
       </section>
 
+      <BookingForm />
+
       {/* ═══ KONTAKT ═══ */}
       <section id="kontakt" className="bg-gradient-to-br from-[#0B1F3D] to-[#0B1F3D] py-24 px-[6%] text-center relative overflow-hidden"
         onClick={contactRipple.onClick}>
@@ -857,7 +860,7 @@ export default function Home() {
           ))}
         </div>
 
-        <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" className="inline-block relative z-10">
+        <MagneticButton href="tel:+385992263774" className="inline-block relative z-10">
           <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             animate={{ boxShadow: ["0 0 0 0 rgba(11,31,61,0.4)", "0 0 0 16px rgba(11,31,61,0)", "0 0 0 0 rgba(11,31,61,0)"] }}
             transition={{ boxShadow: { duration: 2.5, repeat: Infinity } }}
@@ -904,7 +907,7 @@ export default function Home() {
       {/* ═══ STICKY MOBILE CTA ═══ */}
       <AnimatePresence>
         {showStickyCta && (
-          <motion.a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
+          <motion.a href="tel:+385992263774" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
             className="md:hidden fixed bottom-0 left-0 right-0 z-[55] bg-[#D4A64A] text-[#0B1F3D] font-black text-center py-4 flex items-center justify-center gap-2 shadow-2xl">
             <Phone className="size-5" /> <span className="font-[var(--font-numbers)]">{t.nav.callNow} — 099 2263774</span>

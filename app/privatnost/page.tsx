@@ -21,11 +21,11 @@ const content = {
       },
       {
         h: "Koje podatke prikupljamo",
-        p: "Sama stranica ne sadrži obrazac za kontakt i ne prikuplja osobne podatke automatski. Kada kliknete na poveznicu za telefon ili WhatsApp, napuštate našu stranicu i stupate u kontakt izravno s nama putem vašeg uređaja i aplikacije (npr. WhatsApp, u vlasništvu Meta Platforms Ireland Limited). Podaci koje nam tom prilikom pošaljete (ime, broj telefona, sadržaj poruke) obrađuju se u skladu s politikom privatnosti te aplikacije te ih mi koristimo isključivo radi dogovaranja usluge i izrade ponude.",
+        p: "Obrazac za termin traži ime i prezime, telefon, mjesto, uslugu, željeni datum i vrijeme te, po želji, e-mail i napomenu. Podaci nam stižu e-mailom, putem usluge Web3Forms ili iz vaše e-mail aplikacije. Kada kliknete na poveznicu za telefon ili WhatsApp, kontaktirate nas izravno putem svog uređaja i aplikacije (npr. WhatsApp, u vlasništvu Meta Platforms Ireland Limited).",
       },
       {
         h: "Svrha i pravna osnova obrade",
-        p: "Podatke koje nam pošaljete putem telefona ili WhatsAppa koristimo radi odgovaranja na upit, dogovaranja termina procjene i izvedbe radova te izdavanja ponude — na temelju vašeg pristanka i poduzimanja koraka prije sklapanja ugovora (čl. 6(1)(a) i (b) GDPR-a).",
+        p: "Podatke koje nam pošaljete putem obrasca, telefona ili WhatsAppa koristimo radi odgovaranja na upit, dogovaranja termina procjene i izvedbe radova te izdavanja ponude — na temelju vašeg pristanka i poduzimanja koraka prije sklapanja ugovora (čl. 6(1)(a) i (b) GDPR-a).",
       },
       {
         h: "Čuvanje podataka",
@@ -61,11 +61,11 @@ const content = {
       },
       {
         h: "What data we collect",
-        p: "The website itself has no contact form and does not automatically collect personal data. When you click a phone or WhatsApp link, you leave our website and contact us directly via your device and the relevant app (e.g. WhatsApp, operated by Meta Platforms Ireland Limited). Any data you send us then (name, phone number, message content) is processed according to that app's own privacy policy, and we use it solely to arrange our services and prepare a quote.",
+        p: "The booking form asks for your name, phone, location, service, preferred date and time and, optionally, e-mail and a note. The data reaches us by e-mail, via the Web3Forms service or from your own e-mail app. When you click a phone or WhatsApp link, you contact us directly through your device and app (e.g. WhatsApp, operated by Meta Platforms Ireland Limited).",
       },
       {
         h: "Purpose and legal basis",
-        p: "We use the data you send us by phone or WhatsApp to respond to your inquiry, arrange a site visit and the work itself, and issue a quote — based on your consent and on steps taken prior to entering into a contract (Art. 6(1)(a) and (b) GDPR).",
+        p: "We use the data you send us through the form, by phone or WhatsApp to respond to your inquiry, arrange a site visit and the work itself, and issue a quote — based on your consent and on steps taken prior to entering into a contract (Art. 6(1)(a) and (b) GDPR).",
       },
       {
         h: "Data retention",

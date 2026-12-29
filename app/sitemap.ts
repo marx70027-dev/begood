@@ -7,7 +7,7 @@ const BASE_URL = "https://begoodfasade.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/fasade-zagreb", "/moleraj-zagreb", "/keramicarski-radovi-zagreb", "/cjenik", "/galerija", "/impresum", "/privatnost"];
   return routes.map((route) => ({
-    url: `${BASE_URL}${route}`,
+    url: `${BASE_URL}${route}/`,
     lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8,
