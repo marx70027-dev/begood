@@ -38,13 +38,13 @@ const PRICES = [
 
 export default function FasadeZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFBEB]">
+    <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Fasade Zagreb" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#615B00] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
           Fasade Zagreb — izrada, izolacija i obnova
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -55,7 +55,7 @@ export default function FasadeZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6">Što uključuje izrada fasade</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Što uključuje izrada fasade</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           Izrada fasade kod nas obuhvaća pripremu podloge, lijepljenje i tipliranje izolacijskih ploča,
           armiranje s mrežicom, nanošenje temeljnog premaza i završni sloj dekorativne žbuke u boji po
@@ -85,7 +85,7 @@ export default function FasadeZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena fasade po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena fasade po m²</h2>
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
@@ -96,7 +96,7 @@ export default function FasadeZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Najčešća pitanja o izradi fasada</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Najčešća pitanja o izradi fasada</h2>
         <FaqList items={FAQ} />
       </Section>
 

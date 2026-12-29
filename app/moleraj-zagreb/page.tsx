@@ -38,13 +38,13 @@ const PRICES = [
 
 export default function MolerajZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFBEB]">
+    <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Moleraj Zagreb" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#615B00] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
           Moleraj Zagreb — gletanje i bojanje stanova i kuća
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -55,7 +55,7 @@ export default function MolerajZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6">Usluge molerskih radova</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Usluge molerskih radova</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           Prije bojanja uvijek pregledamo stanje zidova i stropova te predlažemo najbolji pristup za vaš
           prostor — od jednostavnog bojanja do potpunog izravnavanja gletanjem. Naše usluge uključuju:
@@ -84,7 +84,7 @@ export default function MolerajZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena molerskih radova po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena molerskih radova po m²</h2>
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
@@ -95,7 +95,7 @@ export default function MolerajZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Najčešća pitanja o moleraju</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Najčešća pitanja o moleraju</h2>
         <FaqList items={FAQ} />
       </Section>
 

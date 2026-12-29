@@ -41,12 +41,12 @@ const KERAMIKA_PRICES = [
 
 export default function CjenikPage() {
   return (
-    <main className="min-h-screen bg-[#FFFBEB]">
+    <main className="min-h-screen bg-[#FFFFFF]">
       <SeoPageHeader />
       <Breadcrumb current="Cjenik" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#615B00] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
           Cjenik usluga
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -61,7 +61,7 @@ export default function CjenikPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6">Što utječe na konačnu cijenu</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Što utječe na konačnu cijenu</h2>
         <p className="text-gray-600 leading-relaxed mb-4">
           Cijene u ovom cjeniku su okvirne i predstavljaju prosjek na tržištu Republike Hrvatske za 2026.
           godinu. Konačna cijena za vaš projekt ovisi o nekoliko faktora koje procjenjujemo prilikom
@@ -89,17 +89,17 @@ export default function CjenikPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena fasada po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena fasada po m²</h2>
         <PriceTable rows={FASADE_PRICES} />
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena molerskih radova po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena molerskih radova po m²</h2>
         <PriceTable rows={MOLERAJ_PRICES} />
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena keramičarskih radova po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena keramičarskih radova po m²</h2>
         <PriceTable rows={KERAMIKA_PRICES} />
         <PriceNote />
       </Section>

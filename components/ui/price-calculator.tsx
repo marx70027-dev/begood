@@ -58,13 +58,13 @@ export default function PriceCalculator() {
   );
 
   return (
-    <div className="max-w-2xl mx-auto bg-[#615B00] rounded-2xl p-6 md:p-8 text-white">
+    <div className="max-w-2xl mx-auto bg-[#0EA5E9] rounded-2xl p-6 md:p-8 text-white">
       <h3 className="text-xl font-black mb-5">Izračunaj okvirnu cijenu</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         {(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map((key) => (
           <button key={key} type="button"
             onClick={() => { setCat(key); setOptionIdx(0); }}
-            className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors cursor-pointer ${cat === key ? "bg-[#FDEE00] text-[#615B00]" : "bg-white/10 hover:bg-white/20"}`}>
+            className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors cursor-pointer ${cat === key ? "bg-[#FDEE00] text-[#0EA5E9]" : "bg-white/10 hover:bg-white/20"}`}>
             {CATEGORIES[key].label}
           </button>
         ))}

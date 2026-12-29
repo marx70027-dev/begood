@@ -38,13 +38,13 @@ const PRICES = [
 
 export default function KeramicarskiRadoviZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFBEB]">
+    <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Keramičarski radovi Zagreb" />
 
       <Section className="text-center">
-        <h1 className="text-3xl md:text-5xl font-black text-[#615B00] mb-5 leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0EA5E9] mb-5 leading-tight">
           Keramičarski radovi Zagreb — pločice i adaptacije
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -54,7 +54,7 @@ export default function KeramicarskiRadoviZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6">Usluge keramičarskih radova</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6">Usluge keramičarskih radova</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           Bilo da je riječ o manjoj kupaonici ili kompletnoj adaptaciji stana, naše usluge keramičarskih
           radova uključuju:
@@ -83,7 +83,7 @@ export default function KeramicarskiRadoviZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Cijena keramičarskih radova po m²</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Cijena keramičarskih radova po m²</h2>
         <PriceTable rows={PRICES} />
         <PriceNote />
         <p className="text-center mt-6">
@@ -94,7 +94,7 @@ export default function KeramicarskiRadoviZagrebPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-black text-[#615B00] mb-6 text-center">Najčešća pitanja o keramičarskim radovima</h2>
+        <h2 className="text-2xl font-black text-[#0EA5E9] mb-6 text-center">Najčešća pitanja o keramičarskim radovima</h2>
         <FaqList items={FAQ} />
       </Section>
 

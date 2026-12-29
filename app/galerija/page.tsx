@@ -29,8 +29,8 @@ function Tile({ img, onOpen, label }: { img: Item; onOpen: () => void; label: st
               <Image src={img.src} alt={img.alt} width={600} height={"tall" in img && img.tall ? 800 : 400}
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#615B00]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-              <span className="bg-[#FDEE00] text-[#615B00] text-xs font-black uppercase px-2 py-1 rounded">{label}</span>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0EA5E9]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+              <span className="bg-[#FDEE00] text-[#0EA5E9] text-xs font-black uppercase px-2 py-1 rounded">{label}</span>
             </div>
           </div>
         </TiltCard>
@@ -61,7 +61,7 @@ export default function GalerijaPage() {
   }, [lightboxIndex, items.length]);
 
   return (
-    <main className="min-h-screen bg-[#615B00] px-[5%] pb-16">
+    <main className="min-h-screen bg-[#0EA5E9] px-[5%] pb-16">
       <header className="flex items-center justify-between h-[68px] mb-8 border-b border-[#FDEE00]/40">
         <Link href="/" className="text-2xl font-black text-white tracking-tight">
           Be<span className="text-[#FDEE00]">Good</span>
@@ -77,7 +77,7 @@ export default function GalerijaPage() {
       <div className="flex justify-center gap-2 mb-10 flex-wrap">
         {GALLERY_FILTERS.map((f) => (
           <button key={f} onClick={() => { setFilter(f); setLightboxIndex(null); }}
-            className={`relative z-0 px-5 py-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${filter === f ? "text-[#615B00]" : "text-white/70 hover:text-white"}`}>
+            className={`relative z-0 px-5 py-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${filter === f ? "text-[#0EA5E9]" : "text-white/70 hover:text-white"}`}>
             {filter === f && (
               <motion.span layoutId="gallery-filter-bg" className="absolute inset-0 bg-[#FDEE00] rounded-lg -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
             )}
