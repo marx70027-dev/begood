@@ -53,8 +53,8 @@ const WHAT_WE_DO_ICONS = [
 ];
 
 const SERVICE_PHOTOS = [
-  "/galerija/n30.jpg",
-  "/galerija/9d48078a-c9d0-4932-8daf-322a5b61ed19.jpeg",
+  "/galerija/n39.jpg",
+  "/galerija/n22.jpg",
   "/galerija/1d658dbe-9cdc-4369-81ce-4a240c5a9646.jpeg",
 ];
 
@@ -577,7 +577,7 @@ export default function Home() {
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
         <div className="relative w-full overflow-hidden flex flex-col justify-end min-h-[100svh] pt-[68px] md:min-h-0 md:pt-0 md:aspect-[4/3] md:flex-row md:items-center md:justify-start">
-          <Image src="/hero/house-main.png" alt="Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood" fill priority
+          <Image src="/galerija/n30.jpg" alt="Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood" fill priority
             sizes="100vw" className="absolute inset-0 object-contain" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:from-black/30 md:via-transparent pointer-events-none" />
@@ -587,7 +587,7 @@ export default function Home() {
           <motion.div style={{ opacity: heroOpacity }}
             className="relative z-10 px-6 text-left pointer-events-none max-md:!opacity-100 md:absolute md:top-1/2 md:left-[6%] md:-translate-y-1/2 md:max-w-5xl md:px-4">
             <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
-              className="text-[clamp(2.5rem,11vw,3.5rem)] md:text-7xl lg:text-8xl font-black text-white leading-[1.05] drop-shadow-2xl">
+              className="text-[clamp(2.1rem,9vw,3rem)] md:text-6xl lg:text-7xl font-black text-white leading-[1.05] drop-shadow-2xl">
               {t.hero.titleLine1}<br />{t.hero.titleAnd} <span className="text-[#D4A64A]">{t.hero.titleHighlight}</span>
             </motion.h1>
           </motion.div>
