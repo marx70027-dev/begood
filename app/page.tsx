@@ -577,7 +577,7 @@ export default function Home() {
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
         <div className="relative w-full overflow-hidden flex flex-col justify-end min-h-[100svh] pt-[68px] md:min-h-0 md:pt-0 md:aspect-[4/3] md:flex-row md:items-center md:justify-start">
-          <Image src="/hero/house-main.png" alt="Obiteljska kuća s izvedenom fasadom" fill priority
+          <Image src="/galerija/n08.jpeg" alt="Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood" fill priority
             sizes="100vw" className="absolute inset-0 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:from-black/30 md:via-transparent pointer-events-none" />
