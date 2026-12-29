@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform, useMotionValue, AnimatePresence, useInView } from "framer-motion";
-import { Phone, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Shield, Sparkles } from "lucide-react";
-import { useState, useEffect, useRef, useCallback, FormEvent } from "react";
+import { Phone, Mail, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Shield, Sparkles } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import DisplayCards from "@/components/ui/display-cards";
 import { Button } from "@/components/ui/neon-button";
 import TiltCard from "@/components/ui/tilt-card";
@@ -93,53 +93,6 @@ function AnimatedCounter({ end, suffix, label }: { end: number; suffix: string; 
 }
 
 /* ─── Contact Form ─── */
-function ContactForm({ form }: { form: Dict["contact"]["form"] }) {
-  const [sent, setSent] = useState(false);
-  const [values, setValues] = useState({ name: "", phone: "", location: "", service: form.services[0], area: "", message: "" });
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    const lines = [
-      `${form.name}: ${values.name}`,
-      `${form.phone}: ${values.phone}`,
-      `${form.location}: ${values.location}`,
-      `${form.service}: ${values.service}`,
-      `${form.area}: ${values.area}`,
-      `${form.message}: ${values.message}`,
-    ].join("\n");
-    window.open(`https://wa.me/385992263774?text=${encodeURIComponent(lines)}`, "_blank", "noopener,noreferrer");
-    setSent(true);
-  }
-
-  const inputClass = "w-full bg-white/[0.08] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0EA5E9] transition-colors";
-
-  return (
-    <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto mb-10 text-left grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <input required name="name" value={values.name} onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-        placeholder={form.name} className={inputClass} />
-      <input required name="phone" type="tel" value={values.phone} onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-        placeholder={form.phone} className={inputClass} />
-      <input required name="location" value={values.location} onChange={(e) => setValues((v) => ({ ...v, location: e.target.value }))}
-        placeholder={form.location} className={inputClass} />
-      <select required name="service" value={values.service} onChange={(e) => setValues((v) => ({ ...v, service: e.target.value }))}
-        className={`${inputClass} cursor-pointer`}>
-        {form.services.map((s) => (
-          <option key={s} value={s} className="text-black">{s}</option>
-        ))}
-      </select>
-      <input name="area" type="number" min="0" value={values.area} onChange={(e) => setValues((v) => ({ ...v, area: e.target.value }))}
-        placeholder={form.area} className={`${inputClass} sm:col-span-2`} />
-      <textarea name="message" rows={4} value={values.message} onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
-        placeholder={form.message} className={`${inputClass} sm:col-span-2 resize-none`} />
-      <button type="submit"
-        className="sm:col-span-2 bg-[#FDE68A] text-[#0369A1] font-black text-sm px-6 py-3 rounded-lg hover:bg-[#0EA5E9] hover:text-white transition-colors cursor-pointer">
-        {form.submit}
-      </button>
-      {sent && <p className="sm:col-span-2 text-[#FDEE00] text-sm">✓</p>}
-    </form>
-  );
-}
-
 /* ─── Animated Letters Component ─── */
 function AnimatedLetters({ text, className }: { text: string; className?: string }) {
   return (
@@ -747,7 +700,7 @@ export default function Home() {
         </div>
 
         {/* Display Cards */}
-        <div className="bg-[#FDE68A] rounded-3xl py-16 px-6 max-w-6xl mx-auto flex flex-col items-center">
+        <div className="bg-[#FDEE00] rounded-3xl py-16 px-6 max-w-6xl mx-auto flex flex-col items-center">
           <span className="text-[#0369A1] text-xs font-black tracking-[3px] uppercase mb-10">{t.services.specializationsKicker}</span>
           <div className="hidden md:block">
             <DisplayCards cards={t.services.displayCards.map((c, i) => ({
@@ -877,6 +830,7 @@ export default function Home() {
         <div className="flex justify-center gap-4 flex-wrap mb-10 relative z-10">
           {[
             { icon: <Phone className="size-6" />, href: "https://wa.me/385992263774", copyable: true },
+            { icon: <Mail className="size-6" />, href: "mailto:be.good.doo@gmail.com" },
             { icon: <MapPin className="size-6" /> },
             { icon: <Clock className="size-6" /> },
           ].map((c, i) => (
@@ -902,8 +856,6 @@ export default function Home() {
             </motion.div>
           ))}
         </div>
-
-        <ContactForm form={t.contact.form} />
 
         <MagneticButton href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer" className="inline-block relative z-10">
           <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}

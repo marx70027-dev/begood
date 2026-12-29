@@ -78,16 +78,6 @@ export interface Dict {
     cards: { label: string; val: string }[];
     copyAria: string;
     toast: string;
-    form: {
-      name: string;
-      phone: string;
-      location: string;
-      service: string;
-      services: string[];
-      area: string;
-      message: string;
-      submit: string;
-    };
   };
   footer: {
     availability: string;
@@ -224,21 +214,12 @@ const dict: Record<Lang, Dict> = {
       subtitle: "Javljamo se u roku 24h. Dolazimo na pregled i mjerenje — bez naknade.",
       cards: [
         { label: "Telefon / WhatsApp", val: "099 2263774" },
+        { label: "E-mail", val: "be.good.doo@gmail.com" },
         { label: "Područje rada", val: "Zagreb i okolica" },
         { label: "Radno vrijeme", val: "Pon–Sub 7:00–19:00" },
       ],
       copyAria: "Kopiraj broj",
       toast: "Broj kopiran!",
-      form: {
-        name: "Ime i prezime",
-        phone: "Broj telefona",
-        location: "Lokacija / kvart",
-        service: "Usluga",
-        services: ["Fasada", "Moleraj", "Keramika"],
-        area: "Okvirna kvadratura (m²)",
-        message: "Poruka",
-        submit: "Pošalji upit",
-      },
     },
     footer: {
       availability: "Trenutno primamo nove projekte",
@@ -373,21 +354,12 @@ const dict: Record<Lang, Dict> = {
       subtitle: "We respond within 24h. We come for an inspection and measurement — free of charge.",
       cards: [
         { label: "Phone / WhatsApp", val: "099 2263774" },
+        { label: "Email", val: "be.good.doo@gmail.com" },
         { label: "Service area", val: "Zagreb and surrounding area" },
         { label: "Working hours", val: "Mon–Sat 7:00–19:00" },
       ],
       copyAria: "Copy number",
       toast: "Number copied!",
-      form: {
-        name: "Full name",
-        phone: "Phone number",
-        location: "Location / neighborhood",
-        service: "Service",
-        services: ["Facade", "Painting", "Tiling"],
-        area: "Approx. area (m²)",
-        message: "Message",
-        submit: "Send inquiry",
-      },
     },
     footer: {
       availability: "Currently accepting new projects",
