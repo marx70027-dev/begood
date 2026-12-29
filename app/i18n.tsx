@@ -118,8 +118,8 @@ const dict: Record<Lang, Dict> = {
       titleLine1: "Fasade, moleraj",
       titleAnd: "i",
       titleHighlight: "keramika",
-      descPre: "Kvalitetna izvedba, pouzdani majstori i besprijekoran završni izgled. Procjena je",
-      descStrong: "besplatna",
+      descPre: "Kvalitetna izvedba, pouzdani majstori i besprijekoran završni izgled. Dogovorite",
+      descStrong: "procjenu na terenu",
       typewriterPre: "Trebate",
       typewriterPost: "— javite se!",
       typewriterWords: ["fasade", "moleraj", "keramiku", "obnovu"],
@@ -128,7 +128,7 @@ const dict: Record<Lang, Dict> = {
       trust: ["Vrhunska kvaliteta", "Stručna izvedba", "Moderan dizajn", "Brzi rokovi"],
       scrollDown: "Scroli dolje",
     },
-    marquee: ["Fasade", "Moleraj", "Keramika", "Besplatna procjena", "Zagreb i okolica", "Pouzdani majstori"],
+    marquee: ["Fasade", "Moleraj", "Keramika", "Procjena na terenu", "Zagreb i okolica", "Pouzdani majstori"],
     services: {
       kicker: "Naše usluge",
       title: "Što radimo",
@@ -158,7 +158,7 @@ const dict: Record<Lang, Dict> = {
       title: "Jednostavan proces",
       steps: [
         { num: "01", title: "Poziv", desc: "Nazovite ili pošaljite poruku — dogovaramo termin." },
-        { num: "02", title: "Procjena", desc: "Dolazimo na teren, mjerimo i dajemo besplatnu ponudu." },
+        { num: "02", title: "Procjena", desc: "Dolazimo na teren, mjerimo i dajemo ponudu." },
         { num: "03", title: "Izvedba", desc: "Naši majstori kreću s radom po dogovorenom planu." },
         { num: "04", title: "Predaja", desc: "Pregled s vama, popravci ako treba — posao gotov." },
       ],
@@ -194,7 +194,7 @@ const dict: Record<Lang, Dict> = {
       subtitleHighlight: "cjenik usluga",
       subtitlePost: "ili odgovore na najčešća pitanja ispod.",
       items: [
-        { q: "Koliko traje besplatna procjena?", a: "Dolazimo na teren u dogovoreno vrijeme, izmjerimo prostor i odmah damo okvirnu usmenu procjenu. Pisanu ponudu dobivate u pravilu unutar 24h." },
+        { q: "Koliko traje procjena na terenu?", a: "Dolazimo na teren u dogovoreno vrijeme, izmjerimo prostor i odmah damo okvirnu usmenu procjenu. Pisanu ponudu dobivate u pravilu unutar 24h." },
         { q: "Koje područje pokrivate?", a: "Zagreb i cijela okolica — Novi Zagreb, Sesvete, Dubrava, Trešnjevka, Črnomerec, Velika Gorica, Samobor i Zaprešić. Za lokacije izvan toga, javite nam se pa dogovaramo posebno." },
         { q: "Koliko traje izrada fasade na obiteljskoj kući?", a: "Za prosječnu kuću izrada ETICS fasade (stiropor, grafitni stiropor ili kamena vuna) traje 2 do 4 tjedna, ovisno o vremenskim uvjetima i veličini objekta." },
         { q: "Radite li sanaciju starih i vlažnih fasada?", a: "Da, radimo skidanje oštećene žbuke, saniranje pukotina i vlage te izradu nove izolacije i završne žbuke na starim objektima." },
@@ -210,8 +210,8 @@ const dict: Record<Lang, Dict> = {
     },
     contact: {
       kicker: "Kontakt",
-      title: "Besplatna procjena",
-      subtitle: "Javljamo se u roku 24h. Dolazimo na pregled i mjerenje — bez naknade.",
+      title: "Procjena na terenu",
+      subtitle: "Javljamo se u roku 24h. Dolazimo na pregled i mjerenje.",
       cards: [
         { label: "Telefon / WhatsApp", val: "099 2263774" },
         { label: "E-mail", val: "be.good.doo@gmail.com" },
@@ -268,7 +268,7 @@ const dict: Record<Lang, Dict> = {
       trust: ["Top quality", "Expert craftsmanship", "Modern design", "Fast turnaround"],
       scrollDown: "Scroll down",
     },
-    marquee: ["Facades", "Painting", "Tiling", "Free estimate", "Zagreb area", "Trusted craftsmen"],
+    marquee: ["Facades", "Painting", "Tiling", "On-site estimate", "Zagreb area", "Trusted craftsmen"],
     services: {
       kicker: "Our services",
       title: "What we do",
@@ -298,7 +298,7 @@ const dict: Record<Lang, Dict> = {
       title: "A simple process",
       steps: [
         { num: "01", title: "Call", desc: "Call or send a message — we arrange a time." },
-        { num: "02", title: "Estimate", desc: "We visit the site, measure and give a free quote." },
+        { num: "02", title: "Estimate", desc: "We visit the site, measure and give a quote." },
         { num: "03", title: "Execution", desc: "Our craftsmen start work according to the agreed plan." },
         { num: "04", title: "Handover", desc: "A walkthrough with you, touch-ups if needed — job done." },
       ],
@@ -334,7 +334,7 @@ const dict: Record<Lang, Dict> = {
       subtitleHighlight: "price list",
       subtitlePost: "or the answers to the most common questions below.",
       items: [
-        { q: "How long does the free estimate take?", a: "We visit the site at the agreed time, measure the space and give you a rough verbal estimate on the spot. You usually receive a written quote within 24h." },
+        { q: "How long does the on-site estimate take?", a: "We visit the site at the agreed time, measure the space and give you a rough verbal estimate on the spot. You usually receive a written quote within 24h." },
         { q: "Which area do you cover?", a: "Zagreb and the entire surrounding area — Novi Zagreb, Sesvete, Dubrava, Trešnjevka, Črnomerec, Velika Gorica, Samobor and Zaprešić. For other locations, contact us and we'll arrange it separately." },
         { q: "How long does it take to build a facade on a family house?", a: "For an average house, an ETICS facade (EPS, graphite EPS or stone wool) takes 2 to 4 weeks, depending on weather and the size of the building." },
         { q: "Do you repair old or damp facades?", a: "Yes, we remove damaged render, repair cracks and damp, and apply new insulation and finishing render on older buildings." },
@@ -350,8 +350,8 @@ const dict: Record<Lang, Dict> = {
     },
     contact: {
       kicker: "Contact",
-      title: "Free estimate",
-      subtitle: "We respond within 24h. We come for an inspection and measurement — free of charge.",
+      title: "On-site estimate",
+      subtitle: "We respond within 24h. We come for an inspection and measurement.",
       cards: [
         { label: "Phone / WhatsApp", val: "099 2263774" },
         { label: "Email", val: "be.good.doo@gmail.com" },

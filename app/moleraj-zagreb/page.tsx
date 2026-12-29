@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Moleraj Zagreb — gletanje i bojanje, cijena po m² | BeGood",
-  description: "Moleraj Zagreb: strojno i ručno gletanje, bojanje stanova i kuća, struganje stare boje. Provjerene cijene po m², besplatna procjena — 099 2263774.",
+  description: "Moleraj Zagreb: strojno i ručno gletanje, bojanje stanova i kuća, struganje stare boje. Provjerene cijene po m², procjena na terenu — 099 2263774.",
 };
 
 const FAQ = [
@@ -99,7 +99,7 @@ export default function MolerajZagrebPage() {
         <FaqList items={FAQ} />
       </Section>
 
-      <CtaBand heading="Zatražite besplatnu procjenu za moleraj" />
+      <CtaBand heading="Zatražite procjenu za moleraj" />
       <SeoPageFooter />
     </main>
   );

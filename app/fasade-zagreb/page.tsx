@@ -50,7 +50,7 @@ export default function FasadeZagrebPage() {
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
           BeGood izvodi kompletne fasaderske radove na području Zagreba i okolice — od toplinske izolacije
           novogradnje do sanacije starih i oštećenih fasada. Radimo s provjerenim materijalima i dajemo
-          pisanu ponudu nakon besplatnog izlaska na teren.
+          pisanu ponudu nakon izlaska na teren.
         </p>
       </Section>
 
@@ -100,7 +100,7 @@ export default function FasadeZagrebPage() {
         <FaqList items={FAQ} />
       </Section>
 
-      <CtaBand heading="Zatražite besplatnu procjenu za vašu fasadu" />
+      <CtaBand heading="Zatražite procjenu za vašu fasadu" />
       <SeoPageFooter />
     </main>
   );
