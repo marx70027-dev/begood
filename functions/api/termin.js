@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.MAIL_FROM || "BeGood <onboarding@resend.dev>",
+      from: env.MAIL_FROM || "BeGood <zahtjevi@begoodfasade.com>",
       to: env.MAIL_TO || "info.begood.doo@gmail.com",
       subject: `Zahtjev za termin: ${termin} – ${ime}`.replace(/[\r\n]+/g, " "),
       text: `Termin: ${termin}\nIme: ${ime}\nTelefon: ${telefon}\nE-mail: ${email || "-"}\nMjesto: ${mjesto}\nUsluga: ${usluga}\nNapomena: ${napomena || "-"}`,
