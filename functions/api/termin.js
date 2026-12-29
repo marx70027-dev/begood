@@ -27,5 +27,6 @@ export async function onRequestPost({ request, env }) {
       ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && { reply_to: email }),
     }),
   });
+  if (!res.ok) console.error("Resend error", res.status, await res.text());
   return res.ok ? json(true) : json(false, 502);
 }
