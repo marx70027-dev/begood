@@ -27,7 +27,6 @@ export interface Dict {
     typewriterWords: string[];
     ctaQuote: string;
     ctaGallery: string;
-    trust: string[];
     scrollDown: string;
   };
   marquee: string[];
@@ -125,7 +124,6 @@ const dict: Record<Lang, Dict> = {
       typewriterWords: ["fasade", "moleraj", "keramiku", "obnovu"],
       ctaQuote: "Zatražite ponudu",
       ctaGallery: "Pogledaj radove",
-      trust: ["Vrhunska kvaliteta", "Stručna izvedba", "Moderan dizajn", "Brzi rokovi"],
       scrollDown: "Scroli dolje",
     },
     marquee: ["Fasade", "Moleraj", "Keramika", "Procjena na terenu", "Zagreb i okolica", "Pouzdani majstori"],
@@ -265,7 +263,6 @@ const dict: Record<Lang, Dict> = {
       typewriterWords: ["facades", "painting", "tiling", "renovation"],
       ctaQuote: "Get a quote",
       ctaGallery: "See our work",
-      trust: ["Top quality", "Expert craftsmanship", "Modern design", "Fast turnaround"],
       scrollDown: "Scroll down",
     },
     marquee: ["Facades", "Painting", "Tiling", "On-site estimate", "Zagreb area", "Trusted craftsmen"],

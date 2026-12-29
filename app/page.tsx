@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform, useMotionValue, AnimatePresence, useInView } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Shield, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import DisplayCards from "@/components/ui/display-cards";
 import { Button } from "@/components/ui/neon-button";
@@ -639,19 +639,6 @@ export default function Home() {
                 {t.hero.ctaGallery}
               </MagneticButton>
             </motion.div>
-          </motion.div>
-
-          <motion.div style={{ opacity: heroOpacity }} className="relative z-10 grid grid-cols-2 gap-3 bg-[#0B1F3D]/80 backdrop-blur-sm border-t border-white/15 py-4 px-6 max-md:!opacity-100 md:absolute md:bottom-0 md:left-0 md:right-0 md:flex md:flex-wrap md:justify-center md:items-center md:gap-8 md:bg-[#0B1F3D]/60 md:py-3 md:px-[6%]">
-            {[
-              <Shield key="0" className="size-4" />,
-              <Hammer key="1" className="size-4" />,
-              <Sparkles key="2" className="size-4" />,
-              <Clock key="3" className="size-4" />,
-            ].map((icon, i) => (
-              <span key={i} className="text-white text-sm font-semibold flex items-center gap-2">
-                <span className="text-[#D4A64A]">{icon}</span> {t.hero.trust[i]}
-              </span>
-            ))}
           </motion.div>
 
           <motion.a href="#sto-radimo" aria-label={t.hero.scrollDown} style={{ opacity: heroOpacity }}
