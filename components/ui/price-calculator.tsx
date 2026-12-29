@@ -87,7 +87,7 @@ export default function PriceCalculator() {
         <p className="text-3xl font-black text-[#D4A64A] font-[var(--font-numbers)]">{min} € – {max} €</p>
       </div>
       <p className="text-xs text-white/40 mt-4 text-center">
-        * Okvirni izračun na temelju prosječnih tržišnih cijena. Konačna ponuda formira se nakon besplatnog izlaska na teren i izmjere.
+        * Okvirni izračun na temelju prosječnih tržišnih cijena. Konačna ponuda formira se nakon izlaska na teren i izmjere.
       </p>
     </div>
   );

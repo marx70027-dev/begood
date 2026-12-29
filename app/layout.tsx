@@ -37,14 +37,24 @@ const businessJsonLd = {
   url: "https://begoodfasade.com/",
   email: "be.good.doo@gmail.com",
   image: "https://begoodfasade.com/galerija/n01.jpeg",
-  areaServed: {
-    "@type": "City",
-    name: "Zagreb",
-  },
+  priceRange: "€€",
+  areaServed: [
+    { "@type": "City", name: "Zagreb" },
+    { "@type": "City", name: "Sesvete" },
+    { "@type": "City", name: "Velika Gorica" },
+    { "@type": "City", name: "Samobor" },
+    { "@type": "City", name: "Zaprešić" },
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Zagreb",
     addressCountry: "HR",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:00",
+    closes: "19:00",
   },
 };
 

@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Fasade Zagreb — izrada i obnova fasada, cijena po m² | BeGood",
-  description: "Izrada fasada u Zagrebu i okolici: stiropor, grafitni stiropor i kamena vuna, silikonske i akrilne žbuke, obnova starih fasada. Besplatna procjena, 099 2263774.",
+  description: "Izrada fasada u Zagrebu i okolici: stiropor, grafitni stiropor i kamena vuna, silikonske i akrilne žbuke, obnova starih fasada. Procjena na terenu, 099 2263774.",
 };
 
 const FAQ = [
@@ -22,8 +22,8 @@ const FAQ = [
     a: "Da, radimo sanaciju vlažnih i oštećenih fasada, skidanje stare i oštećene žbuke, popravak pukotina te izradu nove izolacije i završne žbuke preko postojeće podloge gdje je to tehnički izvedivo.",
   },
   {
-    q: "Je li procjena i izlazak na teren besplatan?",
-    a: "Da. Dolazimo na besplatan pregled i izmjeru objekta na području Zagreba i okolice, nakon čega dobivate pisanu ponudu s točnom cijenom po m² za vaš objekt.",
+    q: "Treba li platiti izlazak na teren i procjenu?",
+    a: "Dolazimo na pregled i izmjeru objekta na području Zagreba i okolice, nakon čega dobivate pisanu ponudu s točnom cijenom po m² za vaš objekt.",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function FasadeZagrebPage() {
     <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
-      <Breadcrumb current="Fasade Zagreb" />
+      <Breadcrumb current="Fasade Zagreb" path="/fasade-zagreb" />
 
       <Section className="text-center">
         <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">

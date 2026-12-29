@@ -41,7 +41,7 @@ export default function KeramicarskiRadoviZagrebPage() {
     <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
-      <Breadcrumb current="Keramičarski radovi Zagreb" />
+      <Breadcrumb current="Keramičarski radovi Zagreb" path="/keramicarski-radovi-zagreb" />
 
       <Section className="text-center">
         <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
@@ -76,7 +76,7 @@ export default function KeramicarskiRadoviZagrebPage() {
           ))}
         </ul>
         <p className="text-gray-600 leading-relaxed">
-          Prije početka radova izlazimo na besplatan pregled kako bismo točno utvrdili stanje podloge i
+          Prije početka radova izlazimo na teren kako bismo točno utvrdili stanje podloge i
           potrebnu pripremu. Dostupni smo na cijelom području grada Zagreba i okolnim naseljima, uključujući{" "}
           {ZAGREB_AREAS}.
         </p>

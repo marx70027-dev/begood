@@ -43,7 +43,7 @@ export default function CjenikPage() {
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
       <SeoPageHeader />
-      <Breadcrumb current="Cjenik" />
+      <Breadcrumb current="Cjenik" path="/cjenik" />
 
       <Section className="text-center">
         <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
@@ -52,7 +52,7 @@ export default function CjenikPage() {
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
           U nastavku je pregled okvirnih tržišnih cijena za fasaderske, molerske i keramičarske radove.
           Odaberite uslugu i unesite kvadraturu u kalkulatoru ispod za procjenu cijene vašeg projekta, ili
-          zatražite besplatan izlazak na teren za točnu ponudu.
+          zatražite izlazak na teren za točnu ponudu.
         </p>
       </Section>
 
@@ -82,7 +82,7 @@ export default function CjenikPage() {
           ))}
         </ul>
         <p className="text-gray-600 leading-relaxed">
-          Zato uvijek preporučujemo besplatan izlazak na teren prije donošenja odluke — na licu mjesta
+          Zato uvijek preporučujemo izlazak na teren prije donošenja odluke — na licu mjesta
           izmjerimo točnu kvadraturu, procijenimo stanje podloge i dogovorimo materijal koji najbolje
           odgovara vašem proračunu, nakon čega dobivate pisanu ponudu s fiksnom cijenom za cijeli projekt.
         </p>

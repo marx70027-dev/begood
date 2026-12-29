@@ -45,13 +45,25 @@ export function SeoPageFooter() {
   );
 }
 
-export function Breadcrumb({ current }: { current: string }) {
+export function Breadcrumb({ current, path }: { current: string; path: string }) {
   return (
-    <div className="px-[6%] pt-6 text-sm text-[#0B1F3D]/60 flex items-center gap-2">
-      <Link href="/" className="hover:text-[#0B1F3D] inline-flex items-center gap-1"><ArrowLeft className="size-3.5" /> Početna</Link>
-      <span>/</span>
-      <span className="text-[#0B1F3D] font-semibold">{current}</span>
-    </div>
+    <>
+      <div className="px-[6%] pt-6 text-sm text-[#0B1F3D]/60 flex items-center gap-2">
+        <Link href="/" className="hover:text-[#0B1F3D] inline-flex items-center gap-1"><ArrowLeft className="size-3.5" /> Početna</Link>
+        <span>/</span>
+        <span className="text-[#0B1F3D] font-semibold">{current}</span>
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Početna", item: "https://begoodfasade.com/" },
+            { "@type": "ListItem", position: 2, name: current, item: `https://begoodfasade.com${path}` },
+          ],
+        }),
+      }} />
+    </>
   );
 }
 
@@ -129,7 +141,7 @@ export const ZAGREB_AREAS = "Novi Zagreb, Sesvete, Dubrava, Trešnjevka, Črnome
 export function PriceNote() {
   return (
     <p className="text-sm text-gray-500 max-w-2xl mx-auto text-center mt-4">
-      * Cijene su informativne i predstavljaju okvirni prosjek na tržištu RH. Točna ponuda formira se nakon besplatnog izlaska na teren i izmjere.
+      * Cijene su informativne i predstavljaju okvirni prosjek na tržištu RH. Točna ponuda formira se nakon izlaska na teren i izmjere.
     </p>
   );
 }

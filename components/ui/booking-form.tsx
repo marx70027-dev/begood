@@ -9,7 +9,7 @@ const SLOTS = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00"];
 
 const TEXT = {
   hr: {
-    kicker: "Besplatan izvid", title: "Odaberite termin", subtitle: "Odaberite dan i vrijeme dolaska. Termin vrijedi tek kad ga potvrdimo pozivom.",
+    kicker: "Prvi korak", title: "Odaberite termin", subtitle: "Odaberite dan i vrijeme dolaska. Termin vrijedi tek kad ga potvrdimo pozivom.",
     locale: "hr-HR", weekdays: ["Po", "Ut", "Sr", "Če", "Pe", "Su", "Ne"], prev: "Prethodni mjesec", next: "Sljedeći mjesec",
     time: "Vrijeme", name: "Ime i prezime", phone: "Telefon", email: "E-mail (nije obavezno)", place: "Kvart ili mjesto", service: "Usluga",
     services: ["Fasada", "Moleraj", "Keramika", "Više usluga"], note: "Napomena (nije obavezno)", send: "Pošalji zahtjev", sending: "Šaljem…",
@@ -18,7 +18,7 @@ const TEXT = {
     privacy: "Slanjem prihvaćate", policy: "politiku privatnosti",
   },
   en: {
-    kicker: "Free site visit", title: "Pick a time", subtitle: "Choose a day and time for our visit. It is confirmed only once we call you.",
+    kicker: "First step", title: "Pick a time", subtitle: "Choose a day and time for our visit. It is confirmed only once we call you.",
     locale: "en-GB", weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], prev: "Previous month", next: "Next month",
     time: "Time", name: "Full name", phone: "Phone", email: "E-mail (optional)", place: "Neighbourhood or town", service: "Service",
     services: ["Facade", "Painting", "Tiling", "Several services"], note: "Note (optional)", send: "Send request", sending: "Sending…",

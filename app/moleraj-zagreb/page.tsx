@@ -41,7 +41,7 @@ export default function MolerajZagrebPage() {
     <main className="min-h-screen bg-[#FFFFFF]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
-      <Breadcrumb current="Moleraj Zagreb" />
+      <Breadcrumb current="Moleraj Zagreb" path="/moleraj-zagreb" />
 
       <Section className="text-center">
         <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
