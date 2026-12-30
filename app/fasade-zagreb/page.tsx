@@ -4,7 +4,7 @@ import { CheckCircle } from "lucide-react";
 import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, PriceTable, PriceNote, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
 
 export const metadata: Metadata = {
-  title: "Fasade Zagreb — izrada i obnova fasada, cijena po m² | BeGood",
+  title: "Fasade Zagreb — fasaderi, izrada i obnova fasada, cijena po m² | BeGood",
   description: "Izrada fasada u Zagrebu i okolici: stiropor, grafitni stiropor i kamena vuna, silikonske i akrilne žbuke, obnova starih fasada. Iskusni fasaderi, procjena na terenu — 099 2263774.",
 };
 
@@ -53,7 +53,7 @@ export default function FasadeZagrebPage() {
 
       <Section className="text-center">
         <h1 className="text-3xl md:text-5xl font-black text-[#0B1F3D] mb-5 leading-tight">
-          Fasade Zagreb — izrada, izolacija i obnova
+          Fasade Zagreb — fasaderi, izrada, izolacija i obnova
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
           Naš tim fasadera izvodi kompletne fasaderske radove na području Zagreba i okolice — od toplinske
