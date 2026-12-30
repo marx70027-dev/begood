@@ -54,6 +54,7 @@ export default function CjenikPage() {
           Odaberite uslugu i unesite kvadraturu u kalkulatoru ispod za procjenu cijene vašeg projekta, ili
           zatražite izlazak na teren za točnu ponudu.
         </p>
+        <p className="text-sm text-gray-400 mt-4">Cijene ažurirane: prosinac 2026.</p>
       </Section>
 
       <Section>
