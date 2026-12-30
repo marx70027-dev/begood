@@ -47,6 +47,7 @@ const businessJsonLd = {
   ],
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Ulica Zastavnica 20",
     addressLocality: "Zagreb",
     addressCountry: "HR",
   },

@@ -7,11 +7,11 @@ import { useLang, LangToggle } from "../i18n";
 const content = {
   hr: {
     title: "Impresum",
-    note: "⚠️ Napomena za vlasnika: polje označeno s [POPUNITE] trebate zamijeniti stvarnom adresom sjedišta prije nego stranica bude potpuno zakonski usklađena. Ostali podaci su preuzeti iz sudskog registra (companywall.hr).",
+    note: "Podaci o tvrtki preuzeti su iz sudskog registra (companywall.hr) i od vlasnika.",
     rows: [
       { k: "Tvrtka", v: "Be Good d.o.o." },
       { k: "Odgovorna osoba", v: "Tanja Stopić, direktorica" },
-      { k: "Sjedište / adresa", v: "[POPUNITE — ulica, kućni broj, poštanski broj, Zagreb]" },
+      { k: "Sjedište / adresa", v: "Ulica Zastavnica 20, Zagreb" },
       { k: "OIB", v: "01743378736" },
       { k: "MBS (matični broj subjekta)", v: "081390645" },
       { k: "Telefon", v: "099 2263774" },
@@ -25,11 +25,11 @@ const content = {
   },
   en: {
     title: "Legal Notice (Impressum)",
-    note: "⚠️ Owner's note: the field marked [FILL IN] must be replaced with the real registered address for this page to be fully legally compliant. Other details are from the official Croatian court register (companywall.hr).",
+    note: "Company details are from the official Croatian court register (companywall.hr) and the owner.",
     rows: [
       { k: "Company", v: "Be Good d.o.o." },
       { k: "Responsible person", v: "Tanja Stopić, director" },
-      { k: "Registered address", v: "[FILL IN — street, number, postal code, Zagreb]" },
+      { k: "Registered address", v: "Ulica Zastavnica 20, Zagreb" },
       { k: "Tax ID (OIB)", v: "01743378736" },
       { k: "Company registration no. (MBS)", v: "081390645" },
       { k: "Phone", v: "099 2263774" },
