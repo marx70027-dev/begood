@@ -60,6 +60,7 @@ export interface Dict {
   testimonials: {
     kicker: string;
     title: string;
+    ratingLabel: string;
     items: { name: string; text: string }[];
   };
   faq: {
@@ -179,10 +180,9 @@ const dict: Record<Lang, Dict> = {
     testimonials: {
       kicker: "Recenzije",
       title: "Što kažu klijenti",
+      ratingLabel: "ocjena na eMajstor.hr",
       items: [
-        { name: "Marko P.", text: "Brzi i uredni, fasada izgleda odlično. Preporučam!" },
-        { name: "Ana K.", text: "Moleraj stan u centru — sve gotovo za 3 dana, savršeno čisto." },
-        { name: "Ivan S.", text: "Keramika u kupaonici — top kvaliteta i korektna cijena." },
+        { name: "Martina D.", text: "Krečenje kuće — brzi dogovor, odlična izvedba, zadovoljni smo." },
       ],
     },
     faq: {
@@ -318,10 +318,9 @@ const dict: Record<Lang, Dict> = {
     testimonials: {
       kicker: "Reviews",
       title: "What clients say",
+      ratingLabel: "rating on eMajstor.hr",
       items: [
-        { name: "Marko P.", text: "Fast and tidy, the facade looks great. Highly recommend!" },
-        { name: "Ana K.", text: "Painted an apartment downtown — all done in 3 days, spotless." },
-        { name: "Ivan S.", text: "Bathroom tiling — top quality and a fair price." },
+        { name: "Martina D.", text: "House painting — quick to arrange, great result, we're happy." },
       ],
     },
     faq: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform, useMotionValue, AnimatePresence, useInView } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, CheckCircle, Hammer, Paintbrush, Grid3x3, ChevronRight, ArrowUp, X, Menu, Copy, Check, ChevronDown, Star } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import DisplayCards from "@/components/ui/display-cards";
 import { Button } from "@/components/ui/neon-button";
@@ -620,6 +620,38 @@ export default function Home() {
       </section>
 
       <WaveDivider from="#0B1F3D" to="#FFFFFF" />
+
+      {/* ═══ RECENZIJE ═══ */}
+      <section className="bg-[#FFFFFF] py-20 px-[6%]">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-10">
+          <span className="text-[#D4A64A] text-xs font-black tracking-[3px] uppercase block mb-2">{t.testimonials.kicker}</span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0B1F3D]">
+            <AnimatedLetters text={t.testimonials.title} />
+          </h2>
+        </motion.div>
+
+        <div className="max-w-3xl mx-auto flex flex-col items-center gap-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="flex items-center gap-3 rounded-full bg-[#0B1F3D] px-6 py-3 text-white">
+            <div className="flex items-center justify-center size-9 rounded-full bg-[#D4A64A] text-[#0B1F3D] font-black text-sm">9.8</div>
+            <span className="text-sm font-medium">{t.testimonials.ratingLabel}</span>
+          </motion.div>
+
+          {t.testimonials.items.map((item, i) => (
+            <motion.div key={item.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="bg-white rounded-2xl shadow-md border border-black/5 p-8 text-center max-w-xl">
+              <div className="flex items-center justify-center gap-1 mb-4">
+                {Array.from({ length: 5 }).map((_, j) => (
+                  <Star key={j} className="size-4 fill-[#D4A64A] text-[#D4A64A]" />
+                ))}
+              </div>
+              <p className="text-gray-600 text-lg mb-4">&ldquo;{item.text}&rdquo;</p>
+              <p className="text-[#0B1F3D] font-black">{item.name}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
       {/* ═══ ŠTO RADIMO ═══ */}
       <section id="sto-radimo" className="bg-[#FFFFFF] py-24 px-[6%]">
