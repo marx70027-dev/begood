@@ -823,7 +823,7 @@ export default function Home() {
           {[
             { icon: <Phone className="size-6" />, href: "https://wa.me/385992263774", copyable: true },
             { icon: <Mail className="size-6" />, href: "mailto:info.begood.doo@gmail.com" },
-            { icon: <MapPin className="size-6" /> },
+            { icon: <MapPin className="size-6" />, href: "https://www.google.com/maps/search/?api=1&query=Ulica+Zastavnica+20%2C+Zagreb" },
             { icon: <Clock className="size-6" /> },
           ].map((c, i) => (
             <motion.div key={t.contact.cards[i].label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
