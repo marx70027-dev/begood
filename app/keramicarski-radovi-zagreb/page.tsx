@@ -86,6 +86,9 @@ export default function KeramicarskiRadoviZagrebPage() {
           {ZAGREB_AREAS}. Za detaljan pregled kompletne adaptacije pogledajte i našu stranicu o{" "}
           <Link href="/uredenje-kupaonice-zagreb" className="text-[#0B1F3D] font-bold hover:underline">
             uređenju kupaonice
+          </Link>, a ako razmišljate o postavljanju preko postojeće podloge, pročitajte i{" "}
+          <Link href="/lijepljenje-plocica-preko-stare-podloge" className="text-[#0B1F3D] font-bold hover:underline">
+            kada je to moguće
           </Link>.
         </p>
       </Section>
