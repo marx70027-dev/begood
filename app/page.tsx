@@ -633,11 +633,12 @@ export default function Home() {
         </motion.div>
 
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 rounded-full bg-[#0B1F3D] px-6 py-3 text-white">
+          <motion.a href="https://www.emajstor.hr/izvodjac/be_good_doo" target="_blank" rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="flex items-center gap-3 rounded-full bg-[#0B1F3D] px-6 py-3 text-white hover:bg-[#0B1F3D]/80 transition-colors">
             <div className="flex items-center justify-center size-9 rounded-full bg-[#D4A64A] text-[#0B1F3D] font-black text-sm">9.8</div>
-            <span className="text-sm font-medium">{t.testimonials.ratingLabel}</span>
-          </motion.div>
+            <span className="text-sm font-medium underline underline-offset-2">{t.testimonials.ratingLabel}</span>
+          </motion.a>
 
           {t.testimonials.items.map((item, i) => (
             <motion.div key={item.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
