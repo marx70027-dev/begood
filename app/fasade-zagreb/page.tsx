@@ -46,7 +46,7 @@ const PRICES = [
 
 export default function FasadeZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <main className="min-h-screen bg-[#FFFFFF] pt-[68px]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Fasade Zagreb" path="/fasade-zagreb" />

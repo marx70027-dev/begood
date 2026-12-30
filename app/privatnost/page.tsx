@@ -91,14 +91,14 @@ export default function PrivacyPage() {
   const { lang } = useLang();
   const c = content[lang];
   return (
-    <main className="min-h-screen bg-[#FFFFFF] px-[6%] py-10 max-w-3xl mx-auto">
-      <header className="flex items-center justify-between mb-10">
-        <Link href="/" className="text-2xl font-black text-[#0B1F3D] tracking-tight">
+    <main className="min-h-screen bg-[#FFFFFF] px-[6%] py-10 pt-[calc(68px+2.5rem)] max-w-3xl mx-auto">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B1F3D]/97 backdrop-blur-md border-b-2 border-[#D4A64A] flex items-center justify-between px-[6%] h-[68px]">
+        <Link href="/" className="text-xl font-black text-white tracking-tight">
           Be<span className="text-[#D4A64A]">Good</span>
         </Link>
         <div className="flex items-center gap-4">
-          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-black/15 text-[#0B1F3D]/70 text-xs font-black hover:border-[#D4A64A] hover:text-[#D4A64A] transition-colors cursor-pointer" />
-          <Link href="/" className="inline-flex items-center gap-2 text-[#0B1F3D]/70 hover:text-[#D4A64A] transition-colors text-sm font-bold uppercase tracking-wide">
+          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#D4A64A] hover:text-[#D4A64A] transition-colors cursor-pointer" />
+          <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-[#D4A64A] transition-colors text-sm font-bold uppercase tracking-wide">
             <ArrowLeft className="size-4" /> {lang === "hr" ? "Natrag" : "Back"}
           </Link>
         </div>

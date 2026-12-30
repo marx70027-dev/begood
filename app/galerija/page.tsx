@@ -61,9 +61,9 @@ export default function GalerijaPage() {
   }, [lightboxIndex, items.length]);
 
   return (
-    <main className="min-h-screen bg-[#0B1F3D] px-[5%] pb-16">
-      <header className="flex items-center justify-between h-[68px] mb-8 border-b border-[#D4A64A]/40">
-        <Link href="/" className="text-2xl font-black text-white tracking-tight">
+    <main className="min-h-screen bg-[#0B1F3D] px-[5%] pb-16 pt-[68px]">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B1F3D]/97 backdrop-blur-md border-b-2 border-[#D4A64A] flex items-center justify-between px-[6%] h-[68px]">
+        <Link href="/" className="text-xl font-black text-white tracking-tight">
           Be<span className="text-[#D4A64A]">Good</span>
         </Link>
         <div className="flex items-center gap-4">
@@ -74,7 +74,7 @@ export default function GalerijaPage() {
         </div>
       </header>
 
-      <div className="flex justify-center gap-2 mb-10 flex-wrap">
+      <div className="flex justify-center gap-2 mt-8 mb-10 flex-wrap">
         {GALLERY_FILTERS.map((f) => (
           <button key={f} onClick={() => { setFilter(f); setLightboxIndex(null); }}
             className={`relative z-0 px-5 py-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${filter === f ? "text-[#0B1F3D]" : "text-white/70 hover:text-white"}`}>

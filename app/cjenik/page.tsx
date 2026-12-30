@@ -41,7 +41,7 @@ const KERAMIKA_PRICES = [
 
 export default function CjenikPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <main className="min-h-screen bg-[#FFFFFF] pt-[68px]">
       <SeoPageHeader />
       <Breadcrumb current="Cjenik" path="/cjenik" />
 

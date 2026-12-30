@@ -42,7 +42,7 @@ const PRICES = [
 
 export default function KeramicarskiRadoviZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <main className="min-h-screen bg-[#FFFFFF] pt-[68px]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Keramičarski radovi Zagreb" path="/keramicarski-radovi-zagreb" />

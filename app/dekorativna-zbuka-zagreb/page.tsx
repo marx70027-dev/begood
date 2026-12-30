@@ -29,7 +29,7 @@ const FAQ = [
 
 export default function DekorativnaZbukaZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <main className="min-h-screen bg-[#FFFFFF] pt-[68px]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Dekorativna žbuka Zagreb" path="/dekorativna-zbuka-zagreb" />

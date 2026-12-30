@@ -41,7 +41,7 @@ const PRICES = [
 
 export default function UredenjeKupaoniceZagrebPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <main className="min-h-screen bg-[#FFFFFF] pt-[68px]">
       <FaqJsonLd items={FAQ} />
       <SeoPageHeader />
       <Breadcrumb current="Uređenje kupaonice Zagreb" path="/uredenje-kupaonice-zagreb" />
