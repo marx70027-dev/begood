@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { id: "sto-radimo", href: "/#sto-radimo" },
   { id: "galerija", href: "/galerija" },
   { id: "cjenik", href: "/cjenik" },
-  { id: "faq", href: "/#faq" },
+  { id: "faq", href: "/faq" },
   { id: "kontakt", href: "/#kontakt" },
 ] as const;
 
