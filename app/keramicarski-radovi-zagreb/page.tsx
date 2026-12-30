@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Keramičarski radovi Zagreb — pločice, cijena po m² | BeGood",
-  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Provjerene cijene, procjena na terenu — 099 2263774.",
+  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Iskusni keramičari, provjerene cijene — 099 2263774.",
 };
 
 const FAQ = [
@@ -52,8 +52,9 @@ export default function KeramicarskiRadoviZagrebPage() {
           Keramičarski radovi Zagreb — pločice i adaptacije
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-          Postavljamo unutarnje i vanjske pločice, radimo adaptacije kupaonica te oblaganje terasa, balkona
-          i stepenica na području Zagreba i okolice — uredno, uz pravilnu hidroizolaciju i ravnu podlogu.
+          Naši keramičari postavljaju unutarnje i vanjske pločice, rade adaptacije kupaonica te oblaganje
+          terasa, balkona i stepenica na području Zagreba i okolice — uredno, uz pravilnu hidroizolaciju i
+          ravnu podlogu.
         </p>
       </Section>
 

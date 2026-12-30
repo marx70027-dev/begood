@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Moleraj Zagreb — gletanje i bojanje, cijena po m² | BeGood",
-  description: "Moleraj Zagreb: strojno i ručno gletanje, bojanje stanova i kuća, struganje stare boje. Provjerene cijene po m², procjena na terenu — 099 2263774.",
+  description: "Moleraj Zagreb: strojno i ručno gletanje, bojanje stanova i kuća, struganje stare boje. Iskusni moleri i soboslikari, cijena po m² — 099 2263774.",
 };
 
 const FAQ = [
@@ -56,9 +56,9 @@ export default function MolerajZagrebPage() {
           Moleraj Zagreb — gletanje i bojanje stanova i kuća
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-          Izvodimo molerske radove u stanovima, kućama i poslovnim prostorima diljem Zagreba i okolice —
-          od pripreme podloge i gletanja do završnog bojanja u boji po vašem izboru, uredno i bez nepotrebnog
-          prljanja prostora.
+          Naši moleri i soboslikari izvode molerske radove u stanovima, kućama i poslovnim prostorima diljem
+          Zagreba i okolice — od pripreme podloge i gletanja do završnog bojanja u boji po vašem izboru,
+          uredno i bez nepotrebnog prljanja prostora.
         </p>
       </Section>
 
