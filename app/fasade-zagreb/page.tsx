@@ -25,6 +25,14 @@ const FAQ = [
     q: "Treba li platiti izlazak na teren i procjenu?",
     a: "Dolazimo na pregled i izmjeru objekta na području Zagreba i okolice, nakon čega dobivate pisanu ponudu s točnom cijenom po m² za vaš objekt.",
   },
+  {
+    q: "Koliko košta fasada po m²?",
+    a: "Cijena ovisi o odabranom materijalu i debljini izolacije — bijeli stiropor kreće se od 56 do 73 € po m², grafitni stiropor i kamena vuna od 61 do 79 € po m². Točnu cijenu za vaš objekt dobivate nakon izlaska na teren.",
+  },
+  {
+    q: "Koliko košta obnova stare fasade?",
+    a: "Cijena obnove ovisi o stanju postojeće fasade — opsegu skidanja stare žbuke, saniranja vlage i pukotina te debljini nove izolacije. Osnovne cijene materijala po m² iste su kao kod nove izrade fasade, a konačnu ponudu dajemo nakon pregleda stanja na terenu.",
+  },
 ];
 
 const PRICES = [
@@ -80,7 +88,10 @@ export default function FasadeZagrebPage() {
           Osim nove izolacije, radimo i obnovu te sanaciju starih fasada — skidanje dotrajale žbuke,
           saniranje vlage i pukotina te izradu nove izolacije preko postojeće podloge. Radove izvodimo na
           cijelom području grada Zagreba i okolnim naseljima, uključujući {ZAGREB_AREAS}, kao i šire
-          zagrebačko područje.
+          zagrebačko područje. Više o samom izboru i nanošenju završne žbuke pročitajte na stranici o{" "}
+          <Link href="/dekorativna-zbuka-zagreb" className="text-[#0B1F3D] font-bold hover:underline">
+            dekorativnoj žbuci
+          </Link>.
         </p>
       </Section>
 

@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 const BASE_URL = "https://begoodfasade.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/fasade-zagreb", "/moleraj-zagreb", "/keramicarski-radovi-zagreb", "/cjenik", "/galerija", "/impresum", "/privatnost"];
+  const routes = ["", "/fasade-zagreb", "/moleraj-zagreb", "/keramicarski-radovi-zagreb", "/uredenje-kupaonice-zagreb", "/dekorativna-zbuka-zagreb", "/cjenik", "/galerija", "/impresum", "/privatnost"];
   return routes.map((route) => ({
     url: `${BASE_URL}${route}/`,
     lastModified: new Date(),

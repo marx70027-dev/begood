@@ -25,6 +25,14 @@ const FAQ = [
     q: "Radite li i ličenje stolarije i radijatora?",
     a: "Da, uz zidove i stropove radimo i ličenje unutarnje stolarije (vrata, prozorski okviri) te radijatora, kao i postavljanje kutnih lajsni za zaštitu rubova zidova.",
   },
+  {
+    q: "Koliko košta bojanje stana?",
+    a: "Bojanje u bijelo (2 sloja) iznosi 7 € po m², a bojanje u boji 7,50 € po m². Za stan od 60–70 m² to okvirno znači ukupnu cijenu bojanja zidova i stropova prema površini, bez gletanja. Točan iznos ovisi o broju prostorija i stanju podloge.",
+  },
+  {
+    q: "Postavljate li tapete?",
+    a: "Da, postavljamo tapete na pripremljene, ravne zidove. Cijena ovisi o vrsti tapete i stanju podloge — javite nam se za ponudu.",
+  },
 ];
 
 const PRICES = [
@@ -68,6 +76,7 @@ export default function MolerajZagrebPage() {
             "Struganje stare, oljuštene boje i impregnacija podloge prije nanošenja nove",
             "Postavljanje kutnih lajsni i profila za zaštitu i ravne rubove zidova",
             "Dekorativne zidne tehnike (fine strukture, mikrocement efekti) na zahtjev",
+            "Postavljanje tapeta na pripremljene, ravne zidove",
             "Ličenje unutarnje stolarije — vrata, prozorskih okvira i radijatora",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">

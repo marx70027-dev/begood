@@ -25,6 +25,10 @@ const FAQ = [
     q: "Mogu li se nove pločice postaviti preko starih?",
     a: "U pojedinim slučajevima je to tehnički moguće ako je postojeća podloga ravna i čvrsto vezana, no u većini slučajeva preporučujemo skidanje starih pločica radi dugotrajnosti i ravne završne površine.",
   },
+  {
+    q: "Koliko košta postavljanje pločica po m²?",
+    a: "Postavljanje standardnih pločica iznosi 27 € po m², a postavljanje vanjskih ili zahtjevnijih pločica 32 € po m². Konačna cijena ovisi o vrsti pločica, stanju podloge i je li potrebna dodatna priprema ili hidroizolacija.",
+  },
 ];
 
 const PRICES = [
@@ -78,7 +82,10 @@ export default function KeramicarskiRadoviZagrebPage() {
         <p className="text-gray-600 leading-relaxed">
           Prije početka radova izlazimo na teren kako bismo točno utvrdili stanje podloge i
           potrebnu pripremu. Dostupni smo na cijelom području grada Zagreba i okolnim naseljima, uključujući{" "}
-          {ZAGREB_AREAS}.
+          {ZAGREB_AREAS}. Za detaljan pregled kompletne adaptacije pogledajte i našu stranicu o{" "}
+          <Link href="/uredenje-kupaonice-zagreb" className="text-[#0B1F3D] font-bold hover:underline">
+            uređenju kupaonice
+          </Link>.
         </p>
       </Section>
 
