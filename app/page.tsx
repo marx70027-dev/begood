@@ -58,6 +58,8 @@ const SERVICE_PHOTOS = [
   "/galerija/keramika-plocice-zagreb.jpeg",
 ];
 
+const SERVICE_ROUTES = ["/fasade-zagreb", "/moleraj-zagreb", "/keramicarski-radovi-zagreb"];
+
 const MOTION_COLUMN_ITEMS = [
   { src: "/galerija/n28.jpg", label: "Fasade" },
   { src: "/galerija/n08.jpeg", label: "Fasade" },
@@ -683,6 +685,9 @@ export default function Home() {
                       </motion.li>
                     ))}
                   </ul>
+                  <Link href={SERVICE_ROUTES[i]} className="inline-flex items-center gap-1 text-[#0B1F3D] font-bold text-sm mt-5 hover:text-[#D4A64A] transition-colors">
+                    {t.services.learnMore} <ChevronRight className="size-4" />
+                  </Link>
                 </div>
               </TiltCard>
             </motion.div>

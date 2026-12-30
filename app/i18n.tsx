@@ -37,6 +37,7 @@ export interface Dict {
     descHighlight: string;
     descPost: string;
     cards: { title: string; items: string[] }[];
+    learnMore: string;
     specializationsKicker: string;
     displayCards: { title: string; description: string; date: string }[];
   };
@@ -139,6 +140,7 @@ const dict: Record<Lang, Dict> = {
         { title: "Moleraj", items: ["Gletanje i izravnanje zidova", "Bojanje zidova i stropova", "Dekorativne žbuke i efekti", "Postavljanje tapeta", "Ličenje drva i metala"] },
         { title: "Keramika", items: ["Podne i zidne pločice", "Kupaonice i kuhinje", "Terasa i vanjski prostori", "Prirodni kamen", "Fugiranje i brtvljenje"] },
       ],
+      learnMore: "Saznaj više",
       specializationsKicker: "Naše specijalizacije",
       displayCards: [
         { title: "Fasade", description: "Toplinska izolacija, žbuke", date: "ETICS · Silikonske · Akrilne" },
@@ -277,6 +279,7 @@ const dict: Record<Lang, Dict> = {
         { title: "Painting", items: ["Wall filling and levelling", "Wall and ceiling painting", "Decorative renders and effects", "Wallpaper installation", "Wood and metal painting"] },
         { title: "Tiling", items: ["Floor and wall tiles", "Bathrooms and kitchens", "Terraces and outdoor areas", "Natural stone", "Grouting and sealing"] },
       ],
+      learnMore: "Learn more",
       specializationsKicker: "Our specialties",
       displayCards: [
         { title: "Facades", description: "Thermal insulation, renders", date: "ETICS · Silicone · Acrylic" },

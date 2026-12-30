@@ -106,6 +106,15 @@ export default function KeramicarskiRadoviZagrebPage() {
         <FaqList items={FAQ} />
       </Section>
 
+      <Section className="text-center">
+        <h2 className="text-xl font-black text-[#0B1F3D] mb-4">Ostale usluge</h2>
+        <div className="flex justify-center gap-6 flex-wrap text-[#0B1F3D] font-bold">
+          <Link href="/fasade-zagreb" className="hover:text-[#D4A64A] hover:underline">Fasade Zagreb</Link>
+          <Link href="/moleraj-zagreb" className="hover:text-[#D4A64A] hover:underline">Moleraj Zagreb</Link>
+          <Link href="/cjenik" className="hover:text-[#D4A64A] hover:underline">Cjenik</Link>
+        </div>
+      </Section>
+
       <CtaBand heading="Zatražite procjenu za keramičarske radove" />
       <SeoPageFooter />
     </main>
