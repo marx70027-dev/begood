@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: { type: "website", locale: "hr_HR", siteName: "BeGood", images: "/galerija/n01.jpeg" },
   title: "BeGood – Fasade, Moleraj, Keramika | Zagreb",
-  description: "Profesionalne usluge fasada, moleraja i keramike u Zagrebu i okolici. Pozovite 099 2263774.",
+  description: "BeGood d.o.o. izvodi fasade, toplinsku izolaciju, moleraj i keramičarske radove u Zagrebu, Sesvetama, Velikoj Gorici i okolici. Pozovite 099 2263774 za ponudu.",
 };
 
 const businessJsonLd = {
