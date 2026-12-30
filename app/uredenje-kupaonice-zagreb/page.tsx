@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Uređenje kupaonice Zagreb — adaptacija i pločice | BeGood",
-  description: "Uređenje i adaptacija kupaonice u Zagrebu: skidanje starih pločica, hidroizolacija, ravnanje podloge, nove pločice. Provjerene cijene, procjena na terenu — 099 2263774.",
+  description: "Uređenje i adaptacija kupaonice u Zagrebu: skidanje starih pločica, hidroizolacija, ravnanje podloge, nove pločice. Provjerene cijene — 099 2263774.",
 };
 
 const FAQ = [

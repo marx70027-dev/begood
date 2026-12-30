@@ -5,7 +5,7 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, 
 
 export const metadata: Metadata = {
   title: "Dekorativna žbuka i silikonska fasada Zagreb | BeGood",
-  description: "Nanošenje silikonske i akrilne dekorativne žbuke na fasadu u Zagrebu i okolici — izbor boja i struktura, otporno na vlagu i vremenske uvjete. Procjena na terenu — 099 2263774.",
+  description: "Nanošenje silikonske i akrilne dekorativne žbuke na fasadu u Zagrebu — izbor boja i zrna, otporno na vlagu. Procjena na terenu — 099 2263774.",
 };
 
 const FAQ = [
