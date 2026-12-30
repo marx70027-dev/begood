@@ -1,34 +1,10 @@
 import Link from "next/link";
-import { Phone, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Phone } from "lucide-react";
 import type { ReactNode } from "react";
-
-const NAV_LINKS = [
-  { href: "/fasade-zagreb", label: "Fasade" },
-  { href: "/moleraj-zagreb", label: "Moleraj" },
-  { href: "/keramicarski-radovi-zagreb", label: "Keramika" },
-  { href: "/cjenik", label: "Cjenik" },
-  { href: "/galerija", label: "Galerija" },
-];
+import { SiteHeader } from "./site-header";
 
 export function SeoPageHeader() {
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B1F3D]/97 backdrop-blur-md border-b-2 border-[#D4A64A] flex items-center justify-between px-[6%] h-[68px]">
-      <Link href="/" className="text-xl font-black text-white tracking-tight">
-        Be<span className="text-[#D4A64A]">Good</span>
-      </Link>
-      <nav className="hidden md:flex items-center gap-6">
-        {NAV_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="text-white/80 hover:text-[#D4A64A] text-sm font-bold uppercase tracking-wide transition-colors">
-            {l.label}
-          </Link>
-        ))}
-      </nav>
-      <a href="https://wa.me/385992263774" target="_blank" rel="noopener noreferrer"
-        className="bg-[#D4A64A] text-[#0B1F3D] px-4 py-2 rounded-lg font-black text-sm hover:bg-white hover:text-[#0B1F3D] transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
-        <Phone className="size-3.5" /> 099 2263774
-      </a>
-    </header>
-  );
+  return <SiteHeader />;
 }
 
 export function SeoPageFooter() {

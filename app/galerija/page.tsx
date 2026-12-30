@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, ArrowLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useState, useEffect, useMemo, useRef } from "react";
 import TiltCard from "@/components/ui/tilt-card";
+import { SiteHeader } from "@/components/ui/site-header";
 import Image from "next/image";
-import Link from "next/link";
-import { useLang, LangToggle } from "../i18n";
+import { useLang } from "../i18n";
 import { GALLERY, GALLERY_FILTERS } from "./data";
 
 type Item = (typeof GALLERY)[number];
@@ -62,17 +62,7 @@ export default function GalerijaPage() {
 
   return (
     <main className="min-h-screen bg-[#0B1F3D] px-[5%] pb-16 pt-[68px]">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B1F3D]/97 backdrop-blur-md border-b-2 border-[#D4A64A] flex items-center justify-between px-[6%] h-[68px]">
-        <Link href="/" className="text-xl font-black text-white tracking-tight">
-          Be<span className="text-[#D4A64A]">Good</span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <LangToggle className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white/80 text-xs font-black hover:border-[#D4A64A] hover:text-[#D4A64A] transition-colors cursor-pointer" />
-          <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-[#D4A64A] transition-colors text-sm font-bold uppercase tracking-wide">
-            <ArrowLeft className="size-4" /> {t.gallery.back}
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="flex justify-center gap-2 mt-8 mb-10 flex-wrap">
         {GALLERY_FILTERS.map((f) => (
