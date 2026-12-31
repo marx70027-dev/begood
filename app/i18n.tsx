@@ -116,9 +116,9 @@ const dict: Record<Lang, Dict> = {
     },
     hero: {
       badge: "Zagreb & okolica",
-      titleLine1: "Fasade, moleraj",
-      titleAnd: "i",
-      titleHighlight: "keramika",
+      titleLine1: "Fasaderi u Zagrebu",
+      titleAnd: "za",
+      titleHighlight: "fasade, moleraj i keramiku",
       descPre: "Kvalitetna izvedba, pouzdani majstori i besprijekoran završni izgled. Dogovorite",
       descStrong: "procjenu na terenu",
       typewriterPre: "Trebate",
@@ -132,7 +132,7 @@ const dict: Record<Lang, Dict> = {
     services: {
       kicker: "Naše usluge",
       title: "Što radimo",
-      descPre: "Specijalizirani smo za",
+      descPre: "Naši fasaderi u Zagrebu specijalizirani su za",
       descHighlight: "tri ključna područja",
       descPost: "— od temelja do savršenog završnog izgleda.",
       cards: [
@@ -223,7 +223,7 @@ const dict: Record<Lang, Dict> = {
     },
     footer: {
       availability: "Trenutno primamo nove projekte",
-      copyright: "— Fasade, Moleraj, Keramika · Zagreb ·",
+      copyright: "— Fasaderi u Zagrebu | Fasade, Moleraj, Keramika ·",
       tagline: "Kvaliteta koja se vidi, usluga kojoj vjerujete.",
       privacy: "Politika privatnosti",
       impressum: "Impresum",
@@ -255,9 +255,9 @@ const dict: Record<Lang, Dict> = {
     },
     hero: {
       badge: "Zagreb & surrounding area",
-      titleLine1: "Facades, painting",
-      titleAnd: "and",
-      titleHighlight: "tiling",
+      titleLine1: "Facade Contractors in Zagreb",
+      titleAnd: "for",
+      titleHighlight: "facades, painting and tiling",
       descPre: "Quality workmanship, reliable craftsmen and a flawless finish. The estimate is",
       descStrong: "free",
       typewriterPre: "Need",
@@ -271,7 +271,7 @@ const dict: Record<Lang, Dict> = {
     services: {
       kicker: "Our services",
       title: "What we do",
-      descPre: "We specialize in",
+      descPre: "Our facade contractors in Zagreb specialize in",
       descHighlight: "three key areas",
       descPost: "— from the foundation to a flawless finish.",
       cards: [
@@ -362,7 +362,7 @@ const dict: Record<Lang, Dict> = {
     },
     footer: {
       availability: "Currently accepting new projects",
-      copyright: "— Facades, Painting, Tiling · Zagreb ·",
+      copyright: "— Facade Contractors in Zagreb | Facades, Painting, Tiling ·",
       tagline: "Quality you can see, service you can trust.",
       privacy: "Privacy Policy",
       impressum: "Legal Notice",

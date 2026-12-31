@@ -4,8 +4,8 @@ import { CheckCircle } from "lucide-react";
 import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, PriceTable, PriceNote, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
 
 export const metadata: Metadata = {
-  title: "Uređenje kupaonice Zagreb — adaptacija i pločice | BeGood",
-  description: "Uređenje i adaptacija kupaonice u Zagrebu: skidanje starih pločica, hidroizolacija, ravnanje podloge, nove pločice. Provjerene cijene — 099 2263774.",
+  title: "Uređenje i adaptacija kupaonice Zagreb — Ključ u ruke | BeGood",
+  description: "Kompletna adaptacija kupaonica u Zagrebu — skidanje starih pločica, hidroizolacija, ravnanje podloge i postavljanje novih pločica. Zatražite ponudu!",
 };
 
 const FAQ = [

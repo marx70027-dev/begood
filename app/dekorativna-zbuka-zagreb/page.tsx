@@ -4,8 +4,8 @@ import { CheckCircle } from "lucide-react";
 import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
 
 export const metadata: Metadata = {
-  title: "Dekorativna žbuka i silikonska fasada Zagreb | BeGood",
-  description: "Nanošenje silikonske i akrilne dekorativne žbuke na fasadu u Zagrebu — izbor boja i zrna, otporno na vlagu. Procjena na terenu — 099 2263774.",
+  title: "Dekorativna i silikonska žbuka Zagreb — Završni sloj | BeGood",
+  description: "Nanošenje silikonske, akrilne i kulir žbuke u Zagrebu i okolici. Veliki izbor boja i granulacija (1,5 i 2,0 mm) za nove i stare fasade.",
 };
 
 const FAQ = [

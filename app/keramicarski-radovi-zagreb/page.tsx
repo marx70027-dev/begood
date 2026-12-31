@@ -4,8 +4,8 @@ import { CheckCircle } from "lucide-react";
 import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, PriceTable, PriceNote, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
 
 export const metadata: Metadata = {
-  title: "Keramičarski radovi Zagreb — pločice, cijena po m² | BeGood",
-  description: "Keramičarski radovi Zagreb: postavljanje pločica, adaptacija kupaonica, hidroizolacija, oblaganje terasa. Iskusni keramičari, provjerene cijene — 099 2263774.",
+  title: "Keramičarski radovi Zagreb — Postavljanje pločica po m² | BeGood",
+  description: "Iskusni keramičari u Zagrebu. Postavljanje unutarnjih i vanjskih pločica od 27 €/m², hidroizolacija i adaptacija kupaonica. Besplatan izlazak na teren!",
 };
 
 const FAQ = [

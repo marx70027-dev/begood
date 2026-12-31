@@ -3,8 +3,8 @@ import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, PriceTable, PriceNot
 import PriceCalculator from "@/components/ui/price-calculator";
 
 export const metadata: Metadata = {
-  title: "Cjenik — fasade, moleraj, keramika | BeGood Zagreb",
-  description: "Cjenik usluga BeGood: cijene fasada, molerskih i keramičarskih radova po m² u Zagrebu i okolici. Izračunajte okvirnu cijenu interaktivnim kalkulatorom ili zatražite ponudu.",
+  title: "Cjenik radova 2026. — Fasade, moleraj i keramika Zagreb | BeGood",
+  description: "Provjerite okvirne cijene po m² za izradu fasada, gletanje, bojanje i postavljanje pločica u Zagrebu. Izračunajte cijenu putem online kalkulatora!",
 };
 
 const FASADE_PRICES = [

@@ -10,7 +10,7 @@ export function SeoPageHeader() {
 export function SeoPageFooter() {
   return (
     <footer className="bg-[#0B1F3D] text-white/40 text-center py-10 text-sm px-[6%]">
-      <p>&copy; {new Date().getFullYear()} <span className="text-[#D4A64A] font-bold">BeGood</span> — Fasade, Moleraj, Keramika · Zagreb · <span className="font-[var(--font-numbers)]">099 2263774</span></p>
+      <p>&copy; {new Date().getFullYear()} <span className="text-[#D4A64A] font-bold">BeGood</span> — Fasaderi u Zagrebu | Fasade, Moleraj, Keramika · <span className="font-[var(--font-numbers)]">099 2263774</span></p>
       <div className="flex justify-center gap-6 mt-4 flex-wrap">
         <Link href="/" className="hover:text-[#D4A64A] transition-colors">Početna</Link>
         <Link href="/galerija" className="hover:text-[#D4A64A] transition-colors">Galerija</Link>

@@ -27,9 +27,9 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://begoodfasade.com"),
   alternates: { canonical: "./" },
-  openGraph: { type: "website", locale: "hr_HR", siteName: "BeGood", images: "/galerija/n01.jpeg" },
-  title: "BeGood – Fasaderi u Zagrebu",
-  description: "BeGood d.o.o. izvodi fasade, toplinsku izolaciju, moleraj i keramičarske radove u Zagrebu, Sesvetama, Velikoj Gorici i okolici. Pozovite 099 2263774 za ponudu.",
+  openGraph: { type: "website", locale: "hr_HR", siteName: "BeGood", images: "/galerija/n01.webp" },
+  title: "BeGood — Fasaderi u Zagrebu | Izrada i obnova fasada",
+  description: "Iskusni fasaderi u Zagrebu i okolici. Izvodimo izradu i obnovu fasada, toplinsku izolaciju, moleraj i keramičarske radove. Zatražite besplatnu procjenu!",
   verification: { other: { "msvalidate.01": "5AEF9430E14B0BA235E9581F97AB4431" } },
 };
 
@@ -40,7 +40,7 @@ const businessJsonLd = {
   telephone: "+385992263774",
   url: "https://begoodfasade.com/",
   email: "info.begood.doo@gmail.com",
-  image: "https://begoodfasade.com/galerija/n01.jpeg",
+  image: "https://begoodfasade.com/galerija/n01.webp",
   priceRange: "€€",
   areaServed: [
     { "@type": "City", name: "Zagreb" },

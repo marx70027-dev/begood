@@ -53,29 +53,30 @@ const WHAT_WE_DO_ICONS = [
 ];
 
 const SERVICE_PHOTOS = [
-  "/galerija/n39.jpg",
-  "/galerija/n22.jpg",
-  "/galerija/keramika-plocice-zagreb.jpeg",
+  "/galerija/n39.webp",
+  "/galerija/n22.webp",
+  "/galerija/keramika-plocice-zagreb.webp",
 ];
 
 const SERVICE_ROUTES = ["/fasade-zagreb", "/moleraj-zagreb", "/keramicarski-radovi-zagreb"];
 
 const MOTION_COLUMN_ITEMS = [
-  { src: "/galerija/n28.jpg", label: "Fasade" },
-  { src: "/galerija/n08.jpeg", label: "Fasade" },
-  { src: "/galerija/fasada-zagreb-01.jpeg", label: "Fasade" },
-  { src: "/galerija/moleraj-zagreb-01.jpeg", label: "Moleraj" },
-  { src: "/galerija/n14.jpg", label: "Fasade" },
-  { src: "/galerija/n30.jpg", label: "Fasade" },
+  { src: "/galerija/n28.webp", label: "Fasade" },
+  { src: "/galerija/n08.webp", label: "Fasade" },
+  { src: "/galerija/fasada-zagreb-01.webp", label: "Fasade" },
+  { src: "/galerija/moleraj-zagreb-01.webp", label: "Moleraj" },
+  { src: "/galerija/n14.webp", label: "Fasade" },
+  { src: "/galerija/n30.webp", label: "Fasade" },
 ];
 
 /* ─── Animated Counter Component ─── */
 function AnimatedCounter({ end, suffix, label }: { end: number; suffix: string; label: string }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   useEffect(() => {
     if (!inView) return;
+    setCount(0);
     let start = 0;
     const step = end / (2000 / 16);
     const id = setInterval(() => {
@@ -579,7 +580,7 @@ export default function Home() {
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative w-full bg-[#0B1F3D]">
         <div className="relative w-full overflow-hidden flex flex-col justify-end min-h-[100svh] pt-[68px] md:min-h-0 md:pt-0 md:aspect-[4/3] md:flex-row md:items-center md:justify-start">
-          <Image src="/galerija/n30.jpg" alt="Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood" fill priority
+          <Image src="/galerija/n30.webp" alt="Izrada fasade u Zagrebu — toplinska izolacija i završna žbuka, BeGood" fill priority
             sizes="100vw" className="absolute inset-0 object-contain" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:from-black/30 md:via-transparent pointer-events-none" />

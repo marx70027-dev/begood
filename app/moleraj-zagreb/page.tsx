@@ -4,8 +4,8 @@ import { CheckCircle } from "lucide-react";
 import { SeoPageHeader, SeoPageFooter, Breadcrumb, CtaBand, FaqJsonLd, FaqList, PriceTable, PriceNote, Section, ZAGREB_AREAS } from "@/components/ui/seo-page-shell";
 
 export const metadata: Metadata = {
-  title: "Moleraj Zagreb — gletanje i bojanje, cijena po m² | BeGood",
-  description: "Moleraj Zagreb: strojno i ručno gletanje, bojanje stanova i kuća, struganje stare boje. Iskusni moleri i soboslikari, cijena po m² — 099 2263774.",
+  title: "Moleraj Zagreb — Gletanje, brušenje i bojanje stanova | BeGood",
+  description: "Kvalitetni molerski radovi u Zagrebu i okolici. Strojno i ručno gletanje, bojanje stanova i kuća već od 7 €/m². Uredno, brzo i s zaštitom prostora.",
 };
 
 const FAQ = [

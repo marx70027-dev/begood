@@ -8,7 +8,7 @@ const content = {
     title: "Politika privatnosti",
     updated: "Zadnje ažurirano: studeni 2026.",
     intro:
-      "Ova stranica (begoodfasade.com) u vlasništvu je obrta BeGood (\"mi\", \"nas\"). Poštujemo vašu privatnost i u skladu smo s Općom uredbom o zaštiti podataka (GDPR, Uredba (EU) 2016/679) i hrvatskim Zakonom o provedbi Opće uredbe o zaštiti podataka.",
+      "Ova stranica (begoodfasade.com) u vlasništvu je tvrtke Be Good d.o.o. (\"mi\", \"nas\"). Poštujemo vašu privatnost i u skladu smo s Općom uredbom o zaštiti podataka (GDPR, Uredba (EU) 2016/679) i hrvatskim Zakonom o provedbi Opće uredbe o zaštiti podataka.",
     sections: [
       {
         h: "Voditelj obrade podataka",
@@ -48,7 +48,7 @@ const content = {
     title: "Privacy Policy",
     updated: "Last updated: November 2026.",
     intro:
-      "This website (begoodfasade.com) is owned by the BeGood craft business (\"we\", \"us\"). We respect your privacy and comply with the General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and applicable Croatian data protection law.",
+      "This website (begoodfasade.com) is owned by Be Good d.o.o. (\"we\", \"us\"). We respect your privacy and comply with the General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and applicable Croatian data protection law.",
     sections: [
       {
         h: "Data controller",
