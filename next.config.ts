@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
         destination: "https://weblirev.com/:path*",
         permanent: true,
       },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.weblirev.com",
+          },
+        ],
+        destination: "https://weblirev.com/:path*",
+        permanent: true,
+      },
     ];
   },
 };

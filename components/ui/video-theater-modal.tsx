@@ -67,6 +67,7 @@ export default function VideoTheaterModal({
               slug={item.slug}
               title={item.title}
               description={item.description}
+              poster={`/portfolio-posters/${item.slug}.webp`}
               showCaption={!!item.description}
             />
           </motion.div>

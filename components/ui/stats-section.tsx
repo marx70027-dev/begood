@@ -7,7 +7,10 @@ import { useLanguage } from "@/lib/i18n";
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
-  const [display, setDisplay] = useState(0);
+  // Initialize to the real value (not 0) so static/SSR HTML and no-JS
+  // clients always show the true number; the count-up is a progressive
+  // enhancement that only kicks in once this is scrolled into view.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView) return;

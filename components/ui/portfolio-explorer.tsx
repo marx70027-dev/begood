@@ -133,6 +133,7 @@ export default function PortfolioExplorer() {
                   slug={p.slug}
                   title={p.label}
                   description={p.businessType[lang]}
+                  poster={`/portfolio-posters/${p.slug}.webp`}
                   autoplayPreview
                   showCaption={false}
                 />

@@ -56,7 +56,7 @@ export default function Home() {
   }, []);
 
   const carouselItems = PORTFOLIO_PROJECTS.map((p) => ({
-    src: `/portfolio-posters/${p.slug}.jpg`,
+    src: `/portfolio-posters/${p.slug}.webp`,
     alt: p.label,
     title: p.label,
     subtitle: p.businessType[lang],

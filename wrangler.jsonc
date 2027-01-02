@@ -11,6 +11,10 @@
     {
       "pattern": "weblirev.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.weblirev.com",
+      "custom_domain": true
     }
   ],
   "observability": {

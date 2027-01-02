@@ -140,6 +140,7 @@ export default function AboutContent() {
               slug="marlon-modeling"
               title="Marlon Modeling"
               description={lang === "hr" ? "Modna / modeling agencija — primjer izrade stranice iz portfolija." : "Fashion / modeling agency — a build example from the portfolio."}
+              poster="/portfolio-posters/marlon-modeling.webp"
             />
           </motion.div>
         </div>
