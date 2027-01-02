@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   robots: "index, follow",
   verification: {
     other: {
-      "msvalidate.01": "3E05E3045FAD2EA530B4859A1D6A75FC",
+      "msvalidate.01": "5AEF9430E14B0BA235E9581F97AB4431",
     },
   },
   openGraph: {
